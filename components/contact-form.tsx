@@ -328,7 +328,7 @@ export default function ContactForm() {
             required
             rows={4}
             maxLength={5000}
-            placeholder="想聊点什么：合作、产品、还是仅仅打个招呼，发送邮件会更快与我们取得联系"
+            placeholder="想聊点什么：合作、产品，或任何具体问题"
             className={`${fieldInput} resize-none leading-relaxed`}
           />
         </div>
@@ -341,14 +341,17 @@ export default function ContactForm() {
               type="submit"
               className="btn btn-primary"
               disabled={busy || !rcToken}
+              aria-busy={busy}
               title={rcToken ? "" : "请先完成「我不是机器人」验证"}
             >
               {status === "verifying"
-                ? "人机验证中 …"
+                ? "人机验证中"
                 : status === "sending"
-                  ? "发送中 …"
+                  ? "发送中"
                   : "发送留言"}
-              {busy ? null : <span aria-hidden>→</span>}
+              <span aria-hidden className="btn-slot">
+                {busy ? <span className="btn-spin" /> : "→"}
+              </span>
             </button>
           </div>
 

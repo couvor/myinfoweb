@@ -40,7 +40,7 @@ export default function Tech() {
           双引擎
         </h2>
         <p className="reveal reveal-late mt-7 max-w-xl text-[14.5px] leading-[2] text-mute">
-          静态规则负责快速、可解释的确定性检测；AI 模型负责语义级深度研判。两类结果统一汇总为风险评分与分级报告，兼顾效率与深度。
+          静态规则负责快速、可解释的确定性检测；AI 模型负责语义级深度研判。两类结果统一汇总为风险评分与分级报告。
         </p>
 
         {/* 双引擎对照 */}

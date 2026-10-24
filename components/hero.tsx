@@ -35,7 +35,7 @@ export default function Hero() {
             西安明旸信息技术有限公司专注
             <span className="text-fg">软件供应链安全</span>与
             <span className="text-fg">教育辅助</span>
-            两大场景的人工智能产品研发——让可信的安全检测进入每一条流水线，让每一次教学都被认真记录。
+            两大场景的人工智能产品研发。
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="#products" className="btn btn-primary">

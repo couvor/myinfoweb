@@ -34,7 +34,7 @@ export default function Contact() {
         <div className="mt-20 grid gap-16 lg:grid-cols-12">
           <div className="reveal lg:col-span-4">
             <p className="text-[13.5px] leading-[2] text-mute">
-              无论是供应链安全检测的落地评估，还是家教场景的数字化协作，都欢迎与我们聊聊。留下你的想法，我们尽快回复。
+              产品合作、技术交流，或者任何具体问题，留言给我们，会尽快回复。
             </p>
 
             <div className="mt-14">

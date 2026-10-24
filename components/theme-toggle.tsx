@@ -42,7 +42,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={theme === "dark" ? "切换到亮色模式" : "切换到暗色模式"}
-      className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-mute transition-all duration-300 hover:border-line-strong hover:text-fg"
+      className="ui-icon-btn"
     >
       <ThemeIcon mode={theme} />
     </button>

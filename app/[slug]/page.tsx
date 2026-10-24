@@ -69,7 +69,7 @@ export default async function ProfilePage({
           <div className="relative z-10 flex items-center gap-2">
             <Link
               href="/"
-              className="flex h-9 items-center rounded-lg border border-line px-3.5 font-mono text-[12px] tracking-[0.2em] text-mute transition-all duration-300 hover:border-line-strong hover:text-fg"
+              className="ui-pill-btn"
             >
               返回 <span aria-hidden>↩</span>
             </Link>
@@ -97,7 +97,6 @@ export default async function ProfilePage({
               {String(idx + 1).padStart(2, "0")} /{" "}
               {String(team.length).padStart(2, "0")}
             </span>
-            <span className="hidden sm:inline">FOUNDING TEAM · 创始团队</span>
           </div>
 
           {/* 主体：不对称栅格（照片 5 / 文字 7） */}

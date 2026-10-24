@@ -199,7 +199,7 @@ export default function Chapters() {
           />
 
           <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10.5px] tracking-[0.22em] text-dim">
-            {["WECHAT MINI PROGRAM", "轻量应用形态", "一对一 / 小班课", "教学服务规范化"].map(
+            {["WECHAT MINI PROGRAM", "一对一 / 小班课"].map(
               (t) => (
                 <li key={t} className="border-l border-line-strong pl-3">
                   {t}

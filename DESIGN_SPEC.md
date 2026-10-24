@@ -51,6 +51,14 @@
 - 方角 `border-radius: 2px`（导航中圆角图标按钮为特例：`rounded-lg`）、mono 13px、`tracking-[0.08em]`
 - hover：`translateY(-2px)`；primary 变 `--accent-soft` 底 + 蓝色 glow；ghost 边框变 `accent-soft/55` + 内侧蓝色微光
 
+**小按钮**（导航/工具栏的图标与文字控件，统一样式来源）：
+- `.ui-icon-btn` — 36×36 图标按钮（主题切换、GitHub 等）
+- `.ui-pill-btn` — 高 36 文字胶囊（登录、返回等），mono 12px `tracking-[0.2em]`
+- `.ui-menu-btn` — 40×40 移动端汉堡键，静止无描边、悬停浮出方形底
+- 三者共享：悬停（仅 `hover: hover` 设备）→ 边框 `--line-strong` + `fg` 4% 底；按下 → 下沉 1px + 7% 底；键盘焦点 → 2px `--accent-soft` outline；禁用 → `opacity .45` + `not-allowed`。视觉尺寸不变，命中区用 `::after` 外扩到 44px；禁止在这些控件里写死色值或另起圆角。
+
+**方角主按钮状态**：`.btn` 补 `:active`（落回 0）与 2px 焦点环；提交类按钮 loading 用 `.btn-slot` + `.btn-spin` 占位，宽度不跳。
+
 **表单/输入框**（登录页核心，须按此风格新建）：
 - 容器：方角（2px）、`bg-transparent`、`border border-line`、`focus: border-accent-soft` + `box-shadow: 0 0 0 3px rgb(29 103 234 / .15)`
 - Label：mono 10.5px `tracking-[0.3em] text-dim`；错误提示：mono 11px（可用 `#e5484d` 唯一例外色）
