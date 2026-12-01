@@ -402,6 +402,88 @@ body {
   color: var(--fg);
 }
 
+/* ————————————————— 首页常驻展览入口 ————————————————— */
+
+/* 悬浮卡片：投影随主题切换；进场用 backwards 填满延迟段，结束后交还给常态样式，
+   这样悬停位移不会被动画的填充帧顶掉 */
+.exhibition-popup {
+  box-shadow: 0 18px 60px rgb(23 23 27 / 0.14);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+}
+
+:root.dark .exhibition-popup {
+  box-shadow: 0 18px 60px rgb(0 0 0 / 0.42);
+}
+
+@media (hover: hover) {
+  .exhibition-popup:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: 0 24px 70px rgb(23 23 27 / 0.18);
+  }
+  :root.dark .exhibition-popup:hover {
+    box-shadow: 0 24px 70px rgb(0 0 0 / 0.5);
+  }
+}
+
+.exhibition-popup:focus-visible {
+  outline: 2px solid var(--accent-soft);
+  outline-offset: 3px;
+}
+
+/* 关闭键：视觉 24×24，命中区 36×36；压在链接之上，点它不会跳转 */
+.exhibition-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.exhibition-close::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+@media (hover: hover) {
+  .exhibition-close:hover {
+    background: color-mix(in srgb, var(--fg) 6%, transparent);
+    color: var(--fg);
+  }
+}
+
+.exhibition-close:active {
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.exhibition-close:focus-visible {
+  outline-color: var(--accent-soft);
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition-popup {
+    animation: none;
+  }
+  .exhibition-popup:hover {
+    transform: none;
+  }
+}
+
 /* 方角按钮：边框光线扫过 + 轻微位移 */
 .btn {
   position: relative;

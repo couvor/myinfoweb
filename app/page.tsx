@@ -5,6 +5,7 @@ import Chapters from "@/components/chapters";
 import Numbers from "@/components/numbers";
 import Tech from "@/components/tech";
 import Contact from "@/components/contact";
+import ExhibitionPopup from "@/components/exhibition-popup";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -20,6 +21,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <ExhibitionPopup />
     </>
   );
 }
