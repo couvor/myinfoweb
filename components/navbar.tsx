@@ -6,7 +6,7 @@ import ThemeToggle from "@/components/theme-toggle";
 // 导航（桌面端与移动端汉堡菜单共用）：团队介绍独立页 + 联系
 const links = [
   { href: "/team", cn: "公司人事", en: "TEAM" },
-  { href: "#contact", cn: "联系", en: "CONTACT" },
+  { href: "#contact", cn: "联系我们", en: "CONTACT" },
 ];
 
 // 登录页地址：腾讯云服务器上的认证服务
