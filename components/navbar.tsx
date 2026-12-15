@@ -3,19 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 
-// 桌面端导航：三个锚点区块 + 团队独立页 + 联系
+// 导航（桌面端与移动端汉堡菜单共用）：团队介绍独立页 + 联系
 const links = [
-  { href: "#about", cn: "关于", en: "ABOUT" },
-  { href: "#products", cn: "产品", en: "PRODUCTS" },
-  { href: "#tech", cn: "技术", en: "TECHNOLOGY" },
   { href: "/team", cn: "公司人事", en: "TEAM" },
   { href: "#contact", cn: "联系", en: "CONTACT" },
-];
-
-// 移动端汉堡菜单：区块入口收起，团队介绍挪到独立页
-const menuLinks = [
-  { href: "#contact", cn: "联系", en: "CONTACT" },
-  { href: "/team", cn: "公司人事", en: "TEAM" },
 ];
 
 // 登录页地址：腾讯云服务器上的认证服务
@@ -136,7 +127,7 @@ export default function Navbar() {
           aria-label="移动端导航"
           className="flex h-full flex-col justify-center px-8"
         >
-          {menuLinks.map((l, i) => (
+          {links.map((l, i) => (
             <a
               key={l.href}
               href={l.href}

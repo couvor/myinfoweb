@@ -8,17 +8,12 @@ export default function Narrative() {
           ABOUT
         </div>
 
-        <div className="grid gap-16 lg:grid-cols-12">
-          <p className="reveal font-serifcn text-[clamp(1.65rem,3vw,2.65rem)] font-semibold leading-[1.75] lg:col-span-7">
-            明旸信息是一家立足西安的人工智能软件公司，围绕
-            <span className="text-accent-soft">软件供应链安全</span>与
-            <span className="text-accent-soft">教育辅助</span>
-            两条产品线持续研发。
-          </p>
-
-          {/* 创始团队与产品布局信息暂时下线：保留栅格位置，整块留白 */}
-          <div className="lg:col-span-5 lg:col-start-8" aria-hidden />
-        </div>
+        <p className="reveal max-w-[58rem] font-serifcn text-[clamp(1.65rem,3vw,2.65rem)] font-semibold leading-[1.75]">
+          明旸信息是一家立足西安的人工智能软件公司，围绕
+          <span className="text-accent-soft">软件供应链安全</span>与
+          <span className="text-accent-soft">教育辅助</span>
+          两条产品线持续研发。
+        </p>
       </div>
     </section>
   );
