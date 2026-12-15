@@ -11,7 +11,7 @@ const channels = [
     v: "contact@mingyanginfo.com",
     href: "mailto:contact@mingyanginfo.com",
   },
-  { k: "WECHAT", v: "微信小程序 · 搜索「师小评」" },
+  { k: "WECHAT", v: "微信小程序 · 搜索「学桥」" },
   { k: "ADDRESS", v: "陕西省西安市雁塔区电子三路悦熙广场" },
 ];
 

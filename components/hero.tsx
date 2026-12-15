@@ -54,7 +54,7 @@ export default function Hero() {
             <span className="text-mute">MONITUS</span> — 供应链安全
           </span>
           <span className="hidden sm:inline">
-            <span className="text-mute">师小评</span> — 家教辅助
+            <span className="text-mute">学桥</span> — 家教辅助
           </span>
           <span className="flex items-center gap-4">
             SCROLL

@@ -47,17 +47,21 @@
 
 ## 5. 组件基准
 
-**按钮**（用现成类 `.btn` `.btn-primary` `.btn-ghost`）：
-- 方角 `border-radius: 2px`（导航中圆角图标按钮为特例：`rounded-lg`）、mono 13px、`tracking-[0.08em]`
-- hover：`translateY(-2px)`；primary 变 `--accent-soft` 底 + 蓝色 glow；ghost 边框变 `accent-soft/55` + 内侧蓝色微光
+**按钮**（用现成类 `.btn` `.btn-primary` `.btn-ghost`；2026-12-15 起材质与学桥子站对齐）：
+- 圆角 `var(--radius-btn)` = 6px，顶部内高光 `inset 0 1px 0 var(--bevel)`（微浮雕）；mono 13px、`tracking-[0.08em]` 不变
+- hover（仅 `hover:hover and pointer:fine`）：`fg` 4% 淡底 + 边框偏向品牌蓝 `color-mix(accent 50%, line-strong)`，**不再位移**
+- 按下：`translateY(1px)` + `var(--press)` 内阴影，时长 0.06s
+- primary：`--accent` 实底 + 白字，hover 向亮混 12% 白 + 柔光 `0 6px 20px -8px accent/60`，按下向暗混 12% 黑
+- ghost：`fg` 14% 细线框，hover 淡底 + 边框偏蓝（不再用内侧蓝色大光晕）
+- 焦点环 2px `--accent`；禁用 `opacity .5`；时长统一 0.22s `cubic-bezier(0.22,1,0.36,1)`
 
 **小按钮**（导航/工具栏的图标与文字控件，统一样式来源）：
 - `.ui-icon-btn` — 36×36 图标按钮（主题切换、GitHub 等）
 - `.ui-pill-btn` — 高 36 文字胶囊（登录、返回等），mono 12px `tracking-[0.2em]`
 - `.ui-menu-btn` — 40×40 移动端汉堡键，静止无描边、悬停浮出方形底
-- 三者共享：悬停（仅 `hover: hover` 设备）→ 边框 `--line-strong` + `fg` 4% 底；按下 → 下沉 1px + 7% 底；键盘焦点 → 2px `--accent-soft` outline；禁用 → `opacity .45` + `not-allowed`。视觉尺寸不变，命中区用 `::after` 外扩到 44px；禁止在这些控件里写死色值或另起圆角。
+- 三者与 `.btn` 同一套材质：圆角 `--radius-btn`、内高光 bevel、hover 边框偏 accent + `fg` 4% 底、按下下沉 + press；键盘焦点 2px `--accent` outline；禁用 `opacity .5`。视觉尺寸不变，命中区用 `::after` 外扩到 44px；禁止写死色值或另起圆角。
 
-**方角主按钮状态**：`.btn` 补 `:active`（落回 0）与 2px 焦点环；提交类按钮 loading 用 `.btn-slot` + `.btn-spin` 占位，宽度不跳。
+**方角主按钮状态**：提交类按钮 loading 用 `.btn-slot` + `.btn-spin` 占位，宽度不跳。
 
 **表单/输入框**（登录页核心，须按此风格新建）：
 - 容器：方角（2px）、`bg-transparent`、`border border-line`、`focus: border-accent-soft` + `box-shadow: 0 0 0 3px rgb(29 103 234 / .15)`

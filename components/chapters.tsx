@@ -1,3 +1,5 @@
+import TerminalDemo from "@/components/terminal-demo";
+
 const monitus = {
   marker: "02·A",
   field: "PRODUCT / SECURITY",
@@ -32,7 +34,7 @@ const monitus = {
   ],
 };
 
-const shixiaoping = {
+const xueqiao = {
   marker: "02·B",
   field: "PRODUCT / EDUCATION",
   ghost: "02",
@@ -157,6 +159,8 @@ export default function Chapters() {
             )}
           </ul>
 
+          <TerminalDemo />
+
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
             <div className="reveal lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
@@ -184,15 +188,15 @@ export default function Chapters() {
           </div>
         </div>
 
-        {/* ——— 师小评（镜像布局）——— */}
+        {/* ——— 学桥（镜像布局）——— */}
         <div className="pb-32 lg:pb-44">
           <ChapterHeader
-            marker={shixiaoping.marker}
-            field={shixiaoping.field}
-            ghost={shixiaoping.ghost}
+            marker={xueqiao.marker}
+            field={xueqiao.field}
+            ghost={xueqiao.ghost}
             title={
               <h3 className="font-serifcn text-[clamp(3rem,7.4vw,6.5rem)] font-black leading-[1.05] text-fg">
-                师小评
+                学桥
               </h3>
             }
             subtitle="家教辅助微信小程序"
@@ -210,22 +214,22 @@ export default function Chapters() {
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
             <div className="reveal reveal-late lg:order-1 lg:w-[62%]">
-              <CapabilityRows caps={shixiaoping.caps} />
+              <CapabilityRows caps={xueqiao.caps} />
             </div>
             <div className="reveal lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
-                {shixiaoping.desc}
+                {xueqiao.desc}
               </p>
               <div className="mt-8 font-mono text-[10.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 <div className="mb-3 text-mute">使用角色 —</div>
-                {shixiaoping.langs.map((l) => (
+                {xueqiao.langs.map((l) => (
                   <div key={l} className="border-b border-line py-1">
                     {l}
                   </div>
                 ))}
               </div>
               <p className="mt-10 font-mono text-[11px] tracking-[0.2em] text-dim">
-                微信内搜索「<span className="text-accent-soft">师小评</span>」
+                微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
             </div>
           </div>

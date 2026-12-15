@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mingyanginfo.com"),
   title: "明旸信息 mingyanginfo — 软件供应链安全 × 教育辅助",
   description:
-    "西安明旸信息技术有限公司（明旸信息）以技术连接未来、用智能创造价值：AI 驱动的软件供应链安全检测工具 Monitus，与家教辅助微信小程序师小评。",
+    "西安明旸信息技术有限公司（明旸信息）以技术连接未来、用智能创造价值：AI 驱动的软件供应链安全检测工具 Monitus，与家教辅助微信小程序学桥。",
   keywords: [
     "明旸信息",
     "西安明旸信息技术有限公司",
     "Monitus",
     "软件供应链安全",
     "SBOM",
-    "师小评",
+    "学桥",
     "人工智能",
     "软件开发",
   ],
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "明旸信息 mingyanginfo",
     title: "明旸信息 mingyanginfo — 软件供应链安全 × 教育辅助",
     description:
-      "以技术连接未来，用智能创造价值。AI 驱动的软件供应链安全检测工具 Monitus 与家教辅助微信小程序师小评。",
+      "以技术连接未来，用智能创造价值。AI 驱动的软件供应链安全检测工具 Monitus 与家教辅助微信小程序学桥。",
   },
 };
 
