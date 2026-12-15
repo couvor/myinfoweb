@@ -32,7 +32,7 @@ export default function Hero() {
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <p className="max-w-[30rem] text-[15px] leading-[2] text-mute">
-            西安明旸信息技术有限公司专注
+            明旸信息专注
             <span className="text-fg">软件供应链安全</span>与
             <span className="text-fg">教育辅助</span>
             两大场景的人工智能产品研发。

@@ -1,8 +1,3 @@
-import { team } from "@/data/team";
-import TeamMember from "@/components/team-member";
-
-const meta = [{ k: "布局", v: "软件供应链安全 × 教育辅助" }];
-
 export default function Narrative() {
   return (
     <section id="about" aria-label="关于明旸信息" className="relative">
@@ -21,34 +16,8 @@ export default function Narrative() {
             两条产品线持续研发。
           </p>
 
-          <div className="lg:col-span-5 lg:col-start-8">
-            <div className="reveal reveal-late">
-              <div className="font-mono text-[10.5px] tracking-[0.3em] text-dim">
-                创始团队
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-7 md:grid-cols-3">
-                {team.map((p, i) => (
-                  <TeamMember key={p.name} p={p} i={i} />
-                ))}
-              </div>
-
-              <dl className="mt-10">
-                {meta.map((m) => (
-                  <div
-                    key={m.k}
-                    className="row-item border-t border-line py-7 last:border-b"
-                  >
-                    <dt className="font-mono text-[11px] tracking-[0.3em] text-dim">
-                      {m.k}
-                    </dt>
-                    <dd className="mt-3 font-serifcn text-[20px] font-semibold leading-relaxed text-fg/95">
-                      {m.v}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
+          {/* 创始团队与产品布局信息暂时下线：保留栅格位置，整块留白 */}
+          <div className="lg:col-span-5 lg:col-start-8" aria-hidden />
         </div>
       </div>
     </section>

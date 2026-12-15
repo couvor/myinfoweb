@@ -492,16 +492,43 @@ body {
 
 /* ————————————————— Monitus 终端演示窗 ————————————————— */
 
-/* 常暗终端：配色取自暗色 token 的色阶，亮暗主题下观感一致；
+/* 深浅两套：变量挂 .terminal，暗色由 :root.dark 覆盖；
    语义色（红/橙/绿）只出现在徽标与 ✓ 上，面积收在字级 */
 .terminal {
-  border: 1px solid rgb(236 234 228 / 0.09);
+  --t-bg: #fbf9f3;
+  --t-bar: rgb(23 23 27 / 0.03);
+  --t-line: rgb(23 23 27 / 0.1);
+  --t-shadow: 0 24px 56px -34px rgb(23 23 27 / 0.16);
+  --t-bevel: rgb(255 255 255 / 0.75);
+  --t-title: var(--dim);
+  --t-fg: var(--fg);
+  --t-mute: var(--mute);
+  --t-prompt: var(--accent-soft);
+  --t-ok: #2f7a3d;
+
+  border: 1px solid var(--t-line);
   border-radius: 12px;
-  background: #0e0e13;
+  background: var(--t-bg);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.04),
-    0 24px 56px -34px rgb(10 10 12 / 0.5);
+    inset 0 1px 0 var(--t-bevel),
+    var(--t-shadow);
   overflow: hidden;
+  transition:
+    background-color 0.6s ease,
+    border-color 0.6s ease;
+}
+
+:root.dark .terminal {
+  --t-bg: #0e0e13;
+  --t-bar: rgb(236 234 228 / 0.02);
+  --t-line: rgb(236 234 228 / 0.09);
+  --t-shadow: 0 24px 56px -34px rgb(10 10 12 / 0.5);
+  --t-bevel: rgb(255 255 255 / 0.04);
+  --t-title: #90909a;
+  --t-fg: #eceae4;
+  --t-mute: #90909a;
+  --t-prompt: #6ea8ff;
+  --t-ok: #5eb96b;
 }
 
 .terminal-bar {
@@ -510,8 +537,8 @@ body {
   gap: 7px;
   padding: 0 18px;
   height: 42px;
-  border-bottom: 1px solid rgb(236 234 228 / 0.07);
-  background: rgb(236 234 228 / 0.02);
+  border-bottom: 1px solid var(--t-line);
+  background: var(--t-bar);
 }
 
 .terminal-dot {
@@ -534,7 +561,7 @@ body {
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.26em;
-  color: #90909a;
+  color: var(--t-title);
 }
 
 .terminal-body {
@@ -544,30 +571,40 @@ body {
   overflow-x: auto;
 }
 
+/* 结果行的弹出：t-hide 由 JS 逐行摘掉，摘掉时走这组过渡 */
 .terminal-line {
   margin: 0;
   padding: 3px 0;
   line-height: 1.9;
   white-space: nowrap;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.terminal-line.t-hide {
+  opacity: 0;
+  transform: translateY(6px);
 }
 
 .t-prompt {
-  color: #6ea8ff;
+  color: var(--t-prompt);
 }
 .t-cmd {
-  color: #eceae4;
+  color: var(--t-fg);
 }
 .t-strong {
-  color: #eceae4;
+  color: var(--t-fg);
 }
 .t-mute {
-  color: #90909a;
+  color: var(--t-mute);
 }
 .t-ok {
-  color: #5eb96b;
+  color: var(--t-ok);
 }
 
-/* 语义徽标：低饱和底 + 同系描边，字级小片，不做大面积色块 */
+/* 语义徽标：明暗各一套低饱和底 + 同系描边，字级小片 */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -578,37 +615,60 @@ body {
   letter-spacing: 0.08em;
   line-height: 1.6;
   vertical-align: 1px;
+  border: 1px solid var(--b-line);
+  background: var(--b-bg);
+  color: var(--b-ink);
 }
 .badge-critical {
-  color: #ff7075;
-  background: rgb(229 72 77 / 0.14);
-  border: 1px solid rgb(229 72 77 / 0.3);
+  --b-ink: #c2353a;
+  --b-bg: rgb(229 72 77 / 0.1);
+  --b-line: rgb(229 72 77 / 0.25);
 }
 .badge-high {
-  color: #f5b04a;
-  background: rgb(245 165 36 / 0.12);
-  border: 1px solid rgb(245 165 36 / 0.28);
+  --b-ink: #8a6100;
+  --b-bg: rgb(245 165 36 / 0.12);
+  --b-line: rgb(245 165 36 / 0.24);
 }
 .badge-pass {
-  color: #5eb96b;
-  background: rgb(70 167 88 / 0.13);
-  border: 1px solid rgb(70 167 88 / 0.28);
+  --b-ink: #2f7a3d;
+  --b-bg: rgb(70 167 88 / 0.1);
+  --b-line: rgb(70 167 88 / 0.24);
 }
 .badge-rate {
-  color: #6ea8ff;
-  background: rgb(29 103 234 / 0.18);
-  border: 1px solid rgb(29 103 234 / 0.42);
+  --b-ink: var(--accent);
+  --b-bg: rgb(29 103 234 / 0.1);
+  --b-line: rgb(29 103 234 / 0.3);
   font-weight: 500;
 }
+:root.dark .badge-critical {
+  --b-ink: #ff7075;
+  --b-bg: rgb(229 72 77 / 0.14);
+  --b-line: rgb(229 72 77 / 0.3);
+}
+:root.dark .badge-high {
+  --b-ink: #f5b04a;
+  --b-bg: rgb(245 165 36 / 0.12);
+  --b-line: rgb(245 165 36 / 0.28);
+}
+:root.dark .badge-pass {
+  --b-ink: #5eb96b;
+  --b-bg: rgb(70 167 88 / 0.13);
+  --b-line: rgb(70 167 88 / 0.28);
+}
+:root.dark .badge-rate {
+  --b-ink: #6ea8ff;
+  --b-bg: rgb(29 103 234 / 0.18);
+  --b-line: rgb(29 103 234 / 0.42);
+}
 
-/* 末行光标：缓速闪烁；reduced-motion 下保持常亮不闪 */
+/* 光标：缓速闪烁；reduced-motion 下常亮不闪 */
 .terminal-cursor {
   display: inline-block;
   width: 8px;
   height: 15px;
   margin-left: 7px;
   vertical-align: -2px;
-  background: #6ea8ff;
+  background: var(--t-prompt);
   animation: terminal-blink 1.1s steps(1) infinite;
 }
 @keyframes terminal-blink {
@@ -619,6 +679,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .terminal-cursor {
     animation: none;
+  }
+  .terminal-line {
+    transition: none;
   }
 }
 

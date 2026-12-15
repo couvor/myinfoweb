@@ -1,4 +1,5 @@
 import TerminalDemo from "@/components/terminal-demo";
+import LangIcons from "@/components/tech-icons";
 
 const monitus = {
   marker: "02·A",
@@ -168,8 +169,12 @@ export default function Chapters() {
               </p>
               <div className="mt-8 font-mono text-[10.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 {monitus.langs.map((l) => (
-                  <div key={l} className="border-b border-line py-1">
-                    {l}
+                  <div
+                    key={l}
+                    className="flex items-center gap-2.5 border-b border-line py-1"
+                  >
+                    <LangIcons lang={l} />
+                    <span>{l}</span>
                   </div>
                 ))}
               </div>
@@ -201,16 +206,6 @@ export default function Chapters() {
             }
             subtitle="家教辅助微信小程序"
           />
-
-          <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10.5px] tracking-[0.22em] text-dim">
-            {["WECHAT MINI PROGRAM", "一对一 / 小班课"].map(
-              (t) => (
-                <li key={t} className="border-l border-line-strong pl-3">
-                  {t}
-                </li>
-              ),
-            )}
-          </ul>
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
             <div className="reveal reveal-late lg:order-1 lg:w-[62%]">
