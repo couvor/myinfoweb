@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 
-// 桌面端导航：四个锚点区块
+// 桌面端导航：三个锚点区块 + 团队独立页 + 联系
 const links = [
   { href: "#about", cn: "关于", en: "ABOUT" },
   { href: "#products", cn: "产品", en: "PRODUCTS" },
   { href: "#tech", cn: "技术", en: "TECHNOLOGY" },
+  { href: "/team", cn: "公司人事", en: "TEAM" },
   { href: "#contact", cn: "联系", en: "CONTACT" },
 ];
 

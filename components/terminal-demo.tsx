@@ -92,7 +92,11 @@ export default function TerminalDemo() {
     const typeTick = (i: number) => {
       setTyped(i);
       if (i < CMD.length) later(() => typeTick(i + 1), 42);
-      else later(() => setPhase("printing"), 380);
+      else
+        later(() => {
+          setPhase("printing");
+          printLine(0);
+        }, 380);
     };
 
     const io = new IntersectionObserver(
