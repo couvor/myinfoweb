@@ -4,8 +4,7 @@
 // 长期露出、可关闭；关闭后记在 localStorage，下次访问不再打扰
 import { useEffect, useState } from "react";
 
-const EXHIBITION_URL =
-  "https://cx-media-exhibition.app.workbuddy.host/?sharecode=3G64FJI6ML&shareId=1c4a19a3b32846af93879fefc278c49e#top";
+const EXHIBITION_URL = "https://cx.mingyanginfo.com";
 
 // 想让它过阵子重新出现，把值改成带版本号的 key（如 "exhibition-popup-closed-2026winter"）
 const STORAGE_KEY = "exhibition-popup-closed";
