@@ -308,7 +308,7 @@ export default function ContactForm() {
           <div className="contact-sheet-head">
             <span className="contact-sheet-title">
               <i aria-hidden="true" />
-              留言 · MESSAGE
+              留言
             </span>
           </div>
           <div className="contact-sent-body">
@@ -354,7 +354,7 @@ export default function ContactForm() {
           <div className="contact-sheet-head">
             <span className="contact-sheet-title">
               <i aria-hidden="true" />
-              留言 · MESSAGE
+              留言
             </span>
           </div>
 
