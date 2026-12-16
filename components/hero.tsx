@@ -21,13 +21,17 @@ export default function Hero() {
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
         <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
           <span>XI&rsquo;AN MINGYANG INFORMATION TECHNOLOGY CO., LTD.</span>
-          <span className="hidden sm:inline">34.34°N — 108.94°E · 西安</span>
         </div>
 
-        <h1 className="rise rise-2 font-serifcn text-[clamp(2.45rem,8.6vw,8rem)] font-black leading-[1.12] tracking-[-0.015em]">
-          以技术连接未来，
-          <br />
-          用<span className="text-accent-soft">智能</span>创造价值
+        <div className="hero-eyebrow rise mb-7">
+          <i aria-hidden="true" />
+          OUR VISION · 我们的信念
+        </div>
+        <h1 className="hero-title rise rise-2 font-serifcn text-[clamp(2.45rem,8.6vw,8rem)] font-black leading-[1.18] tracking-[-0.02em]">
+          <span className="hero-title-soft block">以技术连接未来，</span>
+          <span className="block">
+            用<span className="hero-accent">智能</span>创造价值
+          </span>
         </h1>
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
