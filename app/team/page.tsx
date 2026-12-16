@@ -35,7 +35,7 @@ export default function TeamPage() {
             <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
               明旸信息
             </span>
-            <span className="hidden font-mono text-[10px] tracking-[0.34em] text-dim sm:inline">
+            <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
               MINGYANGINFO
             </span>
           </Link>
@@ -60,7 +60,7 @@ export default function TeamPage() {
         />
 
         <div className="relative mx-auto max-w-[1440px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
-          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[10.5px] tracking-[0.22em] text-dim">
+          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             <span>
               <span className="text-accent-soft">TEAM</span> —{" "}
               {String(team.length).padStart(2, "0")} 人

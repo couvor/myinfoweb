@@ -25,7 +25,7 @@ export default function Footer() {
               <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
                 明旸信息
               </span>
-              <span className="font-mono text-[10px] tracking-[0.34em] text-dim">
+              <span className="font-mono text-[11px] tracking-[0.34em] text-dim">
                 MINGYANGINFO
               </span>
             </Link>
@@ -41,7 +41,7 @@ export default function Footer() {
               <Link
                 key={n.href}
                 href={n.href}
-                className="link-slide font-mono text-[11.5px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
+                className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
               >
                 {n.label}
               </Link>
@@ -50,14 +50,14 @@ export default function Footer() {
               href="https://github.com/couvor/monituos"
               target="_blank"
               rel="noreferrer"
-              className="link-slide font-mono text-[11.5px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
+              className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
             >
               MONITUS ↗
             </a>
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[10.5px] tracking-[0.18em] text-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[11.5px] tracking-[0.18em] text-dim sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 MINGYANG INFO · ALL RIGHTS RESERVED</span>
           <a
             href="https://beian.miit.gov.cn/"

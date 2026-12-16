@@ -56,19 +56,18 @@ export default function Navbar() {
           <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
             明旸信息
           </span>
-          <span className="hidden font-mono text-[10px] tracking-[0.34em] text-dim sm:inline">
+          <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
             MINGYANGINFO
           </span>
         </a>
 
         <div className="relative z-10 hidden items-center gap-9 md:flex">
-          {links.map((l, i) => (
+          {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors duration-300 hover:text-fg"
             >
-              <span className="mr-1.5 text-[10px] text-dim">0{i + 1}</span>
               {l.cn}
             </a>
           ))}
@@ -137,11 +136,10 @@ export default function Navbar() {
               }`}
               style={{ transitionDelay: `${80 + i * 70}ms` }}
             >
-              <span className="font-mono text-[11px] text-dim">0{i + 1}</span>
               <span className="font-serifcn text-4xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
                 {l.cn}
               </span>
-              <span className="ml-auto font-mono text-[10px] tracking-[0.28em] text-dim">
+              <span className="ml-auto font-mono text-[11px] tracking-[0.28em] text-dim">
                 {l.en}
               </span>
             </a>

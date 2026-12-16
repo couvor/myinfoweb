@@ -59,7 +59,7 @@ export default function ExhibitionPopup() {
         aria-label="西安邮电大学第七届创享媒体大赛入围作品展览，在新窗口打开"
         className="group relative block rounded-2xl p-5"
       >
-        <span className="block font-mono text-[10px] tracking-[0.26em] text-dim">
+        <span className="block font-mono text-[11px] tracking-[0.26em] text-dim">
           西安邮电大学
         </span>
 
@@ -69,7 +69,7 @@ export default function ExhibitionPopup() {
           入围作品展览
         </span>
 
-        <span className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-mono text-[11px] tracking-[0.2em] text-accent-soft">
+        <span className="mt-5 flex items-center gap-2 border-t border-line pt-4 font-mono text-[12px] tracking-[0.2em] text-accent-soft">
           进入展览
           <span
             aria-hidden

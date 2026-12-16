@@ -78,7 +78,7 @@ function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
           className="row-item group border-t border-line py-6 last:border-b"
         >
           <div className="flex items-baseline gap-6">
-            <span className="row-index font-mono text-[11px]">
+            <span className="row-index font-mono text-[12px]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>
@@ -112,7 +112,7 @@ function ChapterHeader({
   return (
     <div className="reveal flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
       <div>
-        <div className="mb-8 font-mono text-[11px] tracking-[0.32em] text-dim">
+        <div className="mb-8 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">{marker}</span>
           <span className="mx-4 inline-block h-px w-10 translate-y-[-3px] bg-line-strong" />
           {field}
@@ -150,7 +150,7 @@ export default function Chapters() {
             subtitle="软件供应链安全检测工具"
           />
 
-          <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[10.5px] tracking-[0.22em] text-dim">
+          <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             {["MIT LICENSE", "CLI — SCG", "WEB API", "CI/CD", "V0.1.0 ALPHA"].map(
               (t) => (
                 <li key={t} className="border-l border-line-strong pl-3">
@@ -167,7 +167,7 @@ export default function Chapters() {
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {monitus.desc}
               </p>
-              <div className="mt-8 font-mono text-[10.5px] leading-[2.4] tracking-[0.22em] text-dim">
+              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 {monitus.langs.map((l) => (
                   <div
                     key={l}
@@ -215,7 +215,7 @@ export default function Chapters() {
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
-              <div className="mt-8 font-mono text-[10.5px] leading-[2.4] tracking-[0.22em] text-dim">
+              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 <div className="mb-3 text-mute">使用角色 —</div>
                 {xueqiao.langs.map((l) => (
                   <div key={l} className="border-b border-line py-1">
@@ -223,7 +223,7 @@ export default function Chapters() {
                   </div>
                 ))}
               </div>
-              <p className="mt-10 font-mono text-[11px] tracking-[0.2em] text-dim">
+              <p className="mt-10 font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
             </div>

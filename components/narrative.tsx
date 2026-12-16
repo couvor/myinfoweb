@@ -2,7 +2,7 @@ export default function Narrative() {
   return (
     <section id="about" aria-label="关于明旸信息" className="relative">
       <div className="mx-auto max-w-[1440px] px-6 py-20 lg:px-12 lg:py-28">
-        <div className="reveal mb-12 flex items-center gap-4 font-mono text-[11px] tracking-[0.32em] text-dim">
+        <div className="reveal mb-12 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">01</span>
           <span className="h-px w-12 bg-line-strong" />
           ABOUT

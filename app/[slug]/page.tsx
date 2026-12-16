@@ -62,7 +62,7 @@ export default async function ProfilePage({
             <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
               明旸信息
             </span>
-            <span className="hidden font-mono text-[10px] tracking-[0.34em] text-dim sm:inline">
+            <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
               MINGYANGINFO
             </span>
           </Link>
@@ -91,7 +91,7 @@ export default async function ProfilePage({
 
         <div className="relative mx-auto max-w-[1440px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
           {/* mono 信息行：TEAM 序号 / 全站定位 */}
-          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[10.5px] tracking-[0.22em] text-dim">
+          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             <span>
               <span className="text-accent-soft">TEAM</span> —{" "}
               {String(idx + 1).padStart(2, "0")} /{" "}
@@ -112,7 +112,7 @@ export default async function ProfilePage({
                   className="aspect-square w-full object-cover"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between font-mono text-[10.5px] tracking-[0.2em] text-dim">
+              <div className="mt-4 flex items-center justify-between font-mono text-[11.5px] tracking-[0.2em] text-dim">
                 <span>{p.school}</span>
                 <span>/{p.slug}</span>
               </div>
@@ -133,7 +133,7 @@ export default async function ProfilePage({
               </p>
 
               <div className="rise rise-4 mt-12 border-t border-line pt-8">
-                <div className="mb-6 font-mono text-[10.5px] tracking-[0.3em] text-dim">
+                <div className="mb-6 font-mono text-[11.5px] tracking-[0.3em] text-dim">
                   简介 — PROFILE
                 </div>
                 <p className="text-[15px] leading-[2] text-mute">{p.intro}</p>
@@ -151,7 +151,7 @@ export default async function ProfilePage({
                     key={m.k}
                     className="row-item border-t border-line py-5 last:border-b"
                   >
-                    <dt className="font-mono text-[10.5px] tracking-[0.3em] text-dim">
+                    <dt className="font-mono text-[11.5px] tracking-[0.3em] text-dim">
                       {m.k}
                     </dt>
                     <dd className="mt-2 font-serifcn text-[18px] font-semibold leading-relaxed text-fg/95">
@@ -178,13 +178,13 @@ export default async function ProfilePage({
               href={`/${prev.slug}`}
               className="group flex flex-col items-start transition-transform duration-500 ease-out hover:-translate-x-1.5"
             >
-              <span className="font-mono text-[10.5px] tracking-[0.3em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
+              <span className="font-mono text-[11.5px] tracking-[0.3em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
                 <span aria-hidden>← </span>PREV
               </span>
               <span className="mt-2.5 font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover:text-accent-soft">
                 {prev.name}
               </span>
-              <span className="mt-1.5 font-mono text-[10.5px] tracking-[0.14em] text-dim">
+              <span className="mt-1.5 font-mono text-[11.5px] tracking-[0.14em] text-dim">
                 {prev.role}
               </span>
             </Link>
@@ -192,13 +192,13 @@ export default async function ProfilePage({
               href={`/${next.slug}`}
               className="group flex flex-col items-start transition-transform duration-500 ease-out hover:translate-x-1.5 sm:items-end"
             >
-              <span className="font-mono text-[10.5px] tracking-[0.3em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
+              <span className="font-mono text-[11.5px] tracking-[0.3em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
                 NEXT<span aria-hidden> →</span>
               </span>
               <span className="mt-2.5 font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover:text-accent-soft">
                 {next.name}
               </span>
-              <span className="mt-1.5 font-mono text-[10.5px] tracking-[0.14em] text-dim">
+              <span className="mt-1.5 font-mono text-[11.5px] tracking-[0.14em] text-dim">
                 {next.role}
               </span>
             </Link>

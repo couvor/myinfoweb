@@ -17,7 +17,7 @@ export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
         <span className="name-hover block font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover/p:text-accent-soft">
           {p.name}
         </span>
-        <span className="mt-1.5 block font-mono text-[10.5px] tracking-[0.14em] text-dim transition-colors duration-300 group-hover/p:text-mute">
+        <span className="mt-1.5 block font-mono text-[11.5px] tracking-[0.14em] text-dim transition-colors duration-300 group-hover/p:text-mute">
           {p.role}
         </span>
       </Link>
@@ -58,7 +58,7 @@ export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
         <span className="mt-5 block border-t border-line pt-4 text-[13.5px] leading-[1.9] text-mute">
           {p.bio}
         </span>
-        <span className="mt-4 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.24em] text-dim transition-colors duration-300 group-hover/p:text-accent-soft">
+        <span className="mt-4 flex items-center gap-1.5 font-mono text-[11px] tracking-[0.24em] text-dim transition-colors duration-300 group-hover/p:text-accent-soft">
           VIEW PROFILE <span aria-hidden>→</span>
         </span>
       </span>

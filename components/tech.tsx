@@ -29,7 +29,7 @@ export default function Tech() {
         className="ambient right-[-16vw] top-[30%] h-[46vh] w-[52vw] bg-accent opacity-[0.09]"
       />
       <div className="relative mx-auto max-w-[1440px] px-6 py-28 lg:px-12 lg:py-44">
-        <div className="reveal mb-14 flex items-center gap-4 font-mono text-[11px] tracking-[0.32em] text-dim">
+        <div className="reveal mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">03</span>
           <span className="h-px w-12 bg-line-strong" />
           TECHNOLOGY
@@ -46,7 +46,7 @@ export default function Tech() {
         {/* 双引擎对照 */}
         <div className="reveal mt-20 grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line">
           <div className="py-12 md:py-16 md:pr-16">
-            <div className="font-mono text-[10.5px] tracking-[0.3em] text-dim">
+            <div className="font-mono text-[11.5px] tracking-[0.3em] text-dim">
               RULES — DETERMINISTIC
             </div>
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
@@ -55,14 +55,14 @@ export default function Tech() {
             <p className="mt-4 max-w-md text-[13.5px] leading-[1.95] text-mute">
               覆盖漏洞比对、许可证策略与启发式恶意特征预过滤，秒级返回可解释结果。
             </p>
-            <ul className="mt-8 space-y-2.5 font-mono text-[11px] tracking-[0.16em] text-dim">
+            <ul className="mt-8 space-y-2.5 font-mono text-[12px] tracking-[0.16em] text-dim">
               <li>— 零依赖即可启动</li>
               <li>— --no-ai 纯规则模式</li>
               <li>— 每一项结果可追溯、可复核</li>
             </ul>
           </div>
           <div className="py-12 md:py-16 md:pl-16">
-            <div className="font-mono text-[10.5px] tracking-[0.3em] text-accent-soft">
+            <div className="font-mono text-[11.5px] tracking-[0.3em] text-accent-soft">
               AI — SEMANTIC
             </div>
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
@@ -71,7 +71,7 @@ export default function Tech() {
             <p className="mt-4 max-w-md text-[13.5px] leading-[1.95] text-mute">
               面向复杂、隐蔽的供应链攻击行为进行语义级深度研判，提升检出能力。
             </p>
-            <ul className="mt-8 space-y-2.5 font-mono text-[11px] tracking-[0.16em] text-dim">
+            <ul className="mt-8 space-y-2.5 font-mono text-[12px] tracking-[0.16em] text-dim">
               <li>— 华为昇腾 NPU 硬件加速</li>
               <li>— 微调千问（Qwen）大模型</li>
               <li>— CANN 8.0+ · MindSpore / MindNLP</li>
@@ -81,7 +81,7 @@ export default function Tech() {
 
         {/* 分层架构：纵向发丝线 + 节点（呼应 logo 母题） */}
         <div className="reveal mt-24">
-          <div className="mb-10 font-mono text-[10.5px] tracking-[0.3em] text-dim">
+          <div className="mb-10 font-mono text-[11.5px] tracking-[0.3em] text-dim">
             SYSTEM ARCHITECTURE — 分层架构
           </div>
           <ol className="relative ml-1 border-l border-line-strong">
@@ -95,7 +95,7 @@ export default function Tech() {
                   className="absolute top-[2.55rem] -left-[4.5px] h-[8px] w-[8px] rounded-full bg-surface ring-1 ring-line-strong transition-all duration-500 group-hover:bg-accent-soft group-hover:ring-accent-soft/60"
                 />
                 <div className="row-item flex flex-wrap items-baseline gap-x-8 gap-y-1.5">
-                  <h3 className="font-mono text-[11px] tracking-[0.24em] text-mute transition-colors duration-300 group-hover:text-fg">
+                  <h3 className="font-mono text-[12px] tracking-[0.24em] text-mute transition-colors duration-300 group-hover:text-fg">
                     {l.en}
                   </h3>
                   <p className="text-[13.5px] leading-relaxed text-dim transition-colors duration-300 group-hover:text-mute">

@@ -22,7 +22,7 @@ export default function Numbers() {
             <div className="mt-5 text-[13.5px] tracking-wide text-mute">
               {s.cn}
             </div>
-            <div className="mt-1.5 font-mono text-[10px] tracking-[0.3em] text-dim">
+            <div className="mt-1.5 font-mono text-[11px] tracking-[0.3em] text-dim">
               {s.en}
             </div>
           </div>
