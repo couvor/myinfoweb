@@ -35,6 +35,8 @@ declare global {
 
 type Status = "idle" | "verifying" | "sending" | "sent" | "error";
 
+const MAX_MESSAGE_HEIGHT = 360;
+
 // siteverify 错误码 → 用户可读文案
 const errorText: Record<string, string> = {
   captcha_missing: "请先完成人机验证。",
@@ -255,6 +257,13 @@ export default function ContactForm() {
     e.currentTarget.style.removeProperty("--my");
   };
 
+  const handleMessageChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const el = e.currentTarget;
+    setMessageLength(el.value.length);
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, MAX_MESSAGE_HEIGHT)}px`;
+  };
+
   // 按钮点击涟漪
   const handleRippleDown = (e: React.PointerEvent<HTMLButtonElement>) => {
     const btn = e.currentTarget;
@@ -387,10 +396,10 @@ export default function ContactForm() {
               id="cf-message"
               name="message"
               required
-              rows={4}
+              rows={2}
               maxLength={5000}
               className="contact-input"
-              onChange={(e) => setMessageLength(e.target.value.length)}
+              onChange={handleMessageChange}
             />
             <span className="contact-count" aria-hidden="true">
               {messageLength} / 5000
