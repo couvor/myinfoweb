@@ -23,10 +23,6 @@ export default function Hero() {
           <span>XI&rsquo;AN MINGYANG INFORMATION TECHNOLOGY CO., LTD.</span>
         </div>
 
-        <div className="hero-eyebrow rise mb-7">
-          <i aria-hidden="true" />
-          OUR VISION · 我们的信念
-        </div>
         <h1 className="hero-title rise rise-2 font-serifcn text-[clamp(2.45rem,8.6vw,8rem)] font-black leading-[1.18] tracking-[-0.02em]">
           <span className="hero-title-soft block">以技术连接未来，</span>
           <span className="block">
