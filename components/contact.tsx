@@ -17,8 +17,13 @@ const channels = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-label="联系我们" className="relative">
-      <div className="mx-auto max-w-[1440px] px-6 py-28 lg:px-12 lg:py-44">
+    <section id="contact" aria-label="联系我们" className="contact-section relative">
+      <div className="contact-scene" aria-hidden="true">
+        <span className="contact-scene-grid" />
+        <span className="contact-scene-glow" />
+        <span className="contact-scene-glow-soft" />
+      </div>
+      <div className="relative z-[1] mx-auto max-w-[1440px] px-4 py-28 sm:px-6 lg:px-12 lg:py-44">
         <div className="reveal mb-16 flex items-center gap-4 font-mono text-[11px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">04</span>
           <span className="h-px w-12 bg-line-strong" />
@@ -34,7 +39,7 @@ export default function Contact() {
         <div className="mt-20 grid gap-16 lg:grid-cols-12">
           <div className="reveal lg:col-span-4">
             <p className="text-[13.5px] leading-[2] text-mute">
-              产品合作、技术交流，或者任何具体问题，留言给我们，会尽快回复。
+              产品合作、技术交流，或者任何具体问题，留言给我们。
             </p>
 
             <div className="mt-14">

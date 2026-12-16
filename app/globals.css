@@ -850,3 +850,528 @@ body {
   transform: scaleX(1);
   transform-origin: left;
 }
+
+/* ————————————————— 联系区 · 液态玻璃信笺 ————————————————— */
+
+.contact-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.contact-scene-grid {
+  position: absolute;
+  right: -3%;
+  top: 30%;
+  width: 760px;
+  height: 660px;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--fg) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--fg) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 76px 76px;
+  -webkit-mask-image: radial-gradient(closest-side at 55% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 55% 50%, #000 0%, transparent 100%);
+}
+
+.contact-scene-glow {
+  position: absolute;
+  right: 7%;
+  top: 34%;
+  width: 480px;
+  height: 480px;
+  border-radius: 9999px;
+  background: var(--accent);
+  opacity: 0.1;
+  filter: blur(110px);
+}
+
+.contact-scene-glow-soft {
+  position: absolute;
+  left: 34%;
+  top: 58%;
+  width: 340px;
+  height: 300px;
+  border-radius: 9999px;
+  background: var(--fg);
+  opacity: 0.045;
+  filter: blur(100px);
+}
+
+:root.dark .contact-scene-glow {
+  opacity: 0.16;
+}
+
+/* 信笺：半透明纸面 + 模糊增饱和 + 内缘高光 */
+.contact-sheet {
+  --sheet-bg: color-mix(in srgb, var(--bg) 56%, transparent);
+  --sheet-border: color-mix(in srgb, var(--fg) 12%, transparent);
+  --sheet-hi: rgb(255 255 255 / 0.5);
+  --sheet-lo: color-mix(in srgb, var(--fg) 7%, transparent);
+  --sheet-sheen: rgb(255 255 255 / 0.22);
+  --field-hi: rgb(255 255 255 / 0.45);
+  --sheet-shadow:
+    inset 0 1px 0 var(--sheet-hi),
+    inset 0 -1px 0 var(--sheet-lo),
+    0 24px 80px rgb(23 23 27 / 0.12),
+    0 2px 6px rgb(23 23 27 / 0.04);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 540px;
+  padding: 2.5rem;
+  background: var(--sheet-bg);
+  border: 1px solid var(--sheet-border);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+  box-shadow: var(--sheet-shadow);
+}
+
+:root.dark .contact-sheet {
+  --sheet-bg: color-mix(in srgb, var(--bg) 54%, transparent);
+  --sheet-hi: rgb(255 255 255 / 0.14);
+  --sheet-lo: color-mix(in srgb, var(--fg) 10%, transparent);
+  --sheet-sheen: rgb(255 255 255 / 0.09);
+  --field-hi: rgb(255 255 255 / 0.06);
+  --sheet-shadow:
+    inset 0 1px 0 var(--sheet-hi),
+    inset 0 -1px 0 var(--sheet-lo),
+    0 24px 80px rgb(0 0 0 / 0.5),
+    0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.contact-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    440px 260px at var(--mx, 78%) var(--my, 0%),
+    var(--sheet-sheen),
+    transparent 72%
+  );
+  opacity: 0.55;
+  transition: opacity 0.45s ease;
+}
+
+.contact-sheet:hover::after {
+  opacity: 1;
+}
+
+.contact-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--sheet-border);
+}
+
+.contact-sheet-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+
+.contact-sheet-title i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.contact-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contact-fields-row + .contact-field,
+.contact-field + .contact-fields-row {
+  margin-top: 24px;
+}
+
+.contact-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
+  transition: color 0.25s ease;
+}
+
+.contact-field:focus-within .contact-label {
+  color: var(--fg);
+}
+
+.contact-input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  background: color-mix(in srgb, var(--surface) 34%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 var(--field-hi);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+  outline: none;
+  -webkit-appearance: none;
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.contact-input::placeholder {
+  color: var(--mute);
+  opacity: 0.75;
+}
+
+.contact-input:hover {
+  border-color: color-mix(in srgb, var(--fg) 34%, transparent);
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+}
+
+.contact-input:focus {
+  border-color: var(--accent-soft);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  box-shadow:
+    0 0 0 3px rgb(29 103 234 / 0.15),
+    inset 0 1px 0 var(--field-hi);
+}
+
+.contact-field-message {
+  position: relative;
+  margin-top: 24px;
+}
+
+textarea.contact-input {
+  height: auto;
+  min-height: 148px;
+  padding: 12px 14px 30px;
+  resize: none;
+  line-height: 1.8;
+}
+
+.contact-count {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.contact-submit {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sheet-border);
+}
+
+.contact-verify {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contact-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.contact-note.is-error {
+  color: #c2353a;
+}
+
+:root.dark .contact-note.is-error {
+  color: #ff7075;
+}
+
+/* 按钮：收紧、回弹、涟漪（仅联系区） */
+.contact-sheet .btn {
+  --ripple: color-mix(in srgb, var(--accent) 26%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  transition:
+    transform 0.36s cubic-bezier(0.2, 1.15, 0.3, 1),
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-sheet .btn::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--ripple) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-sheet .btn.rippling::before {
+  animation: contact-btn-ripple 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes contact-btn-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(16);
+    opacity: 0;
+  }
+}
+
+.contact-sheet .btn-label,
+.contact-sheet .btn-slot {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-sheet .btn-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.contact-sheet .btn-arrow {
+  display: inline-block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-sheet .btn:hover .btn-arrow {
+    transform: translateX(2px);
+  }
+}
+
+.contact-sheet .btn-primary {
+  --ripple: rgb(255 255 255 / 0.55);
+}
+
+.contact-sheet .btn:not(.is-loading):active {
+  transform: translateY(1px) scale(0.982);
+  transition:
+    transform 0.075s cubic-bezier(0.2, 0, 0.4, 1),
+    background-color 0.09s ease,
+    box-shadow 0.09s ease;
+}
+
+.contact-sheet .btn-primary:not(:disabled):not(.is-loading):active {
+  background: color-mix(in srgb, var(--accent) 86%, black);
+  border-color: color-mix(in srgb, var(--accent) 82%, black);
+  box-shadow:
+    inset 0 1px 0 var(--bevel),
+    inset 0 2px 6px rgb(8 20 50 / 0.32);
+}
+
+.contact-sheet .btn-ghost:not(.is-loading):active {
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+  box-shadow: inset 0 2px 5px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.contact-sheet .btn.is-loading {
+  pointer-events: none;
+}
+
+/* 成功态 */
+.contact-sent-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 0 16px;
+}
+
+.contact-sent-title {
+  margin: 0;
+  font-family: var(--font-serifcn);
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.4;
+}
+
+.contact-sent-title .it {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent-soft);
+}
+
+.contact-sent-note {
+  margin: 20px 0 0;
+  font-size: 13.5px;
+  line-height: 2;
+  color: var(--mute);
+}
+
+.contact-sent-rule {
+  height: 1px;
+  margin: 28px 0 0;
+  background: var(--sheet-border);
+}
+
+.contact-sent-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.contact-sent-actions {
+  margin-top: 32px;
+}
+
+@keyframes contact-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-sent-body > * {
+  animation: contact-rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.contact-sent-body > *:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.contact-sent-body > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.contact-sent-body > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+.contact-sent-body > *:nth-child(4) {
+  animation-delay: 0.27s;
+}
+.contact-sent-body > *:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+@media (max-width: 1023px) {
+  .contact-sheet {
+    min-height: 0;
+    padding: 24px;
+  }
+  .contact-submit {
+    align-items: stretch;
+  }
+  .contact-verify {
+    width: 100%;
+  }
+  .contact-submit .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 639px) {
+  .contact-sheet {
+    padding: 22px 12px;
+  }
+  .contact-sheet-head {
+    margin-bottom: 24px;
+  }
+  .contact-fields-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .contact-scene-grid {
+    right: -55%;
+    top: 42%;
+    width: 620px;
+    height: 600px;
+  }
+  .contact-scene-glow {
+    right: -18%;
+    top: 46%;
+    width: 360px;
+    height: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-sheet::after,
+  .contact-sheet .btn,
+  .contact-sheet .btn::before,
+  .contact-sheet .btn-arrow {
+    transition: none;
+    animation: none;
+  }
+  .contact-sent-body > * {
+    animation: none;
+  }
+}

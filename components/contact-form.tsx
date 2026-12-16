@@ -63,6 +63,7 @@ export default function ContactForm() {
   const [rcToken, setRcToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
+  const [messageLength, setMessageLength] = useState(0);
 
   const busy = status === "verifying" || status === "sending";
 
@@ -222,6 +223,7 @@ export default function ContactForm() {
       const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && result.ok) {
         setStatus("sent");
+        setMessageLength(0);
         form.reset();
         // Turnstile token 已被服务器消耗，回来再写时需要重新签发
         setTsToken("");
@@ -241,35 +243,36 @@ export default function ContactForm() {
     }
   };
 
-  const fieldLabel =
-    "block font-mono text-[10.5px] tracking-[0.3em] text-dim uppercase";
-  const fieldInput =
-    "mt-2 w-full bg-transparent border-b border-line py-3 text-[1.05rem] text-fg placeholder:text-dim outline-none transition-colors duration-300 focus:border-accent-soft";
+  // 卡片高光跟随指针
+  const handleSheetMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+  };
+  const handleSheetLeave = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.removeProperty("--mx");
+    e.currentTarget.style.removeProperty("--my");
+  };
 
-  if (status === "sent") {
-    return (
-      <div className="flex h-full flex-col justify-center" aria-live="polite">
-        <p className="font-serifcn text-[clamp(1.6rem,3vw,2.4rem)] font-semibold leading-snug">
-          已收到。
-          <span className="font-serif font-normal italic text-accent-soft"> Thank you.</span>
-        </p>
-        <p className="mt-5 max-w-md text-[13.5px] leading-[2] text-mute">
-          留言已送达，重要信息请使用电子邮件联系。
-        </p>
-        <button
-          type="button"
-          className="btn btn-ghost mt-10 self-start"
-          onClick={() => {
-            setRcToken("");
-            setStatus("idle");
-            setNote("");
-          }}
-        >
-          再写一条 <span aria-hidden>↺</span>
-        </button>
-      </div>
-    );
-  }
+  // 按钮点击涟漪
+  const handleRippleDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const btn = e.currentTarget;
+    if (btn.disabled) return;
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty("--rx", `${e.clientX - rect.left}px`);
+    btn.style.setProperty("--ry", `${e.clientY - rect.top}px`);
+    btn.classList.remove("rippling");
+    void btn.offsetWidth;
+    btn.classList.add("rippling");
+  };
+  const handleRippleEnd = (e: React.AnimationEvent<HTMLButtonElement>) => {
+    if (e.animationName === "contact-btn-ripple") {
+      e.currentTarget.classList.remove("rippling");
+    }
+  };
+
+  const sent = status === "sent";
 
   return (
     <>
@@ -285,90 +288,152 @@ export default function ContactForm() {
         crossOrigin="anonymous"
         onReady={() => setRcReady(true)}
       />
-      <form onSubmit={onSubmit} noValidate>
-        <div className="grid gap-10 sm:grid-cols-2">
-          <div>
-            <label htmlFor="cf-name" className={fieldLabel}>
-              Name · 姓名（选填）
-            </label>
-            <input
-              id="cf-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              maxLength={80}
-              placeholder="怎么称呼你"
-              className={fieldInput}
-            />
+
+      {sent ? (
+        <div
+          className="contact-sheet"
+          aria-live="polite"
+          onMouseMove={handleSheetMove}
+          onMouseLeave={handleSheetLeave}
+        >
+          <div className="contact-sheet-head">
+            <span className="contact-sheet-title">
+              <i aria-hidden="true" />
+              留言 · MESSAGE
+            </span>
           </div>
-          <div>
-            <label htmlFor="cf-email" className={fieldLabel}>
-              Email · 邮箱
+          <div className="contact-sent-body">
+            <p className="contact-sent-title">
+              已收到。
+              <span className="it"> Thank you.</span>
+            </p>
+            <p className="contact-sent-note">留言已送达，我们会通过你留下的邮箱与你联系。</p>
+            <div className="contact-sent-rule" aria-hidden="true" />
+            <div className="contact-sent-meta">
+              <span>回复渠道 · 邮箱</span>
+              <span>状态 · 已进入收件队列</span>
+            </div>
+            <div className="contact-sent-actions">
+              <button
+                type="button"
+                className="btn btn-ghost"
+                onPointerDown={handleRippleDown}
+                onAnimationEnd={handleRippleEnd}
+                onClick={() => {
+                  setRcToken("");
+                  setMessageLength(0);
+                  setStatus("idle");
+                  setNote("");
+                }}
+              >
+                <span className="btn-label">再写一条</span>
+                <span aria-hidden className="btn-slot">
+                  <span className="btn-arrow">↺</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <form
+          className="contact-sheet"
+          onSubmit={onSubmit}
+          noValidate
+          onMouseMove={handleSheetMove}
+          onMouseLeave={handleSheetLeave}
+        >
+          <div className="contact-sheet-head">
+            <span className="contact-sheet-title">
+              <i aria-hidden="true" />
+              留言 · MESSAGE
+            </span>
+          </div>
+
+          <div className="contact-fields-row">
+            <div className="contact-field">
+              <label htmlFor="cf-name" className="contact-label">
+                姓名
+              </label>
+              <input
+                id="cf-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                maxLength={80}
+                className="contact-input"
+              />
+            </div>
+            <div className="contact-field">
+              <label htmlFor="cf-email" className="contact-label">
+                邮箱
+              </label>
+              <input
+                id="cf-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                maxLength={200}
+                className="contact-input"
+              />
+            </div>
+          </div>
+
+          <div className="contact-field contact-field-message">
+            <label htmlFor="cf-message" className="contact-label">
+              留言
             </label>
-            <input
-              id="cf-email"
-              name="email"
-              type="email"
-              autoComplete="email"
+            <textarea
+              id="cf-message"
+              name="message"
               required
-              maxLength={200}
-              placeholder="you@example.com"
-              className={fieldInput}
+              rows={4}
+              maxLength={5000}
+              className="contact-input"
+              onChange={(e) => setMessageLength(e.target.value.length)}
             />
+            <span className="contact-count" aria-hidden="true">
+              {messageLength} / 5000
+            </span>
           </div>
-        </div>
 
-        <div className="mt-10">
-          <label htmlFor="cf-message" className={fieldLabel}>
-            Message · 留言
-          </label>
-          <textarea
-            id="cf-message"
-            name="message"
-            required
-            rows={4}
-            maxLength={5000}
-            placeholder="想聊点什么：合作、产品，或任何具体问题"
-            className={`${fieldInput} resize-none leading-relaxed`}
-          />
-        </div>
-
-        {/* 提交区：细线收束表单，验证居左、动作居右，像签名栏一样收尾 */}
-        <div className="mt-14 border-t border-line pt-8">
-          <div className="flex flex-wrap items-center justify-between gap-8">
-            <div ref={attachRcHolder} aria-label="Google 人机验证" />
+          <div className="contact-submit">
+            <div className="contact-verify">
+              <div ref={attachRcHolder} aria-label="Google 人机验证" />
+              <div ref={attachTsHolder} aria-label="进站人机验证" />
+              {note && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`contact-note ${status === "error" ? "is-error" : ""}`}
+                >
+                  {note}
+                </p>
+              )}
+            </div>
             <button
               type="submit"
-              className="btn btn-primary"
+              className={`btn btn-primary ${busy ? "is-loading" : ""}`}
               disabled={busy || !rcToken}
               aria-busy={busy}
               title={rcToken ? "" : "请先完成「我不是机器人」验证"}
+              onPointerDown={handleRippleDown}
+              onAnimationEnd={handleRippleEnd}
             >
-              {status === "verifying"
-                ? "人机验证中"
-                : status === "sending"
-                  ? "发送中"
-                  : "发送留言"}
+              <span className="btn-label">
+                {status === "verifying"
+                  ? "人机验证中"
+                  : status === "sending"
+                    ? "发送中"
+                    : "发送留言"}
+              </span>
               <span aria-hidden className="btn-slot">
-                {busy ? <span className="btn-spin" /> : "→"}
+                {busy ? <span className="btn-spin" /> : <span className="btn-arrow">→</span>}
               </span>
             </button>
           </div>
-
-          <div className="mt-5 flex flex-wrap items-center gap-6">
-            <div ref={attachTsHolder} aria-label="进站人机验证" />
-            <p
-              role="status"
-              aria-live="polite"
-              className={`font-mono text-[12px] tracking-[0.08em] ${
-                status === "error" ? "text-accent-soft" : "text-dim"
-              }`}
-            >
-              {rcToken ? note : "发送前请先完成「我不是机器人」验证"}
-            </p>
-          </div>
-        </div>
-      </form>
+        </form>
+      )}
     </>
   );
 }
