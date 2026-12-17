@@ -1136,6 +1136,10 @@ textarea.contact-input {
   max-width: 100%;
 }
 
+.contact-turnstile {
+  min-height: 65px;
+}
+
 .contact-note {
   margin: 0;
   font-family: var(--font-mono);

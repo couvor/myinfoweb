@@ -3,10 +3,10 @@
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// 进站验证：Cloudflare Turnstile（低风险静默通过，高风险才弹挑战）
+// 人机验证：Cloudflare Turnstile 常显（低风险自动通过并显示成功状态，高风险需勾选）
 const TURNSTILE_SITE_KEY = "0x4AAAAAAFOx-yRO2d8yNr05";
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-// 提交验证：Google reCAPTCHA v2 勾选框（官方国内可访问镜像域名，与 google.com 等价）
+// 兜底验证：Turnstile 出错/超时才显示 Google reCAPTCHA v2 勾选框（国内可访问镜像域名）
 const RECAPTCHA_SITE_KEY = "6Ldnk-EtAAAAANsujJQFeyQNSE4GfJb94eMpKF-q";
 const RECAPTCHA_SRC = "https://www.recaptcha.net/recaptcha/api.js?render=explicit&hl=zh-CN";
 
@@ -53,6 +53,8 @@ export default function ContactForm() {
   const tsHolder = useRef<HTMLDivElement | null>(null);
   const tsWidgetId = useRef<string | undefined>(undefined);
   const tsInteractive = useRef(false);
+  const tsTokenRef = useRef("");
+  const fallbackRef = useRef(false);
   const tsResolve = useRef<((token: string) => void) | null>(null);
   const tsReject = useRef<((e: Error) => void) | null>(null);
 
@@ -63,6 +65,7 @@ export default function ContactForm() {
   const [rcReady, setRcReady] = useState(false);
   const [tsToken, setTsToken] = useState("");
   const [rcToken, setRcToken] = useState("");
+  const [showRecaptcha, setShowRecaptcha] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
   const [messageLength, setMessageLength] = useState(0);
@@ -79,6 +82,19 @@ export default function ContactForm() {
     else if (!token && reject) reject(new Error("challenge"));
   };
 
+  // 切换到 reCAPTCHA：同一时间只显示一个验证框，Turnstile 必须移除而不是与谷歌框并排
+  const fallbackToRecaptcha = useCallback(() => {
+    if (fallbackRef.current || tsTokenRef.current) return;
+    fallbackRef.current = true;
+    setTsToken("");
+    if (tsWidgetId.current) {
+      try { window.turnstile?.remove(tsWidgetId.current); } catch { /* 已移除 */ }
+      tsWidgetId.current = undefined;
+    }
+    setShowRecaptcha(true);
+    setNote("Cloudflare 验证不可用，已切换到 Google 验证。");
+  }, []);
+
   const renderTurnstile = useCallback(() => {
     if (!tsHolder.current || !window.turnstile || tsWidgetId.current) return;
     const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
@@ -86,19 +102,24 @@ export default function ContactForm() {
       sitekey: TURNSTILE_SITE_KEY,
       action: "contact",
       theme,
-      appearance: "interaction-only",
+      appearance: "always",
       "refresh-expired": "auto",
       callback: (token: string) => {
+        tsTokenRef.current = token;
         setTsToken(token);
         settleTsToken(token);
       },
       "error-callback": () => {
-        setTsToken("");
         settleTsToken();
+        fallbackToRecaptcha();
       },
       "timeout-callback": () => {
-        setTsToken("");
         settleTsToken();
+        fallbackToRecaptcha();
+      },
+      "expired-callback": () => {
+        tsTokenRef.current = "";
+        setTsToken("");
       },
       "before-interactive-callback": () => {
         tsInteractive.current = true;
@@ -109,7 +130,7 @@ export default function ContactForm() {
         setNote("");
       },
     });
-  }, []);
+  }, [fallbackToRecaptcha]);
 
   const attachTsHolder = useCallback(
     (el: HTMLDivElement | null) => {
@@ -122,6 +143,14 @@ export default function ContactForm() {
     },
     [renderTurnstile],
   );
+
+  useEffect(() => {
+    // Turnstile 脚本被拦/加载挂住时 error-callback 永远不会触发，10 秒无脚本就切谷歌
+    const t = setTimeout(() => {
+      if (!window.turnstile) fallbackToRecaptcha();
+    }, 10000);
+    return () => clearTimeout(t);
+  }, [fallbackToRecaptcha]);
 
   useEffect(() => {
     // 不能用 turnstile.ready()：next/script 注入的 api.js 带 async 属性，ready() 会直接抛
@@ -161,12 +190,13 @@ export default function ContactForm() {
   );
 
   useEffect(() => {
-    if (rcReady) window.grecaptcha?.ready(renderRecaptcha);
-  }, [rcReady, renderRecaptcha]);
+    if (rcReady && showRecaptcha) window.grecaptcha?.ready(renderRecaptcha);
+  }, [rcReady, showRecaptcha, renderRecaptcha]);
 
   const resetTurnstile = () => {
+    tsTokenRef.current = "";
     setTsToken("");
-    window.turnstile?.reset(tsWidgetId.current);
+    if (tsWidgetId.current) window.turnstile?.reset(tsWidgetId.current);
   };
   const resetRecaptcha = () => {
     setRcToken("");
@@ -177,7 +207,7 @@ export default function ContactForm() {
     e.preventDefault();
     if (busy) return;
 
-    if (!rcToken) {
+    if (!rcToken && !tsToken) {
       setStatus("error");
       setNote(errorText.captcha_missing);
       return;
@@ -189,7 +219,7 @@ export default function ContactForm() {
     let turnstileToken = tsWidgetId.current
       ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
       : "";
-    if (!turnstileToken) {
+    if (!turnstileToken && !rcToken) {
       setStatus("verifying");
       setNote("");
       if (!tsInteractive.current) resetTurnstile();
@@ -228,8 +258,10 @@ export default function ContactForm() {
         setMessageLength(0);
         form.reset();
         // Turnstile token 已被服务器消耗，回来再写时需要重新签发
+        tsTokenRef.current = "";
         setTsToken("");
-        window.turnstile?.reset(tsWidgetId.current);
+        if (tsWidgetId.current) window.turnstile?.reset(tsWidgetId.current);
+        resetRecaptcha();
       } else {
         setStatus("error");
         setNote(errorText[result.error ?? ""] ?? "发送失败，请稍后再试。");
@@ -287,9 +319,10 @@ export default function ContactForm() {
     <>
       <Script
         src={TURNSTILE_SRC}
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         crossOrigin="anonymous"
         onReady={() => setTsReady(true)}
+        onError={() => fallbackToRecaptcha()}
       />
       <Script
         src={RECAPTCHA_SRC}
@@ -408,8 +441,10 @@ export default function ContactForm() {
 
           <div className="contact-submit">
             <div className="contact-verify">
-              <div ref={attachRcHolder} aria-label="Google 人机验证" />
-              <div ref={attachTsHolder} aria-label="进站人机验证" />
+              {!showRecaptcha && (
+                <div ref={attachTsHolder} className="contact-turnstile" aria-label="人机验证" />
+              )}
+              {showRecaptcha && <div ref={attachRcHolder} aria-label="Google 人机验证" />}
               {note && (
                 <p
                   role="status"
@@ -423,9 +458,9 @@ export default function ContactForm() {
             <button
               type="submit"
               className={`btn btn-primary ${busy ? "is-loading" : ""}`}
-              disabled={busy || !rcToken}
+              disabled={busy || (!rcToken && !tsToken)}
               aria-busy={busy}
-              title={rcToken ? "" : "请先完成「我不是机器人」验证"}
+              title={rcToken || tsToken ? "" : "请先完成人机验证"}
               onPointerDown={handleRippleDown}
               onAnimationEnd={handleRippleEnd}
             >
