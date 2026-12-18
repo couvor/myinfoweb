@@ -123,7 +123,6 @@ export default function ContactForm() {
       },
       "before-interactive-callback": () => {
         tsInteractive.current = true;
-        setNote("检测到访问风险较高，请完成人机验证。");
       },
       "after-interactive-callback": () => {
         tsInteractive.current = false;
