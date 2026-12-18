@@ -87,6 +87,7 @@ export default function ContactForm() {
   const fallbackToRecaptcha = useCallback(() => {
     if (fallbackRef.current || tsTokenRef.current) return;
     fallbackRef.current = true;
+    tsTokenRef.current = "";
     setTsToken("");
     if (tsWidgetId.current) {
       try { window.turnstile?.remove(tsWidgetId.current); } catch { /* 已移除 */ }
@@ -212,10 +213,12 @@ export default function ContactForm() {
 
     // 提交时以组件实时响应为准，避免状态闭包里拿到旧 token
     const recaptchaToken =
+      rcTokenRef.current ||
+      rcToken ||
       (rcWidgetId.current !== undefined
         ? window.grecaptcha?.getResponse(rcWidgetId.current)
-        : "") || rcTokenRef.current;
-    if (!recaptchaToken && !tsTokenRef.current) {
+        : "");
+    if (!recaptchaToken && !tsTokenRef.current && !tsToken) {
       setStatus("error");
       setNote(errorText.captcha_missing);
       return;
@@ -224,10 +227,13 @@ export default function ContactForm() {
     const form = e.currentTarget;
 
     // Turnstile token 应在进站时就绪；过期自动续签。缺失时（被消耗/出错）重跑一遍并等待结果
-    let turnstileToken =
-      (tsWidgetId.current
-        ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
-        : "") || tsTokenRef.current;
+    let turnstileToken = fallbackRef.current
+      ? ""
+      : tsTokenRef.current ||
+        tsToken ||
+        (tsWidgetId.current
+          ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
+          : "");
     if (!turnstileToken && !recaptchaToken) {
       setStatus("verifying");
       setNote("");
