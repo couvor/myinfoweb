@@ -60,6 +60,7 @@ export default function ContactForm() {
 
   const rcHolder = useRef<HTMLDivElement | null>(null);
   const rcWidgetId = useRef<number | undefined>(undefined);
+  const rcTokenRef = useRef("");
 
   const [tsReady, setTsReady] = useState(false);
   const [rcReady, setRcReady] = useState(false);
@@ -164,12 +165,14 @@ export default function ContactForm() {
     rcWidgetId.current = window.grecaptcha.render(rcHolder.current, {
       sitekey: RECAPTCHA_SITE_KEY,
       theme,
-      callback: (t: string) => setRcToken(t),
+      callback: (t: string) => { rcTokenRef.current = t; setRcToken(t); setNote(""); },
       "expired-callback": () => {
+        rcTokenRef.current = "";
         setRcToken("");
         setNote("Google 验证已过期，请重新勾选。");
       },
       "error-callback": () => {
+        rcTokenRef.current = "";
         setRcToken("");
         setNote("Google 人机验证出错，请重试。");
       },
@@ -198,6 +201,7 @@ export default function ContactForm() {
     if (tsWidgetId.current) window.turnstile?.reset(tsWidgetId.current);
   };
   const resetRecaptcha = () => {
+    rcTokenRef.current = "";
     setRcToken("");
     window.grecaptcha?.reset(rcWidgetId.current);
   };
@@ -206,7 +210,12 @@ export default function ContactForm() {
     e.preventDefault();
     if (busy) return;
 
-    if (!rcToken && !tsToken) {
+    // 提交时以组件实时响应为准，避免状态闭包里拿到旧 token
+    const recaptchaToken =
+      (rcWidgetId.current !== undefined
+        ? window.grecaptcha?.getResponse(rcWidgetId.current)
+        : "") || rcTokenRef.current;
+    if (!recaptchaToken && !tsTokenRef.current) {
       setStatus("error");
       setNote(errorText.captcha_missing);
       return;
@@ -215,10 +224,11 @@ export default function ContactForm() {
     const form = e.currentTarget;
 
     // Turnstile token 应在进站时就绪；过期自动续签。缺失时（被消耗/出错）重跑一遍并等待结果
-    let turnstileToken = tsWidgetId.current
-      ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
-      : "";
-    if (!turnstileToken && !rcToken) {
+    let turnstileToken =
+      (tsWidgetId.current
+        ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
+        : "") || tsTokenRef.current;
+    if (!turnstileToken && !recaptchaToken) {
       setStatus("verifying");
       setNote("");
       if (!tsInteractive.current) resetTurnstile();
@@ -248,7 +258,7 @@ export default function ContactForm() {
           email: data.get("email"),
           message: data.get("message"),
           turnstileToken,
-          recaptchaToken: rcToken,
+          recaptchaToken,
         }),
       });
       const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
