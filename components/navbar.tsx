@@ -74,7 +74,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://github.com/couvor/monituos"
+            href="https://github.com/xamyinfo/monitus"
             target="_blank"
             rel="noreferrer"
             aria-label="Monitus GitHub 仓库"
@@ -147,7 +147,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="https://github.com/couvor/monituos"
+            href="https://github.com/xamyinfo/monitus"
             target="_blank"
             rel="noreferrer"
             className={`mt-10 flex items-center gap-2 font-mono text-[12px] tracking-[0.28em] text-mute transition-all duration-700 ${

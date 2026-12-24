@@ -47,7 +47,7 @@ export default function Footer() {
               </Link>
             ))}
             <a
-              href="https://github.com/couvor/monituos"
+              href="https://github.com/xamyinfo/monitus"
               target="_blank"
               rel="noreferrer"
               className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors hover:text-fg"

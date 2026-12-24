@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const EMAIL = "hr@mingyanginfo.com";
-const GITHUB_URL = "https://github.com/couvor/monituos";
+const EMAIL = "contact@mingyanginfo.com";
+const GITHUB_URL = "https://github.com/xamyinfo/monitus";
 const WECHAT_NAME = "学桥";
 const ADDRESS = "陕西省西安市雁塔区电子三路悦熙广场";
 
@@ -165,7 +165,7 @@ export default function ContactDetails() {
             </span>
             <span className="contact-details-text">
               <span className="contact-details-label">GitHub</span>
-              <span className="contact-details-value">couvor/monituos</span>
+              <span className="contact-details-value">xamyinfo/monitus</span>
             </span>
           </a>
           <CopyButton

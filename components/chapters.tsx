@@ -5,32 +5,32 @@ const monitus = {
   marker: "02·A",
   field: "PRODUCT / SECURITY",
   ghost: "01",
-  desc: "面向软件供应链的安全检测工具。检测分两层：静态规则负责确定性检查，每一条结论都可以解释；语义层面的问题交给运行在华为昇腾 NPU 上的微调 Qwen 模型。检测范围包括依赖漏洞、许可证合规、SBOM、恶意代码和项目安全态势，提供 CLI 与 Web API 两种入口，可接入开发、构建或发布环节。",
+  desc: "AI 驱动的软件供应链安全检测工具。以华为昇腾 NPU 与微调千问（Qwen）大模型为智能分析底座，采用「规则 + AI 双引擎」架构，把安全检测嵌入软件开发、构建与发布的全流程。",
   langs: ["PYTHON", "JAVASCRIPT / TS", "JAVA", "GO", "RUST"],
   caps: [
     {
       t: "依赖漏洞检测",
-      d: "解析依赖清单与锁文件，对照 OSV、NVD 判断受影响的版本区间；命中已知 CVE 时给出可用的修复版本。",
+      d: "解析项目依赖清单，比对 OSV / NVD 漏洞库与版本区间，定位已知 CVE 并给出修复版本建议。",
     },
     {
       t: "许可证合规",
-      d: "递归检查直接与间接依赖的许可证，按允许、警告、禁止分级，在引入前标出冲突条款与传染性风险。",
+      d: "按允许、警告、禁止三级策略审查依赖许可证，提前暴露版权与合规隐患。",
     },
     {
       t: "SBOM 生成",
-      d: "支持导出 CycloneDX 1.5 与 SPDX 2.3 两种物料清单，包含组件、版本及依赖关系，可直接用于下游合规审查。",
+      d: "输出 CycloneDX 1.5 与 SPDX 2.3 标准软件物料清单，支撑供应链透明度建设。",
     },
     {
       t: "AI 恶意代码检测",
-      d: "先用启发式规则筛选，再由模型复核可疑代码，覆盖后门、挖矿、窃密、代码混淆、反弹 Shell 等行为。",
+      d: "启发式规则预过滤，叠加 AI 语义分析，识别后门、挖矿、窃密、混淆与反弹 Shell 等行为。",
     },
     {
       t: "安全态势评估",
-      d: "依据依赖健康度、维护者信任、更新频率、代码质量、安全实践与历史安全事件六个维度评分，给出 A 至 F 评级。",
+      d: "从依赖健康度、维护者信任、更新频率、代码质量、安全实践与已知安全事件六个维度评分，输出 A—F 评级。",
     },
     {
       t: "多入口交付",
-      d: "CLI 与 Web API 均可输出报告，支持 JSON、HTML、Markdown、SARIF 格式；退出码随严重级别变化，接入 CI/CD 或代码扫描平台无需额外适配。",
+      d: "CLI 与 Web API 双入口，JSON / HTML / Markdown / SARIF 四种报告，按严重度控制流水线退出码。",
     },
   ],
 };
@@ -39,53 +39,32 @@ const xueqiao = {
   marker: "02·B",
   field: "PRODUCT / EDUCATION",
   ghost: "02",
-  desc: "面向家教场景的微信小程序。按课次记录出勤、授课内容、作业与课堂表现，生成点评发送给家长，长期积累为持续的学员档案。不改变老师原有的上课方式，课后补录即可。",
-  roles: [
-    {
-      name: "家教老师",
-      en: "TEACHER",
-      d: "按课次记录课堂、生成点评、跟进作业",
-    },
-    {
-      name: "学生",
-      en: "STUDENT",
-      d: "查看课程计划与薄弱知识点，完成作业",
-    },
-    {
-      name: "家长",
-      en: "PARENT",
-      d: "接收课堂反馈，按阶段了解学习进度",
-    },
-    {
-      name: "家教工作室",
-      en: "STUDIO",
-      d: "统一查看教师、学员与课时情况",
-    },
-  ],
+  desc: "面向家教场景的微信小程序。围绕「记录课堂、形成点评、同步家长、持续跟进」构建产品闭环，把分散的教学信息整理为可持续更新的学员档案，不改变原有授课方式。",
+  langs: ["家教老师", "学生", "家长", "家教工作室"],
   caps: [
     {
       t: "学员档案",
-      d: "基础信息、学习目标、薄弱知识点与课程计划统一归档，上课前可以确认上次讲到的位置。",
+      d: "基础信息、学习目标、薄弱知识点与课程计划，帮助老师课前快速回顾。",
     },
     {
       t: "课堂记录",
-      d: "按课次记录出勤、授课内容、课堂表现与本次作业，形成连续的授课记录。",
+      d: "出勤、授课内容、课堂表现与本次作业，课程信息连续沉淀、无需重新回忆。",
     },
     {
       t: "学习点评",
-      d: "按学科和场景提供点评模板，结合当次课堂记录生成点评，老师可修改后发送。",
+      d: "按学科与场景套用点评模板，形成个性化学习反馈，提升表达一致性。",
     },
     {
       t: "作业跟进",
-      d: "记录作业内容与完成情况，布置、检查、复习对应到具体课次，未完成的作业可以查到。",
+      d: "记录作业内容与完成情况，形成布置、检查、复习的完整闭环。",
     },
     {
       t: "家长反馈",
-      d: "按阶段汇总课堂记录，生成给家长看的反馈，包含学习内容、学生表现与后续安排。",
+      d: "把课堂记录整理为家长易读的课后反馈，说明学习内容、表现与后续安排。",
     },
     {
       t: "学习看板",
-      d: "统计课时、作业完成度与薄弱知识点的变化，按阶段查看学习进度，作为与家长沟通的依据。",
+      d: "汇总课时、作业完成与薄弱点变化，让学习趋势与阶段目标进度可视。",
     },
   ],
 };
@@ -131,7 +110,7 @@ function ChapterHeader({
   subtitle: string;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
+    <div className="reveal flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
       <div>
         <div className="mb-8 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">{marker}</span>
@@ -158,7 +137,7 @@ export default function Chapters() {
     <section id="products" aria-label="产品线" className="relative">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* ——— Monitus ——— */}
-        <div className="section-fade pb-32 lg:pb-44">
+        <div className="pb-32 lg:pb-44">
           <ChapterHeader
             marker={monitus.marker}
             field={monitus.field}
@@ -171,19 +150,20 @@ export default function Chapters() {
             subtitle="软件供应链安全检测工具"
           />
 
-          <div className="mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-            <span className="mt-[2px] shrink-0 border-l border-line-strong pl-3">
-              MIT LICENSE
-            </span>
-            <p className="max-w-[58ch] font-sans text-[13px] leading-[1.95] tracking-normal text-mute">
-              Monitus 以 MIT 协议开源：自由使用、修改和商用，保留版权与许可声明即可。
-            </p>
-          </div>
+          <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+            {["MIT LICENSE", "CLI — SCG", "WEB API", "CI/CD", "V0.1.0 ALPHA"].map(
+              (t) => (
+                <li key={t} className="border-l border-line-strong pl-3">
+                  {t}
+                </li>
+              ),
+            )}
+          </ul>
 
           <TerminalDemo />
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+            <div className="reveal lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {monitus.desc}
               </p>
@@ -199,7 +179,7 @@ export default function Chapters() {
                 ))}
               </div>
               <a
-                href="https://github.com/couvor/monituos"
+                href="https://github.com/xamyinfo/monitus"
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost mt-10"
@@ -207,14 +187,14 @@ export default function Chapters() {
                 GITHUB <span aria-hidden>↗</span>
               </a>
             </div>
-            <div className="lg:w-[62%]">
+            <div className="reveal reveal-late lg:w-[62%]">
               <CapabilityRows caps={monitus.caps} />
             </div>
           </div>
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
-        <div className="section-fade pb-32 lg:pb-44">
+        <div className="pb-32 lg:pb-44">
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -228,44 +208,20 @@ export default function Chapters() {
           />
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:order-1 lg:w-[62%]">
+            <div className="reveal reveal-late lg:order-1 lg:w-[62%]">
               <CapabilityRows caps={xueqiao.caps} />
             </div>
-            <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+            <div className="reveal lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
-              <div className="mt-9">
-                <div className="flex items-baseline justify-between border-b border-line-strong pb-3 font-mono text-[11px] tracking-[0.26em] text-dim">
-                  <span>使用角色 —</span>
-                  <span className="text-accent-soft">
-                    {String(xueqiao.roles.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <ul>
-                  {xueqiao.roles.map((r, i) => (
-                    <li key={r.name} className="group border-b border-line">
-                      <div className="flex items-baseline gap-4 py-4">
-                        <span className="w-5 shrink-0 font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <span className="font-serifcn text-[16px] font-semibold tracking-wide text-fg">
-                              {r.name}
-                            </span>
-                            <span className="font-mono text-[10px] tracking-[0.22em] text-dim">
-                              {r.en}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-[12.5px] leading-[1.8] text-mute">
-                            {r.d}
-                          </p>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
+                <div className="mb-3 text-mute">使用角色 —</div>
+                {xueqiao.langs.map((l) => (
+                  <div key={l} className="border-b border-line py-1">
+                    {l}
+                  </div>
+                ))}
               </div>
               <p className="mt-10 font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
