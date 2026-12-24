@@ -90,6 +90,7 @@
 
 - 缓动统一 `cubic-bezier(0.16, 1, 0.3, 1)`；时长 0.3–1.15s；偏慢、自然
 - 进场：`.rise`（错落延迟 `.rise-2~5`）；滚动显现：`.reveal`（CSS scroll-driven，渐进增强）
+- 板块间渐入渐出：`.section-fade` + `components/section-fade.tsx`（IntersectionObserver 切换 `.is-in`；未进入时 `opacity:0 / translateY(28px) / blur(3px)`，0.9s 过渡；`html.section-fade-ready` 由脚本添加，无 JS 时内容直接可见）
 - 悬停微交互：颜色/边框/位移/下划线滑入（`.link-slide` `.name-hover`），不要弹跳缩放
 - 必须保留 `@media (prefers-reduced-motion: reduce)` 全部禁用逻辑
 
