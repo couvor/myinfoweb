@@ -28,7 +28,7 @@ export default function Tech() {
         aria-hidden
         className="ambient right-[-16vw] top-[30%] h-[46vh] w-[52vw] bg-accent opacity-[0.09]"
       />
-      <div className="relative mx-auto max-w-[1440px] px-6 py-28 lg:px-12 lg:py-44">
+      <div className="relative mx-auto max-w-[1440px] px-6 pt-28 pb-16 lg:px-12 lg:pt-44 lg:pb-24">
         <div className="mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">03</span>
           <span className="h-px w-12 bg-line-strong" />
