@@ -80,7 +80,6 @@ npm run deploy     # = next build && wrangler deploy
 
 ## 维护约定
 
-- **新增成员**：只改 `data/team.ts`，头像放 `public/team/拼音.png`，个人页路径取姓名拼音首字母（如羿德钰 → `/ydy`）；占位头像可用 `tools/placeholder-avatars.ps1` 生成（记得把新人同步进该脚本）。
 - **导航链接**：子页面跳回首页区块必须带 `/#` 前缀（如 `/#contact`），否则会变成相对子页面解析。
 - **主题切换**：统一用 `components/theme-toggle.tsx`，不要另写开关。
 - **新页面**：先读 [DESIGN_SPEC.md](DESIGN_SPEC.md)，复用现有 token、`.btn` / `.ui-icon-btn` 等材质类，禁止写死色值或另起配色。
