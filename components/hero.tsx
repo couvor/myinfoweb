@@ -1,10 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const BRAND = "明旸信息";
-const LINE_ONE = "以技术连接未来，";
-const LINE_TWO = "用智能创造价值";
+
+type Slogan = {
+  line1: string;
+  line2: string;
+  /** 第二行里要用强调色的词（可多个），不传则整行常规色 */
+  accent?: string[];
+};
+
+const SLOGANS: Slogan[] = [
+  { line1: "以技术连接未来，", line2: "用智能创造价值", accent: ["智能"] },
+  { line1: "突破技术的边界，", line2: "探索无限的可能", accent: ["无限", "可能"] },
+  { line1: "让想象不再设限，", line2: "让可能不止于此。", accent: ["可能"] },
+  { line1: "超越已知的世界，", line2: "创造未知的可能", accent: ["创造", "可能"] },
+];
 
 /** 模拟人手敲击：汉字约 150ms，标点后稍长，叠加极小的确定性抖动 */
 function typingPace(char: string) {
@@ -14,18 +26,43 @@ function typingPace(char: string) {
   return 150 + jitter;
 }
 
-/** 第二行按已敲出的长度着色：只有“智能”用强调色 */
-function renderLineTwo(text: string) {
-  const head = text.slice(0, 1);
-  const accent = text.slice(1, 3);
-  const tail = text.slice(3);
-  return (
-    <>
-      {head}
-      {accent && <span className="hero-accent">{accent}</span>}
-      {tail}
-    </>
-  );
+/** 在完整句子里找出需要着色的区间（按已敲出的前缀裁剪后再渲染） */
+function accentRanges(full: string, words: string[]): [number, number][] {
+  const ranges: [number, number][] = [];
+  for (const word of words) {
+    if (!word) continue;
+    let from = 0;
+    while (from <= full.length - word.length) {
+      const at = full.indexOf(word, from);
+      if (at < 0) break;
+      ranges.push([at, at + word.length]);
+      from = at + word.length;
+    }
+  }
+  return ranges.sort((a, b) => a[0] - b[0]);
+}
+
+/** 第二行按已敲出的长度着色：只有 accent 里的词用强调色 */
+function renderLine2(typed: string, full: string, accent?: string[]) {
+  if (!accent?.length) return typed;
+  const ranges = accentRanges(full, accent);
+  const out: ReactNode[] = [];
+  let pos = 0;
+  ranges.forEach(([start, end], i) => {
+    const s = Math.min(start, typed.length);
+    const e = Math.min(end, typed.length);
+    if (s > pos) out.push(typed.slice(pos, s));
+    if (e > s) {
+      out.push(
+        <span key={i} className="hero-accent">
+          {typed.slice(s, e)}
+        </span>,
+      );
+    }
+    pos = Math.max(pos, e);
+  });
+  if (pos < typed.length) out.push(typed.slice(pos));
+  return <>{out}</>;
 }
 
 function HeroTitle() {
@@ -33,9 +70,10 @@ function HeroTitle() {
   const [started, setStarted] = useState(false);
   const [line1, setLine1] = useState("");
   const [line2, setLine2] = useState("");
-  // 整个动画只有一个光标的位置：line1 → line2 → 结束淡出（仍留在 line2）
+  // 当前循环到第几句口号（决定第二行哪几个字用强调色）
+  const [sloganIdx, setSloganIdx] = useState(0);
+  // 整个动画只有一个光标位置：line1 或 line2
   const [caretLine, setCaretLine] = useState<"line1" | "line2">("line1");
-  const [caretVisible, setCaretVisible] = useState(true);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -56,43 +94,69 @@ function HeroTitle() {
       });
 
     (async () => {
+      const typeLine = async (
+        text: string,
+        setter: (v: string) => void,
+      ) => {
+        for (let i = 1; i <= text.length && alive; i++) {
+          setter(text.slice(0, i));
+          await sleep(typingPace(text[i - 1]));
+        }
+      };
+      const eraseLine = async (
+        text: string,
+        setter: (v: string) => void,
+        ms: number,
+      ) => {
+        for (let i = text.length - 1; i >= 0 && alive; i--) {
+          setter(text.slice(0, i));
+          await sleep(i === 0 ? 0 : ms);
+        }
+      };
+
       await sleep(200);
 
-      // 1. 先敲出“明旸信息”
-      for (let i = 1; i <= BRAND.length && alive; i++) {
-        setLine1(BRAND.slice(0, i));
-        await sleep(typingPace(BRAND[i - 1]));
-      }
+      // 1. 先敲出“明旸信息”，停留后逐字删掉
+      await typeLine(BRAND, setLine1);
       if (!alive) return;
       await sleep(1800);
-
-      // 2. 逐字删掉“明旸信息”
-      for (let i = BRAND.length - 1; i >= 0 && alive; i--) {
-        setLine1(BRAND.slice(0, i));
-        await sleep(i === 0 ? 0 : 120);
-      }
+      await eraseLine(BRAND, setLine1, 120);
       if (!alive) return;
       await sleep(320);
 
-      // 3. 敲第一行 slogan
-      for (let i = 1; i <= LINE_ONE.length && alive; i++) {
-        setLine1(LINE_ONE.slice(0, i));
-        await sleep(typingPace(LINE_ONE[i - 1]));
-      }
-      if (!alive) return;
-      await sleep(650);
+      // 2. 各句口号依次打出 → 停留 → 逐字删掉（每句只走一遍）
+      const typeSlogan = async (s: Slogan) => {
+        await typeLine(s.line1, setLine1);
+        if (!alive) return;
+        await sleep(650);
 
-      // 4. 光标移到第二行，敲第二行 slogan
-      setCaretLine("line2");
-      for (let i = 1; i <= LINE_TWO.length && alive; i++) {
-        setLine2(LINE_TWO.slice(0, i));
-        await sleep(typingPace(LINE_TWO[i - 1]));
-      }
-      if (!alive) return;
-      await sleep(180);
+        // 光标移到第二行
+        setCaretLine("line2");
+        await typeLine(s.line2, setLine2);
+      };
+      const eraseSlogan = async (s: Slogan) => {
+        // 先删第二行，再把光标移回第一行删第一行
+        await eraseLine(s.line2, setLine2, 70);
+        if (!alive) return;
+        setCaretLine("line1");
+        await eraseLine(s.line1, setLine1, 70);
+      };
 
-      // 5. 光标淡出
-      setCaretVisible(false);
+      for (let idx = 0; idx < SLOGANS.length && alive; idx++) {
+        const s = SLOGANS[idx];
+        setSloganIdx(idx);
+
+        await typeSlogan(s);
+        if (!alive) return;
+        await sleep(2200);
+        await eraseSlogan(s);
+        if (!alive) return;
+        await sleep(420);
+      }
+
+      // 3. 全部循环一遍后，停在第一句口号（不再删除，循环结束）
+      setSloganIdx(0);
+      await typeSlogan(SLOGANS[0]);
     })();
 
     return () => {
@@ -102,19 +166,18 @@ function HeroTitle() {
     };
   }, [started]);
 
-  // 隐藏时摘掉 animate-pulse，否则 pulse 的关键帧会盖掉 opacity-0，光标不会淡出
-  const caretClass = `inline-block h-[0.78em] w-[0.075em] ml-[0.06em] bg-accent-soft transition-opacity duration-300 [vertical-align:-0.04em] ${
-    caretVisible ? "opacity-100 motion-safe:animate-pulse" : "opacity-0"
-  }`;
+  const caretClass =
+    "inline-block h-[0.78em] w-[0.075em] ml-[0.06em] bg-accent-soft opacity-100 [vertical-align:-0.04em] motion-safe:animate-pulse";
 
-  const shownLine1 = started ? line1 : LINE_ONE;
-  const shownLine2 = started ? line2 : LINE_TWO;
+  const first = SLOGANS[0];
+  const activeSlogan = started ? SLOGANS[sloganIdx] : first;
+  const shownLine1 = started ? line1 : first.line1;
+  const shownLine2 = started ? line2 : first.line2;
 
   return (
     <h1 className="hero-title rise rise-2 font-serifcn text-[clamp(2.45rem,8.6vw,8rem)] font-black leading-[1.18] tracking-[-0.02em]">
       <span className="sr-only">
-        {LINE_ONE}
-        {LINE_TWO}
+        {BRAND}。{SLOGANS.map((s) => s.line1 + s.line2).join("。")}
       </span>
       <span aria-hidden="true" className="block min-h-[2.36em]">
         <span className="hero-title-soft block">
@@ -122,7 +185,7 @@ function HeroTitle() {
           {started && caretLine === "line1" && <span className={caretClass} />}
         </span>
         <span className="block">
-          {renderLineTwo(shownLine2)}
+          {renderLine2(shownLine2, activeSlogan.line2, activeSlogan.accent)}
           {started && caretLine === "line2" && <span className={caretClass} />}
         </span>
       </span>
