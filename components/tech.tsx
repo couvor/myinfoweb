@@ -56,9 +56,9 @@ export default function Tech() {
               覆盖漏洞比对、许可证策略与启发式恶意特征预过滤，秒级返回可解释结果。
             </p>
             <ul className="mt-8 space-y-2.5 font-mono text-[12px] tracking-[0.16em] text-dim">
-              <li>— 零依赖即可启动</li>
-              <li>— --no-ai 纯规则模式</li>
-              <li>— 每一项结果可追溯、可复核</li>
+              <li>零依赖即可启动</li>
+              <li>--no-ai 纯规则模式</li>
+              <li>每一项结果可追溯、可复核</li>
             </ul>
           </div>
           <div className="py-12 md:py-16 md:pl-16">
@@ -72,9 +72,9 @@ export default function Tech() {
               面向复杂、隐蔽的供应链攻击行为进行语义级深度研判，提升检出能力。
             </p>
             <ul className="mt-8 space-y-2.5 font-mono text-[12px] tracking-[0.16em] text-dim">
-              <li>— 华为昇腾 NPU 硬件加速</li>
-              <li>— 微调千问（Qwen）大模型</li>
-              <li>— CANN 8.0+ · MindSpore / MindNLP</li>
+              <li>华为昇腾 NPU 硬件加速</li>
+              <li>微调千问（Qwen）大模型</li>
+              <li>CANN 8.0+ · MindSpore / MindNLP</li>
             </ul>
           </div>
         </div>
