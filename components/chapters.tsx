@@ -150,15 +150,14 @@ export default function Chapters() {
             subtitle="软件供应链安全检测工具"
           />
 
-          <ul className="reveal mt-7 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-            {["MIT LICENSE", "CLI — SCG", "WEB API", "CI/CD", "V0.1.0 ALPHA"].map(
-              (t) => (
-                <li key={t} className="border-l border-line-strong pl-3">
-                  {t}
-                </li>
-              ),
-            )}
-          </ul>
+          <div className="reveal mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+            <span className="mt-[2px] shrink-0 border-l border-line-strong pl-3">
+              MIT LICENSE
+            </span>
+            <p className="max-w-[58ch] font-sans text-[13px] leading-[1.95] tracking-normal text-mute">
+              Monitus 以 MIT 协议开源：自由使用、修改和商用，保留版权与许可声明即可。
+            </p>
+          </div>
 
           <TerminalDemo />
 
