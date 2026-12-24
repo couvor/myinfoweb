@@ -11,4 +11,16 @@ next-env.d.ts
 
 .mimosa/
 .zcode/
+.zcodeignore
 查看留言.cmd
+
+# 构建前改名备份的旧产物（.next.old-* / out.old-*）
+.next.old-*/
+out.old-*/
+
+# 一次性视觉自检页与调试截图
+*.preview.html
+preview-assets/
+
+# agent 工作数据
+.workbuddy/

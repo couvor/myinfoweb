@@ -6,11 +6,13 @@ import Numbers from "@/components/numbers";
 import Tech from "@/components/tech";
 import Contact from "@/components/contact";
 import ExhibitionPopup from "@/components/exhibition-popup";
+import SectionFade from "@/components/section-fade";
 import Footer from "@/components/footer";
 
 export default function Home() {
   return (
     <>
+      <SectionFade />
       <Navbar />
       <main>
         <Hero />

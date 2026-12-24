@@ -23,28 +23,28 @@ const layers = [
 
 export default function Tech() {
   return (
-    <section id="tech" aria-label="技术架构" className="relative overflow-hidden">
+    <section id="tech" aria-label="技术架构" className="section-fade relative overflow-clip">
       <div
         aria-hidden
         className="ambient right-[-16vw] top-[30%] h-[46vh] w-[52vw] bg-accent opacity-[0.09]"
       />
       <div className="relative mx-auto max-w-[1440px] px-6 py-28 lg:px-12 lg:py-44">
-        <div className="reveal mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
+        <div className="mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">03</span>
           <span className="h-px w-12 bg-line-strong" />
           TECHNOLOGY
         </div>
 
-        <h2 className="reveal font-serifcn text-[clamp(2.4rem,5.4vw,4.8rem)] font-black leading-[1.15]">
+        <h2 className="font-serifcn text-[clamp(2.4rem,5.4vw,4.8rem)] font-black leading-[1.15]">
           规则 <span className="font-serif italic font-normal text-accent-soft">×</span> AI
           双引擎
         </h2>
-        <p className="reveal reveal-late mt-7 max-w-xl text-[14.5px] leading-[2] text-mute">
+        <p className="mt-7 max-w-xl text-[14.5px] leading-[2] text-mute">
           静态规则负责快速、可解释的确定性检测；AI 模型负责语义级深度研判。两类结果统一汇总为风险评分与分级报告。
         </p>
 
         {/* 双引擎对照 */}
-        <div className="reveal mt-20 grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line">
+        <div className="mt-20 grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line">
           <div className="py-12 md:py-16 md:pr-16">
             <div className="font-mono text-[11.5px] tracking-[0.3em] text-dim">
               RULES — DETERMINISTIC
@@ -80,7 +80,7 @@ export default function Tech() {
         </div>
 
         {/* 分层架构：纵向发丝线 + 节点（呼应 logo 母题） */}
-        <div className="reveal mt-24">
+        <div className="mt-24">
           <div className="mb-10 font-mono text-[11.5px] tracking-[0.3em] text-dim">
             SYSTEM ARCHITECTURE — 分层架构
           </div>

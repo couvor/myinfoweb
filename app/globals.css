@@ -234,6 +234,23 @@ body {
   }
 }
 
+/* 板块间渐入渐出：由 components/section-fade.tsx 用 IntersectionObserver 切换 .is-in，
+   进入视口时整块淡入上浮，离开视口后淡出；无 JS 时内容保持可见 */
+html.section-fade-ready .section-fade {
+  opacity: 0;
+  transform: translateY(56px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.9s cubic-bezier(0.33, 1, 0.68, 1),
+    filter 0.9s cubic-bezier(0.33, 1, 0.68, 1);
+}
+html.section-fade-ready .section-fade.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
 @keyframes parallax {
   from {
     transform: translateY(0);
@@ -257,6 +274,13 @@ body {
   .reveal-late,
   .parallax {
     animation: none;
+  }
+  /* 减弱动态：板块直接显示，不做过渡 */
+  html.section-fade-ready .section-fade {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
 
@@ -870,7 +894,8 @@ body {
 
 .contact-section {
   position: relative;
-  overflow: hidden;
+  /* clip 而非 hidden：hidden 会成为滚动容器，导致内部 .reveal 的 view() 时间线失效 */
+  overflow: clip;
 }
 
 .contact-scene {

@@ -131,7 +131,7 @@ function ChapterHeader({
   subtitle: string;
 }) {
   return (
-    <div className="reveal flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
+    <div className="flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
       <div>
         <div className="mb-8 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">{marker}</span>
@@ -158,7 +158,7 @@ export default function Chapters() {
     <section id="products" aria-label="产品线" className="relative">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* ——— Monitus ——— */}
-        <div className="pb-32 lg:pb-44">
+        <div className="section-fade pb-32 lg:pb-44">
           <ChapterHeader
             marker={monitus.marker}
             field={monitus.field}
@@ -171,7 +171,7 @@ export default function Chapters() {
             subtitle="软件供应链安全检测工具"
           />
 
-          <div className="reveal mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+          <div className="mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             <span className="mt-[2px] shrink-0 border-l border-line-strong pl-3">
               MIT LICENSE
             </span>
@@ -183,7 +183,7 @@ export default function Chapters() {
           <TerminalDemo />
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="reveal lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+            <div className="lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {monitus.desc}
               </p>
@@ -207,14 +207,14 @@ export default function Chapters() {
                 GITHUB <span aria-hidden>↗</span>
               </a>
             </div>
-            <div className="reveal reveal-late lg:w-[62%]">
+            <div className="lg:w-[62%]">
               <CapabilityRows caps={monitus.caps} />
             </div>
           </div>
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
-        <div className="pb-32 lg:pb-44">
+        <div className="section-fade pb-32 lg:pb-44">
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -228,10 +228,10 @@ export default function Chapters() {
           />
 
           <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="reveal reveal-late lg:order-1 lg:w-[62%]">
+            <div className="lg:order-1 lg:w-[62%]">
               <CapabilityRows caps={xueqiao.caps} />
             </div>
-            <div className="reveal lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+            <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>

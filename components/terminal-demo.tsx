@@ -124,7 +124,7 @@ export default function TerminalDemo() {
   return (
     <div
       ref={ref}
-      className="terminal reveal mt-10"
+      className="terminal mt-10"
       aria-label="Monitus scg scan 命令行输出示意"
     >
       {/* 窗口条：交通灯 + 标题 */}

@@ -7,12 +7,12 @@ const stats = [
 
 export default function Numbers() {
   return (
-    <section aria-label="关键数字" className="border-y border-line">
+    <section aria-label="关键数字" className="section-fade border-y border-line">
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
             key={s.en}
-            className={`reveal border-line px-7 py-14 lg:px-12 lg:py-24 ${
+            className={`border-line px-7 py-14 lg:px-12 lg:py-24 ${
               i % 2 === 1 ? "border-l" : ""
             } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""}`}
           >

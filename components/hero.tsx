@@ -195,7 +195,7 @@ function HeroTitle() {
 
 export default function Hero() {
   return (
-    <section id="top" className="relative flex min-h-svh flex-col overflow-hidden">
+    <section id="top" className="relative flex min-h-svh flex-col overflow-clip">
       {/* 环境光 + 精细网格 */}
       <div
         aria-hidden
