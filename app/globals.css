@@ -238,8 +238,8 @@ body {
    进入视口时整块淡入上浮，离开视口后淡出；无 JS 时内容保持可见 */
 html.section-fade-ready .section-fade {
   opacity: 0;
-  transform: translateY(56px);
-  filter: blur(6px);
+  transform: translateY(28px);
+  filter: blur(3px);
   transition:
     opacity 0.9s cubic-bezier(0.33, 1, 0.68, 1),
     transform 0.9s cubic-bezier(0.33, 1, 0.68, 1),

@@ -22,7 +22,7 @@ export default function SectionFade() {
           entry.target.classList.toggle("is-in", entry.isIntersecting);
         });
       },
-      { rootMargin: "-22% 0px -22% 0px", threshold: 0 },
+      { rootMargin: "-15% 0px -15% 0px", threshold: 0 },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
