@@ -8,6 +8,13 @@ out/
 # 部署具体信息（仅本地保留）：D1 database_id、路由、secret 等
 wrangler.jsonc
 wrangler.toml
+
+# 本地构建配置（仅本地保留，不进仓库）
+next.config.ts
+package.json
+package-lock.json
+postcss.config.mjs
+tsconfig.json
 _source/
 *.tsbuildinfo
 next-env.d.ts
