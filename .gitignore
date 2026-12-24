@@ -4,6 +4,10 @@ out/
 .open-next/
 .wrangler/
 .dev.vars
+.dev.vars*
+# 部署具体信息（仅本地保留）：D1 database_id、路由、secret 等
+wrangler.jsonc
+wrangler.toml
 _source/
 *.tsbuildinfo
 next-env.d.ts
