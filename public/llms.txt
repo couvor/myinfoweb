@@ -1,0 +1,27 @@
+# 明旸信息（西安明旸信息技术有限公司）
+
+> 西安明旸信息技术有限公司（mingyanginfo.com）是一支学生创业团队，专注于软件供应链安全与 AI 基础设施。核心产品 Monitus（墨鉴）是 AI 驱动的软件供应链安全检测平台；学桥是面向家教场景的辅助工具。本站「明旸技术」博客分享系统架构、边缘可观测性、Static-First 静态站点、LLM 推理网关与数据库工程实践。
+
+## 产品
+
+- [Monitus（墨鉴）](https://github.com/xamyinfo/monitus): AI 驱动的软件供应链安全检测，基于华为 Ascend NPU 与微调千问大模型，规则 + AI 双引擎检测依赖风险与恶意代码。
+- [学桥](https://x.mingyanginfo.com): 家教辅助工具，帮助家长与家教老师匹配、沟通与管理课程。
+
+## 明旸技术博客
+
+- [墨鉴（Monitus）：AI 驱动的软件供应链安全检测架构与实践](https://mingyanginfo.com/tech/monitus-ai-software-supply-chain-security): 墨鉴（Monitus）是明旸信息开源的 AI 驱动软件供应链安全检测工具。本文深入剖析其五层解耦架构、多语言依赖图谱归一解析、规则+微调千问（Qwen）双引擎恶意代码检测原理、Ascend NPU（CANN/MindSpore）推理抽象以及六维安全态势量化模型。（2026-12-25）
+- [Monitus 边缘可观测性架构演进：从单点采集到毫秒级全局聚合](https://mingyanginfo.com/tech/monitus-edge-observability-architecture): 在边缘节点资源受限的场景下，传统的全量日志与指标上报往往带来不可接受的带宽与 CPU 开销。本文分享 Monitus 在本地环形缓冲、增量压缩与边缘聚合上的工程实践。（2026-12-18）
+- [Static-First 与边缘渲染：明旸官网的零冷启动实践](https://mingyanginfo.com/tech/static-first-web-on-cloudflare-workers): 企业官网与技术文档并不需要复杂的服务端状态。通过 Static-First 架构将 HTML 与资源预编译至边缘节点，同时保留轻量 API 处理动态交互，兼顾极致速度与可维护性。（2026-12-05）
+- [多模型推理网关的路由与熔断策略设计](https://mingyanginfo.com/tech/llm-gateway-routing-and-fallback): 单一模型供应商的限流或波动会直接影响上层业务体验。本文介绍我们在内部推理网关中实现的健康度评分、首字延迟（TTFT）感知路由及分级熔断方案。（2026-11-21）
+- [生产环境零停机数据库 Schema 变更指南](https://mingyanginfo.com/tech/zero-downtime-schema-migration): 直接对大表执行破坏性 DDL 往往导致锁表与线上故障。我们总结了一套标准化的四步变更流程，确保应用新旧版本共存期间的数据一致性与服务连续性。（2026-11-04）
+
+## 公司与团队
+
+- [官网首页](https://mingyanginfo.com/): 公司介绍、产品与联系方式。
+- [创始团队](https://mingyanginfo.com/team): 9 名成员，来自西安邮电大学、西北工业大学、西安电子科技大学、浙江大学等高校。
+- [明旸技术](https://mingyanginfo.com/tech): 技术博客索引页。
+
+## 联系方式
+
+- 官网留言: https://mingyanginfo.com/#contact
+- GitHub: https://github.com/xamyinfo/monitus
