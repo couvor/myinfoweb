@@ -22,12 +22,6 @@ export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
       {/* 1. 开篇推荐（仅在「全部」视图展示） */}
       {activeCategory === "全部" && editorPick && (
         <section aria-label="开篇推荐">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="font-mono text-[11.5px] tracking-[0.22em] text-accent-soft">
-              开篇推荐 · EDITOR&apos;S PICK
-            </span>
-          </div>
-
           <Link
             href={`/tech/${editorPick.slug}`}
             className="group block rounded-2xl border border-line bg-surface/40 p-7 transition-all duration-500 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/70 sm:p-10"
@@ -71,12 +65,6 @@ export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
       {/* 2. 精选文章（仅在「全部」视图展示） */}
       {activeCategory === "全部" && featuredPosts.length > 0 && (
         <section aria-label="精选文章">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="font-mono text-[11.5px] tracking-[0.22em] text-dim">
-              精选文章 · FEATURED
-            </span>
-          </div>
-
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {featuredPosts.map((post) => (
               <Link

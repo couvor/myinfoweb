@@ -151,6 +151,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     tags: ["Next.js", "Cloudflare Workers", "性能优化"],
     summary:
       "企业官网与技术文档并不需要复杂的服务端状态。通过 Static-First 架构将 HTML 与资源预编译至边缘节点，同时保留轻量 API 处理动态交互，兼顾极致速度与可维护性。",
+    featured: true,
     sections: [
       {
         heading: "静态导出与动态边界的划分",
@@ -213,6 +214,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     tags: ["PostgreSQL", "数据库", "发布工程"],
     summary:
       "直接对大表执行破坏性 DDL 往往导致锁表与线上故障。我们总结了一套标准化的四步变更流程，确保应用新旧版本共存期间的数据一致性与服务连续性。",
+    featured: true,
     sections: [
       {
         heading: "Expand-and-Contract 四步法",
