@@ -18,6 +18,7 @@ export interface BlogPost {
   author: string;
   tags: string[];
   summary: string;
+  editorPick?: boolean;
   featured?: boolean;
   sections: BlogSection[];
 }
@@ -34,7 +35,8 @@ export const blogPosts: BlogPost[] = [
     tags: ["墨鉴", "Monitus", "软件供应链安全", "Ascend NPU", "SBOM"],
     summary:
       "墨鉴（Monitus）是明旸信息开源的 AI 驱动软件供应链安全检测工具。本文深入剖析其五层解耦架构、多语言依赖图谱归一解析、规则+微调千问（Qwen）双引擎恶意代码检测原理、Ascend NPU（CANN/MindSpore）推理抽象以及六维安全态势量化模型。",
-    featured: true,
+    editorPick: true,
+    featured: false,
     sections: [
       {
         heading: "为什么打造墨鉴：从“查黑名单”到“看懂代码意图”",
@@ -98,7 +100,7 @@ scg scan ./your-project`,
     tags: ["Monitus", "Rust", "边缘计算", "可观测性"],
     summary:
       "在边缘节点资源受限的场景下，传统的全量日志与指标上报往往带来不可接受的带宽与 CPU 开销。本文分享 Monitus 在本地环形缓冲、增量压缩与边缘聚合上的工程实践。",
-    featured: false,
+    featured: true,
     sections: [
       {
         heading: "为什么需要重新设计边缘采集器",
@@ -176,6 +178,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     tags: ["LLM Gateway", "高可用", "调度算法"],
     summary:
       "单一模型供应商的限流或波动会直接影响上层业务体验。本文介绍我们在内部推理网关中实现的健康度评分、首字延迟（TTFT）感知路由及分级熔断方案。",
+    featured: true,
     sections: [
       {
         heading: "延迟感知的加权路由",
