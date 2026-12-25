@@ -215,7 +215,6 @@ export default function Hero() {
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
         <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-          <span>XI&rsquo;AN MINGYANG INFORMATION TECHNOLOGY CO., LTD.</span>
         </div>
 
         <HeroTitle />
@@ -241,7 +240,6 @@ export default function Hero() {
       <div className="rise rise-4 relative mx-auto w-full max-w-[1440px] px-6 pb-9 lg:px-12">
         <div className="flex items-center justify-end border-t border-line pt-5 font-mono text-[11.5px] tracking-[0.2em] text-dim">
           <span className="flex items-center gap-4">
-            SCROLL
             <span className="relative h-9 w-px overflow-hidden bg-line-strong">
               <span className="cue-line absolute inset-0 bg-accent-soft" />
             </span>

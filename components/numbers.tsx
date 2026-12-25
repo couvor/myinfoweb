@@ -11,7 +11,7 @@ export default function Numbers() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <div
-            key={s.en}
+            key={s.cn}
             className={`border-line px-7 py-14 lg:px-12 lg:py-24 ${
               i % 2 === 1 ? "border-l" : ""
             } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""}`}
@@ -21,9 +21,6 @@ export default function Numbers() {
             </div>
             <div className="mt-5 text-[13.5px] tracking-wide text-mute">
               {s.cn}
-            </div>
-            <div className="mt-1.5 font-mono text-[11px] tracking-[0.3em] text-dim">
-              {s.en}
             </div>
           </div>
         ))}

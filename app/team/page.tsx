@@ -62,10 +62,10 @@ export default function TeamPage() {
         <div className="relative mx-auto max-w-[1440px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
           <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             <span>
-              <span className="text-accent-soft">TEAM</span> —{" "}
+              
               {String(team.length).padStart(2, "0")} 人
             </span>
-            <span className="hidden sm:inline">FOUNDING TEAM · 创始团队</span>
+            <span className="hidden sm:inline">创始团队</span>
           </div>
 
           <h1 className="rise rise-2 font-serifcn text-[clamp(2.8rem,6vw,5.2rem)] font-black leading-[1.08] tracking-[-0.015em]">
@@ -73,9 +73,6 @@ export default function TeamPage() {
           </h1>
           <p className="rise rise-3 mt-5 font-serifcn text-[22px] font-semibold tracking-wide text-accent-soft">
             西安明旸信息技术有限公司 · 创始成员
-          </p>
-          <p className="rise rise-3 mt-1.5 font-serif text-[clamp(1.4rem,2.4vw,1.9rem)] italic leading-tight text-dim">
-            Founding Team
           </p>
 
           {/* 成员卡：悬停浮出简介浮窗，点击进入个人主页 */}

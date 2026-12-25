@@ -142,9 +142,6 @@ export default function Navbar() {
               <span className="font-serifcn text-4xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
                 {l.cn}
               </span>
-              <span className="ml-auto font-mono text-[11px] tracking-[0.28em] text-dim">
-                {l.en}
-              </span>
             </a>
           ))}
           <a

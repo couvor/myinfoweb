@@ -9,7 +9,6 @@ export default function Narrative() {
             <div className="mb-12 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
               <span className="text-accent-soft">01</span>
               <span className="h-px w-12 bg-line-strong" />
-              ABOUT
             </div>
 
             <p className="max-w-[58rem] font-serifcn text-[clamp(1.65rem,3vw,2.65rem)] font-semibold leading-[1.75]">

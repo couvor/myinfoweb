@@ -13,7 +13,6 @@ export default function Contact() {
         <div className="mb-16 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">04</span>
           <span className="h-px w-12 bg-line-strong" />
-          CONTACT
         </div>
 
         <h2 className="font-serifcn text-[clamp(2.5rem,6vw,5.4rem)] font-black leading-[1.18]">

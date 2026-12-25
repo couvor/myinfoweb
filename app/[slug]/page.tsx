@@ -93,7 +93,7 @@ export default async function ProfilePage({
           {/* mono 信息行：TEAM 序号 / 全站定位 */}
           <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
             <span>
-              <span className="text-accent-soft">TEAM</span> —{" "}
+              
               {String(idx + 1).padStart(2, "0")} /{" "}
               {String(team.length).padStart(2, "0")}
             </span>

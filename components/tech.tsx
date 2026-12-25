@@ -1,22 +1,22 @@
 const layers = [
   {
-    en: "ENTRY — 入口层",
+    en: "入口层",
     mods: "scg 命令行（Typer）· REST API（FastAPI）",
   },
   {
-    en: "ORCHESTRATION — 编排层",
+    en: "编排层",
     mods: "ScanOrchestrator 并行调度 · 去重与严重度过滤 · 风险评分",
   },
   {
-    en: "SCANNING — 解析与扫描层",
+    en: "解析与扫描层",
     mods: "多语言依赖解析器 · dependency / license / sbom / malware / posture",
   },
   {
-    en: "INFERENCE — 智能推理层",
+    en: "智能推理层",
     mods: "华为昇腾 NPU · MindSpore（MindNLP）· Mock 后端自动切换",
   },
   {
-    en: "REPORTING — 报告层",
+    en: "报告层",
     mods: "JSON · HTML · Markdown · SARIF 四种格式统一导出",
   },
 ];
@@ -32,7 +32,6 @@ export default function Tech() {
         <div className="mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">03</span>
           <span className="h-px w-12 bg-line-strong" />
-          TECHNOLOGY
         </div>
 
         <h2 className="font-serifcn text-[clamp(2.4rem,5.4vw,4.8rem)] font-black leading-[1.15]">
@@ -46,9 +45,6 @@ export default function Tech() {
         {/* 双引擎对照 */}
         <div className="mt-20 grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line">
           <div className="py-12 md:py-16 md:pr-16">
-            <div className="font-mono text-[11.5px] tracking-[0.3em] text-dim">
-              RULES — DETERMINISTIC
-            </div>
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
               静态规则引擎
             </h3>
@@ -62,9 +58,6 @@ export default function Tech() {
             </ul>
           </div>
           <div className="py-12 md:py-16 md:pl-16">
-            <div className="font-mono text-[11.5px] tracking-[0.3em] text-accent-soft">
-              AI — SEMANTIC
-            </div>
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
               AI 语义研判
             </h3>
@@ -82,7 +75,7 @@ export default function Tech() {
         {/* 分层架构：纵向发丝线 + 节点（呼应 logo 母题） */}
         <div className="mt-24">
           <div className="mb-10 font-mono text-[11.5px] tracking-[0.3em] text-dim">
-            SYSTEM ARCHITECTURE — 分层架构
+            分层架构
           </div>
           <ol className="relative ml-1 border-l border-line-strong">
             {layers.map((l) => (

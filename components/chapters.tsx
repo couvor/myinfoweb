@@ -136,7 +136,6 @@ function ChapterHeader({
         <div className="mb-8 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">{marker}</span>
           <span className="mx-4 inline-block h-px w-10 translate-y-[-3px] bg-line-strong" />
-          {field}
         </div>
         {title}
         <p className="mt-4 font-serifcn text-lg tracking-wide text-mute">
@@ -253,9 +252,6 @@ export default function Chapters() {
                           <div className="flex items-baseline justify-between gap-3">
                             <span className="font-serifcn text-[16px] font-semibold tracking-wide text-fg">
                               {r.name}
-                            </span>
-                            <span className="font-mono text-[10px] tracking-[0.22em] text-dim">
-                              {r.en}
                             </span>
                           </div>
                           <p className="mt-1 text-[12.5px] leading-[1.8] text-mute">
