@@ -56,7 +56,7 @@ const jsonLd = {
       alternateName: "明旸信息",
       url: "https://mingyanginfo.com/",
       logo: "https://mingyanginfo.com/logo-icon.svg",
-      email: "contact@mingyanginfo.com",
+      email: "hr@mingyanginfo.com",
       slogan: "以技术连接未来，用智能创造价值",
       address: {
         "@type": "PostalAddress",
