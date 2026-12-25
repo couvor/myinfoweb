@@ -38,7 +38,7 @@ export const team: TeamPerson[] = [
     name: "张明旸",
     latin: "Zhang Mingyang",
     slug: "zmy",
-    photo: "/team/zhang-mingyang.png",
+    photo: "/team/zhang-mingyang.svg",
     role: "研发人员",
     school: "西北工业大学动力与能源学院",
     bio: "负责核心产品研发工作。", // 占位简介，待替换
