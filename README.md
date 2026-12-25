@@ -84,4 +84,3 @@ npm run deploy     # = next build && wrangler deploy
 - **主题切换**：统一用 `components/theme-toggle.tsx`，不要另写开关。
 - **新页面**：先读 [DESIGN_SPEC.md](DESIGN_SPEC.md)，复用现有 token、`.btn` / `.ui-icon-btn` 等材质类，禁止写死色值或另起配色。
 - **提交前**：`git status` 应只看到源码改动；若出现 `.next.old-*` / `out.old-*` / `preview-assets/` 之类，说明该删的产物又冒出来了。
-
