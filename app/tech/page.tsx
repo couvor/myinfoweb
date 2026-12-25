@@ -51,7 +51,7 @@ export default function TechPage() {
       description: post.summary,
       datePublished: post.date,
       author: {
-        "@type": "Organization",
+        "@type": "Person",
         name: post.author,
       },
       url: `https://mingyanginfo.com/tech/${post.slug}`,

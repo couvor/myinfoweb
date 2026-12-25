@@ -31,7 +31,7 @@ export const blogPosts: BlogPost[] = [
     category: "系统架构",
     date: "2026-12-25",
     readTime: "12 min",
-    author: "明旸安全团队",
+    author: "羿德钰",
     tags: ["墨鉴", "Monitus", "软件供应链安全", "Ascend NPU", "SBOM"],
     summary:
       "墨鉴（Monitus）是明旸信息开源的 AI 驱动软件供应链安全检测工具。本文深入剖析其五层解耦架构、多语言依赖图谱归一解析、规则+微调千问（Qwen）双引擎恶意代码检测原理、Ascend NPU（CANN/MindSpore）推理抽象以及六维安全态势量化模型。",
@@ -96,7 +96,7 @@ scg scan ./your-project`,
     category: "系统架构",
     date: "2026-12-18",
     readTime: "8 min",
-    author: "明旸工程团队",
+    author: "羿德钰",
     tags: ["Monitus", "Rust", "边缘计算", "可观测性"],
     summary:
       "在边缘节点资源受限的场景下，传统的全量日志与指标上报往往带来不可接受的带宽与 CPU 开销。本文分享 Monitus 在本地环形缓冲、增量压缩与边缘聚合上的工程实践。",
@@ -147,7 +147,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     category: "前端性能",
     date: "2026-12-05",
     readTime: "6 min",
-    author: "明旸前端组",
+    author: "张明旸",
     tags: ["Next.js", "Cloudflare Workers", "性能优化"],
     summary:
       "企业官网与技术文档并不需要复杂的服务端状态。通过 Static-First 架构将 HTML 与资源预编译至边缘节点，同时保留轻量 API 处理动态交互，兼顾极致速度与可维护性。",
@@ -175,7 +175,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     category: "AI 基础设施",
     date: "2026-11-21",
     readTime: "9 min",
-    author: "明旸 AI 实验室",
+    author: "刘浩",
     tags: ["LLM Gateway", "高可用", "调度算法"],
     summary:
       "单一模型供应商的限流或波动会直接影响上层业务体验。本文介绍我们在内部推理网关中实现的健康度评分、首字延迟（TTFT）感知路由及分级熔断方案。",
@@ -210,7 +210,7 @@ pub fn record_sample(ring: &mut SpscRing<MetricSlot>, slot: MetricSlot) {
     category: "工程实践",
     date: "2026-11-04",
     readTime: "7 min",
-    author: "明旸后端组",
+    author: "陈镜宇",
     tags: ["PostgreSQL", "数据库", "发布工程"],
     summary:
       "直接对大表执行破坏性 DDL 往往导致锁表与线上故障。我们总结了一套标准化的四步变更流程，确保应用新旧版本共存期间的数据一致性与服务连续性。",

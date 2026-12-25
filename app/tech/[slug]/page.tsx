@@ -60,7 +60,7 @@ export default async function TechArticlePage({
     datePublished: post.date,
     dateModified: post.date,
     author: {
-      "@type": "Organization",
+      "@type": "Person",
       name: post.author,
     },
     publisher: {
