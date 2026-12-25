@@ -6,6 +6,7 @@ import ThemeToggle from "@/components/theme-toggle";
 // 导航（桌面端与移动端汉堡菜单共用）：团队介绍独立页 + 联系
 const links = [
   { href: "/team", cn: "公司人事", en: "TEAM" },
+  { href: "/tech", cn: "明旸技术", en: "TECH" },
   { href: "#contact", cn: "联系我们", en: "CONTACT" },
   { href: "https://my.mingyanginfo.com", cn: "明旸论坛", en: "FORUM", external: true },
 ];
