@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useVisiblePlayback } from "./use-visible-playback";
 
 const steps = [
   {
@@ -33,37 +34,20 @@ const steps = [
 export default function ScanJourney() {
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const { playing, setPlaying, running } = useVisiblePlayback(root);
 
   useEffect(() => {
-    const el = root.current;
-    if (!el || !window.IntersectionObserver) return;
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    setPlaying(!motion.matches);
-    const stop = () => { if (motion.matches) setPlaying(false); };
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.intersectionRatio >= .35),
-      { threshold: [0, .35] });
-    observer.observe(el);
-    motion.addEventListener("change", stop);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", stop);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!playing || !visible) return;
-    const timer = window.setInterval(() => setIndex(i => (i + 1) % steps.length), 8500);
-    return () => window.clearInterval(timer);
-  }, [playing, visible]);
+    if (!running) return;
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % steps.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [running, index]);
 
   const current = steps[index];
   return (
-    <div ref={root} className="scan-journey" data-running={playing && visible} role="group" aria-label="墨鉴五层架构演示">
+    <div ref={root} className="scan-journey" data-running={running} role="group" aria-label="墨鉴五层架构演示">
       <div className="scan-head">
         <h3>一次扫描的五个环节</h3>
-        <button type="button" onClick={() => setPlaying(!playing)}>{playing ? "Ⅱ　暂停演示" : "▷　播放演示"}</button>
+        <button type="button" onClick={() => setPlaying(p => !p)}>{playing ? "暂停演示" : "播放演示"}</button>
       </div>
       <div className="scan-layout">
         <svg className="scan-map" aria-hidden="true" viewBox="0 0 440 320" fill="none" stroke="currentColor">
@@ -81,7 +65,7 @@ export default function ScanJourney() {
             </g>
           ))}
         </svg>
-        <div key={index} className="scan-copy" aria-live={playing ? "off" : "polite"}>
+        <div key={index} className="scan-copy" aria-live={running ? "off" : "polite"}>
           <small>0{index + 1} / 05　{current.name}层</small>
           <h4>{current.title}</h4>
           <p>{current.detail}</p>

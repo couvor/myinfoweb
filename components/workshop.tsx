@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useVisiblePlayback } from "./use-visible-playback";
 
 const releases = [
   {name:"日历组件", version:"2.4.0", dependency:"日期工具", pinned:"1.8.2", direct:"2.4.1", next:"1.8.3", purpose:"日期工具由日历组件带入。日历组件的新版本已经更新了这项依赖，先在分支上升级日历，再验证日期选择和跨月切换。"},
@@ -54,63 +55,57 @@ const examples = [
 ];
 
 function LessonLab(){
-  const [topic,choose]=useState(0);
-  const [done,finish]=useState(false);
-  const [role,view]=useState(0);
-  const containerRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const deskRef = useRef<HTMLDivElement>(null);
+  const { playing, setPlaying, running } = useVisiblePlayback(deskRef);
+  const [lessonState, setLessonState] = useState({ topic: 0, role: 0, done: false, draft: null as string | null });
+  const { topic, role, done, draft } = lessonState;
 
+  // 老师布置练习 → 学生查看任务 → 学生完成练习 → 家长收到反馈。
+  // 在同一次状态更新中切换课例和完成标记，避免上一节课的内容残留。
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView || paused) return;
-    const timer = setInterval(() => {
-      view((prev) => {
-        const nextRole = (prev + 1) % 3;
-        if (nextRole === 0) {
-          choose((t) => (t + 1) % examples.length);
-        }
-        return nextRole;
+    if (!running) return;
+    const timer = window.setTimeout(() => {
+      setLessonState(current => {
+        if (current.role === 0) return {...current, role: 1, done: false};
+        if (current.role === 1 && !current.done) return {...current, done: true};
+        if (current.role === 1) return {...current, role: 2};
+        return {topic: (current.topic + 1) % examples.length, role: 0, done: false, draft: null};
       });
-    }, 3200);
-    return () => clearInterval(timer);
-  }, [inView, paused]);
+    }, 3600);
+    return () => window.clearTimeout(timer);
+  }, [running, lessonState]);
+
+  const manually = (patch: Partial<typeof lessonState>) => {
+    setPlaying(false);
+    setLessonState(current => ({...current, ...patch}));
+  };
   const [lesson,skill,error,task,review]=examples[topic];
-  const [draft,edit]=useState<string | null>(null);
   const practice=draft?.trim() || task;
   const messages=[
-    ["老师的备课本", "今天的观察", `小满${skill}。独立练习时，${error}。下节课先请她${review}。`, done?"已交作业，先听她讲思路。":"作业待完成，记得留出核对时间。"],
+    ["老师的备课本", "今天的观察", `小满${skill}。独立练习时，${error}。下节课请她${review}。`, done?"已交作业，先听她讲思路。":"作业待完成，记得留出核对时间。"],
     ["小满的任务单","今天的练习",practice,done?"已完成。下次上课时，试着讲讲你是怎么检查的。":"做完后勾选下方的完成状态，留一道题讲给老师听。"],
     ["家长收到的小结","本次学习反馈",`您好！今天学习了${lesson}，小满已经${skill}。有一道题${error}，我们会在下节课继续练习。`,`${done?"已完成":"本次练习"}：${practice}。`],
   ];
-  return <section ref={containerRef} onPointerDown={() => setPaused(true)} className="lab-demo">
+  return <section className="lab-demo" data-lesson-playing={running}>
     <h2>一份课堂记录，三个人怎么用？</h2>
     <p>以八年级学生小满的数学课为例。选一节课，改一改老师留下的练习，再换到学生和家长的视角，看看哪些信息跟着改变。</p>
-    <div className="lab-tabs">{examples.map(([t],i)=><button key={t} aria-pressed={topic===i} onClick={()=>{choose(i);finish(false);edit(null)}}>{t}</button>)}</div>
-    <div className="lesson-desk">
+    <div className="lesson-controls">
+      <div className="lab-tabs">{examples.map(([t],i)=><button key={t} aria-pressed={topic===i} onClick={()=>manually({topic:i,role:0,done:false,draft:null})}>{t}</button>)}</div>
+      <button type="button" className="lesson-playback" onClick={()=>setPlaying(p=>!p)}>{playing ? "暂停演示" : "播放演示"}</button>
+    </div>
+    <div className="lesson-desk" ref={deskRef} onFocusCapture={()=>setPlaying(false)}>
       <div>
         <small>课堂记录　/　八年级数学</small>
         <h3>{lesson}</h3>
         <p>已掌握　{skill}</p><p>待巩固　{error}</p>
         <label>课后练习 · 可编辑
-          <textarea rows={3} maxLength={80} value={draft ?? task} onChange={e=>{edit(e.target.value);finish(false)}} onBlur={()=>{if(!draft?.trim())edit(null)}} />
+          <textarea rows={3} maxLength={80} value={draft ?? task} onChange={e=>manually({draft:e.target.value,done:false})} onBlur={()=>{if(draft !== null && !draft.trim())manually({draft:null})}} />
         </label>
-        <label className="lesson-check"><input type="checkbox" checked={done} onChange={()=>finish(!done)}/> 学生已完成练习</label>
+        <label className="lesson-check"><input type="checkbox" checked={done} onChange={e=>manually({done:e.target.checked})}/> 学生已完成练习</label>
       </div>
       <div className="lesson-view">
-        <div className="lab-tabs">{["老师","学生","家长"].map((t,i)=><button key={t} aria-pressed={role===i} onClick={()=>view(i)}>{t}</button>)}</div>
-        <div className="lesson-note" key={topic+"-"+role}>
+        <div className="lab-tabs">{["老师","学生","家长"].map((t,i)=><button key={t} aria-pressed={role===i} onClick={()=>manually({role:i})}>{t}</button>)}</div>
+        <div className="lesson-note" key={topic+"-"+role} aria-live={running ? "off" : "polite"}>
           <small>{messages[role][0]}</small><h3>{messages[role][1]}</h3>
           <p>{messages[role][2]}</p><p>{messages[role][3]}</p>
           <div className="lesson-stamp" key={String(done)}>{done?"已完成":"待跟进"}</div>

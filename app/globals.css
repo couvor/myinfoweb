@@ -2087,7 +2087,7 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 @media (prefers-reduced-motion: no-preference) {
   .scan-plane, .plane-face, .plane-light { transition: translate .58s var(--motion-out), color .45s, fill .45s, opacity .45s; }
   .scan-copy { animation: section-enter .65s var(--motion-out); }
-  .scan-journey[data-running=true] .scan-steps [aria-pressed=true]::before { animation: track-grow 8.5s linear both; }
+  .scan-journey[data-running=true] .scan-steps [aria-pressed=true]::before { animation: track-grow 5s linear both; }
   .scan-journey[data-running=true] .scan-plane[data-lit=true] .plane-light {
     stroke-dasharray: 50 265; animation: layer-trace 2.3s linear infinite;
   }
@@ -2331,3 +2331,9 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 @media(min-width:901px) {
   .monitus-languages { justify-content:space-between; }
 }
+
+/* 课堂自动演示控制使用现有的轻量文字按钮风格。 */
+.lesson-controls { clear:both; display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px 20px; margin-bottom:22px; }
+.lesson-controls .lab-tabs { margin-bottom:0; }
+.lesson-playback { color:var(--accent-soft); min-height:44px; padding:0 12px; border:1px solid var(--line-strong); border-radius:var(--radius-btn); font-size:13px; cursor:pointer; }
+.lesson-playback:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
