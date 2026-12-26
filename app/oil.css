@@ -377,3 +377,8 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #top .hero-stage .brand-orbit { transition:translate .75s var(--motion-out); }
 }
+
+@media (min-width: 1024px) and (min-height: 740px) {
+  .monitus-demo .row-item { min-height: 36svh; display: grid; align-content: center; }
+  .monitus-demo .terminal-body { max-height: calc(100svh - 250px); overflow-y: auto; }
+}

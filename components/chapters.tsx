@@ -2,7 +2,7 @@
 
 import OilPaint from "./oil-paint";
 import { useScrollScene } from "./use-scroll-scene";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
@@ -94,22 +94,71 @@ const xueqiao = {
   ],
 };
 
-function ProductDemo({ education = false }: { education?: boolean }) {
-  const caps = education ? xueqiao.caps : monitus.caps;
+function MonitusDemo() {
+  const { caps } = monitus;
+  const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const rows = Array.from(el.querySelectorAll<HTMLElement>(".row-item"));
+    const desktop = window.matchMedia("(min-width: 1024px) and (min-height: 740px)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!desktop.matches) { setActive(0); return; }
+      const bounds = el.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      const focus = (window.innerHeight + 104) / 2;
+      const next = rows.findIndex(row => row.getBoundingClientRect().bottom > focus);
+      setActive(next < 0 ? caps.length - 1 : next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(el);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [caps]);
+
+  return (
+    <div ref={root} className="product-demo monitus-demo">
+      <div className="demo-view">
+        <TerminalDemo active={active} />
+        <div className="demo-progress" aria-hidden="true">
+          <span>0{active + 1} / 06</span>
+          <span>{caps[active].t}</span>
+          <div><i style={{ width: ((active + 1) / caps.length) * 100 + "%" }} /></div>
+        </div>
+      </div>
+      <CapabilityRows caps={caps} active={active} />
+    </div>
+  );
+}
+
+function EducationDemo() {
+  const caps = xueqiao.caps;
   const scene = useScrollScene(caps.length);
   const { index: active, select: selectPage } = scene;
 
   return (
     <div ref={scene.track} className="scroll-scene product-scene" data-enhanced={scene.enabled} data-running={scene.running}
       style={{ "--scene-count": caps.length } as CSSProperties}>
-      <div ref={scene.pin} className="scroll-scene-pin product-demo" data-education={education}>
+      <div ref={scene.pin} className="scroll-scene-pin product-demo" data-education="true">
       <div className="scene-toolbar"><span>{scene.enabled ? "滑动逐步查看" : "选择演示步骤"} · {active + 1} / {caps.length}</span>
         <button type="button" onClick={scene.skip}>继续浏览 ↓</button>
       </div>
-      <div className={education ? "demo-view lg:order-last" : "demo-view"}>
-        {education ? (
-          <StudyPhone active={active} select={selectPage} />
-        ) : <TerminalDemo active={active} />}
+      <div className="demo-view lg:order-last">
+        <StudyPhone active={active} select={selectPage} />
         <div className="demo-progress" aria-hidden="true">
           <span>0{active + 1} / 06</span>
           <span>{caps[active].t}</span>
@@ -224,7 +273,7 @@ export default function Chapters() {
             <h4>一次扫描，六项检查与交付能力</h4>
             <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
           </div>
-          <ProductDemo />
+          <MonitusDemo />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
@@ -282,7 +331,7 @@ export default function Chapters() {
             <h4>跟着小旸上一节数学课</h4>
             <p>在「点评」切换语气，到「作业」勾选最后一道练习，再打开「反馈」，看看家长会收到怎样的课后小结。</p>
           </div>
-          <ProductDemo education />
+          <EducationDemo />
           <Experience education />
         </div>
       </div>
