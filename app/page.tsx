@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <SectionFade />
       <Navbar />
-      <main>
+      <main className="oil-page">
         <Hero />
         <Narrative />
         <Chapters />

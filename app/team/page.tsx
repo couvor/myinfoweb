@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import { team } from "@/data/team";
 import Navbar from "@/components/navbar";
@@ -16,6 +17,7 @@ export default function TeamPage() {
       <Navbar current="/team" />
 
       <main className="relative overflow-x-clip">
+        <OilPaint motif="meadow"/>
         {/* 氛围：单个 accent 光斑 + 渐隐精细网格（与成员页同族） */}
         <div
           aria-hidden
@@ -27,7 +29,7 @@ export default function TeamPage() {
         />
 
         <div className="relative mx-auto max-w-[1440px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
-          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+          <div className="rise mb-14 flex items-center justify-between border-b border-line pb-5 font-mono text-[15.5px] tracking-[0.22em] text-dim">
             <span>
               
               {String(team.length).padStart(2, "0")} 人

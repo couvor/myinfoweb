@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ export default async function TechArticlePage({
       />
 
       <main className="tech-article relative overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+        <OilPaint motif="tide"/>
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[50vh] w-[58vw] bg-accent opacity-[0.07]"
@@ -104,7 +106,7 @@ export default async function TechArticlePage({
           {/* 面包屑导航（利于搜索引擎理解层级） */}
           <nav
             aria-label="面包屑导航"
-            className="rise mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-dim"
+            className="rise mb-6 flex flex-wrap items-center gap-2 font-mono text-[15px] tracking-[0.16em] text-dim"
           >
             <Link href="/" className="link-slide hover:text-fg">
               首页
@@ -118,7 +120,7 @@ export default async function TechArticlePage({
           </nav>
 
           {/* 顶部元信息 */}
-          <div className="rise mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.2em] text-dim">
+          <div className="rise mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[15.5px] tracking-[0.2em] text-dim">
             <div className="flex items-center gap-3">
               <span className="text-accent-soft">{post.category}</span>
               <span>·</span>
@@ -134,7 +136,7 @@ export default async function TechArticlePage({
             <h1 className="rise rise-2 font-serifcn text-[clamp(2rem,4.4vw,3.15rem)] font-black leading-[1.2] tracking-[-0.015em] text-fg">
               {post.title}
             </h1>
-            <p className="rise rise-3 mt-4 font-sans text-[17px] leading-relaxed text-mute">
+            <p className="rise rise-3 mt-4 font-sans text-[21px] leading-relaxed text-mute">
               {post.subtitle}
             </p>
 
@@ -142,7 +144,7 @@ export default async function TechArticlePage({
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-line px-3 py-1 font-mono text-[11px] tracking-[0.12em] text-dim"
+                  className="rounded-full border border-line px-3 py-1 font-mono text-[15px] tracking-[0.12em] text-dim"
                 >
                   #{tag}
                 </span>
@@ -155,10 +157,10 @@ export default async function TechArticlePage({
             aria-label="核心摘要"
             className="rise rise-4 mt-10 rounded-xl border border-line bg-surface/40 p-6"
           >
-            <div className="font-mono text-[11px] tracking-[0.2em] text-accent-soft">
+            <div className="font-mono text-[15px] tracking-[0.2em] text-accent-soft">
               TL;DR · 核心摘要
             </div>
-            <p className="mt-2 font-sans text-[15px] leading-relaxed text-fg/90">
+            <p className="mt-2 font-sans text-[19px] leading-relaxed text-fg/90">
               {post.summary}
             </p>
           </aside>
@@ -174,7 +176,7 @@ export default async function TechArticlePage({
             {post.sections.map((sec, idx) => (
               <section id={`part-${idx+1}`} key={idx} className="space-y-5">
                 <h2 className="font-serifcn text-[1.45rem] font-bold tracking-[-0.01em] text-fg sm:text-[1.65rem]">
-                  <span className="mr-3 font-mono text-[13px] font-normal text-accent-soft">
+                  <span className="mr-3 font-mono text-[17px] font-normal text-accent-soft">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   {sec.heading}
@@ -183,24 +185,24 @@ export default async function TechArticlePage({
                 {sec.paragraphs.map((para, pIdx) => (
                   <p
                     key={pIdx}
-                    className="font-sans text-[16px] leading-[1.85] text-fg/88"
+                    className="font-sans text-[20px] leading-[1.85] text-fg/88"
                   >
                     {para}
                   </p>
                 ))}
 
                 {sec.callout && (
-                  <blockquote className="rounded-xl border-l-2 border-accent bg-surface/50 px-5 py-4 font-sans text-[14.5px] leading-relaxed text-mute">
+                  <blockquote className="rounded-xl border-l-2 border-accent bg-surface/50 px-5 py-4 font-sans text-[18.5px] leading-relaxed text-mute">
                     {sec.callout}
                   </blockquote>
                 )}
 
                 {sec.code && (
                   <div className="overflow-hidden rounded-xl border border-line bg-surface/60">
-                    <div className="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[11px] tracking-[0.18em] text-dim">
+                    <div className="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[15px] tracking-[0.18em] text-dim">
                       <span>{sec.code.lang.toUpperCase()}</span>
                     </div>
-                    <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-fg">
+                    <pre className="overflow-x-auto p-4 font-mono text-[17px] leading-relaxed text-fg">
                       <code>{sec.code.snippet}</code>
                     </pre>
                   </div>
@@ -224,10 +226,10 @@ export default async function TechArticlePage({
                 href={`/tech/${prevPost.slug}`}
                 className="group min-w-0 rounded-xl border border-line p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40"
               >
-                <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
+                <span className="font-mono text-[15px] tracking-[0.18em] text-dim">
                   ← 上一篇
                 </span>
-                <p className="mt-2 font-serifcn text-[16px] font-semibold leading-snug text-fg transition-colors group-hover:text-accent-soft">
+                <p className="mt-2 font-serifcn text-[20px] font-semibold leading-snug text-fg transition-colors group-hover:text-accent-soft">
                   {prevPost.title}
                 </p>
               </Link>
@@ -240,10 +242,10 @@ export default async function TechArticlePage({
                 href={`/tech/${nextPost.slug}`}
                 className="group min-w-0 rounded-xl border border-line p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40 sm:text-right"
               >
-                <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
+                <span className="font-mono text-[15px] tracking-[0.18em] text-dim">
                   下一篇 →
                 </span>
-                <p className="mt-2 font-serifcn text-[16px] font-semibold leading-snug text-fg transition-colors group-hover:text-accent-soft">
+                <p className="mt-2 font-serifcn text-[20px] font-semibold leading-snug text-fg transition-colors group-hover:text-accent-soft">
                   {nextPost.title}
                 </p>
               </Link>

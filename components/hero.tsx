@@ -1,5 +1,7 @@
 "use client";
 
+import { PaintedLogo, PaintedTitle } from "./painted-brand";
+import OilPaint from "./oil-paint";
 import { useEffect, useState, type ReactNode } from "react";
 
 const BRAND = "明旸信息";
@@ -65,15 +67,17 @@ function renderLine2(typed: string, full: string, accent?: string[]) {
   return <>{out}</>;
 }
 
+const alphabet = BRAND + SLOGANS.map(s=>s.line1+s.line2).join("");
+
 function HeroTitle() {
-  // SSR / 无 JS / reduced-motion 直接显示完整标题；挂载后切入逐字打字
+  // 首帧与静态 HTML 使用相同的完整标题，停留后从第二行开始回删。
   const [started, setStarted] = useState(false);
-  const [line1, setLine1] = useState("");
-  const [line2, setLine2] = useState("");
+  const [line1, setLine1] = useState(SLOGANS[0].line1);
+  const [line2, setLine2] = useState(SLOGANS[0].line2);
   // 当前循环到第几句口号（决定第二行哪几个字用强调色）
   const [sloganIdx, setSloganIdx] = useState(0);
   // 整个动画只有一个光标位置：line1 或 line2
-  const [caretLine, setCaretLine] = useState<"line1" | "line2">("line1");
+  const [caretLine, setCaretLine] = useState<"line1" | "line2">("line2");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -114,17 +118,6 @@ function HeroTitle() {
         }
       };
 
-      await sleep(200);
-
-      // 1. 先敲出“明旸信息”，停留后逐字删掉
-      await typeLine(BRAND, setLine1);
-      if (!alive) return;
-      await sleep(1800);
-      await eraseLine(BRAND, setLine1, 120);
-      if (!alive) return;
-      await sleep(320);
-
-      // 2. 各句口号依次打出 → 停留 → 逐字删掉（每句只走一遍）
       const typeSlogan = async (s: Slogan) => {
         await typeLine(s.line1, setLine1);
         if (!alive) return;
@@ -142,7 +135,17 @@ function HeroTitle() {
         await eraseLine(s.line1, setLine1, 70);
       };
 
-      for (let idx = 0; idx < SLOGANS.length && alive; idx++) {
+      await sleep(2700);
+      if (!alive) return;
+      await eraseSlogan(SLOGANS[0]);
+      if (!alive) return;
+      await typeLine(BRAND, setLine1);
+      if (!alive) return;
+      await sleep(1800);
+      await eraseLine(BRAND, setLine1, 120);
+      if (!alive) return;
+
+      for (let idx = 1; idx < SLOGANS.length && alive; idx++) {
         const s = SLOGANS[idx];
         setSloganIdx(idx);
 
@@ -151,7 +154,7 @@ function HeroTitle() {
         await sleep(2200);
         await eraseSlogan(s);
         if (!alive) return;
-        await sleep(420);
+        await sleep(140);
       }
 
       // 3. 全部循环一遍后，停在第一句口号（不再删除，循环结束）
@@ -179,7 +182,12 @@ function HeroTitle() {
       <span className="sr-only">
         {BRAND}。{SLOGANS.map((s) => s.line1 + s.line2).join("。")}
       </span>
-      <span aria-hidden="true" className="block min-h-[2.36em]">
+      <PaintedTitle alphabet={alphabet} copy={{
+        first:shownLine1, second:shownLine2,
+        accents:accentRanges(activeSlogan.line2,activeSlogan.accent ?? []),
+        caret:started ? (caretLine === "line1" ? 0 : 1) : -1,
+      }}/>
+      <span aria-hidden="true" className="title-fallback block min-h-[2.36em]">
         <span className="hero-title-soft block">
           {shownLine1}
           {started && caretLine === "line1" && <span className={caretClass} />}
@@ -196,7 +204,7 @@ function HeroTitle() {
 export default function Hero() {
   useEffect(() => {
     const hero = document.getElementById("top");
-    const orbit = hero?.querySelector<SVGElement>(".brand-orbit");
+    const orbit = hero?.querySelector<HTMLCanvasElement>(".brand-orbit");
     if (!hero || !orbit) return;
     const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
     const move = (event: PointerEvent) => {
@@ -218,6 +226,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-svh flex-col overflow-clip">
+      <OilPaint motif="tide"/>
       {/* 环境光 + 精细网格 */}
       <div
         aria-hidden
@@ -236,31 +245,17 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
-        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[15.5px] tracking-[0.22em] text-dim">
         </div>
 
         <div className="hero-stage relative">
           <HeroTitle />
-          <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
-            <g className="orbit-lace">
-              {Array.from({length: 15}, (_,i)=><ellipse key={i} cx="305" cy="335" rx="177" ry="87" transform={`rotate(${12*i} 305 335)`} />)}
-            </g>
-            <circle cx="305" cy="335" r="194" strokeDasharray="2 6" />
-            <circle cx="305" cy="335" r="146" opacity=".35" />
-            <path opacity=".45" d="M90 355H515M305 130V540M155 355L455 220 385 458Z" strokeDasharray="4 6" />
-            <path className="orbit-wire" strokeWidth="3" d="M385 310Q340 285 305 280Q210 316 155 355Q230 355 285 410L385 458" />
-            {[[155,355,15],[305,280,12],[385,310,8],[285,410,11],[385,458,9]].map(([x,y,r]) => (
-              <g key={y} style={{ animationDelay: `${y * -7}ms` }}>
-                <circle cx={x} cy={y} r={r + 9} />
-                <circle cx={x} cy={y} r={r} fill="currentColor" />
-              </g>
-            ))}
-            <path fill="currentColor" d="M455 184Q460 215 491 220Q460 225 455 256Q450 225 419 220Q450 215 455 184Z" />
-          </svg>
+          <OilPaint motif="orbit"/>
+          <PaintedLogo />
         </div>
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="hero-copy max-w-[34rem] text-base leading-[1.85] text-mute">
+          <p className="hero-copy max-w-[34rem] text-[20px] leading-[1.85] text-mute">
             明旸信息专注
             <span className="text-fg">软件供应链安全</span>与
             <span className="text-fg">教育辅助</span>
@@ -268,7 +263,7 @@ export default function Hero() {
           </p>
           <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
             <a href="#about" className="btn btn-primary">
-              了解明旸 <span aria-hidden>→</span>
+              了解明旸
             </a>
             <a href="#contact" className="btn btn-ghost">
               联系我们

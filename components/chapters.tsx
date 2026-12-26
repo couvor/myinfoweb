@@ -1,5 +1,6 @@
 "use client";
 
+import OilPaint from "./oil-paint";
 import { useEffect, useRef, useState } from "react";
 import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
@@ -202,14 +203,14 @@ function CapabilityRows({ caps, active }: { active: number; caps: { t: string; d
           className="row-item group border-t border-line py-6 last:border-b"
         >
           <div className="flex items-baseline gap-6">
-            <span className="row-index font-mono text-[12px]">
+            <span className="row-index font-mono text-[16px]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div>
-              <h4 className="font-serifcn text-[17px] font-semibold tracking-wide text-fg">
+              <h4 className="font-serifcn text-[21px] font-semibold tracking-wide text-fg">
                 {c.t}
               </h4>
-              <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.9] text-mute">
+              <p className="mt-1.5 max-w-[54ch] text-[19px] leading-[1.9] text-mute">
                 {c.d}
               </p>
             </div>
@@ -236,7 +237,7 @@ function ChapterHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-8 border-b border-line pb-10">
       <div>
-        <div className="mb-8 font-mono text-[12px] tracking-[0.32em] text-dim">
+        <div className="mb-8 font-mono text-[16px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">{marker}</span>
           <span className="mx-4 inline-block h-px w-10 translate-y-[-3px] bg-line-strong" />
         </div>
@@ -275,6 +276,7 @@ export default function Chapters() {
               <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
             </div>
             <div className="monitus-art">
+              <OilPaint motif="tide"/>
               <span aria-hidden="true" className="monitus-number text-outline font-serif italic">01</span>
               <MonitusVisual />
             </div>
@@ -292,6 +294,7 @@ export default function Chapters() {
 
         {/* ——— 学桥（镜像布局）——— */}
         <div id="xueqiao" className="section-fade product-chapter pb-32 lg:pb-44">
+          <OilPaint motif="meadow"/>
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -305,11 +308,11 @@ export default function Chapters() {
           />
 
           <div className="product-intro">
-              <p className="text-[14.5px] leading-[2.05] text-mute">
+              <p className="text-[18.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
               <div className="role-list">
-                <div className="mb-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.26em] text-dim">
+                <div className="mb-4 flex items-baseline justify-between font-mono text-[15px] tracking-[0.26em] text-dim">
                   <span>使用角色 —</span>
                   <span className="text-accent-soft">
                     {String(xueqiao.roles.length).padStart(2, "0")}
@@ -322,21 +325,21 @@ export default function Chapters() {
                       className="group rounded-xl bg-surface/35 p-4 transition-colors duration-300 hover:bg-surface/65"
                     >
                       <div className="flex items-baseline gap-2.5">
-                        <span className="font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
+                        <span className="font-mono text-[15px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="font-serifcn text-[15.5px] font-semibold tracking-wide text-fg">
+                        <span className="font-serifcn text-[19.5px] font-semibold tracking-wide text-fg">
                           {r.name}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[12.5px] leading-[1.75] text-mute">
+                      <p className="mt-1.5 text-[16.5px] leading-[1.75] text-mute">
                         {r.d}
                       </p>
                     </li>
                   ))}
                 </ul>
               </div>
-              <p className="font-mono text-[12px] tracking-[0.2em] text-dim">
+              <p className="font-mono text-[16px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
           </div>

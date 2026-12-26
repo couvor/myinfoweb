@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import { blogPosts } from "@/data/blog";
 import Navbar from "@/components/navbar";
@@ -69,6 +70,7 @@ export default function TechPage() {
       <Navbar current="/tech" />
 
       <main className="relative tech-journal overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+        <OilPaint motif="tide"/>
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[56vh] w-[62vw] bg-accent opacity-[0.08]"
@@ -92,7 +94,7 @@ export default function TechPage() {
               <span className="font-serif text-[22px] italic leading-none tabular-nums text-fg">
                 {String(blogPosts.length).padStart(2, "0")}
               </span>
-              <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
+              <span className="font-mono text-[15px] tracking-[0.18em] text-dim">
                 篇技术分享
               </span>
             </div>

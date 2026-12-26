@@ -1,0 +1,265 @@
+/* Oil on woven linen. All pigment is drawn on transparent canvases. */
+.oil-page {overflow:clip;isolation:isolate}
+.oil-page::after {
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:12;
+  background:repeating-linear-gradient(84deg,transparent 0 2px,#7053300c 2px 3px),
+             repeating-linear-gradient(3deg,#fff9e71a 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.oil {position:absolute;display:block;pointer-events:none;user-select:none}
+.oil-page .hero-stage {isolation:isolate}
+.oil-orbit {width:53%;aspect-ratio:1;right:-12%;top:50%;translate:0 -50%;z-index:-1}
+.oil-page .brand-orbit {color:#16417e;opacity:.76}
+.oil-page #top > .oil-tide {width:116%;height:clamp(126px,24vh,280px);bottom:-9%;left:-8%;opacity:.78;rotate:-3deg}
+.oil-page .hero-title {position:relative;z-index:1}
+.oil-page .hero-actions {position:relative;z-index:2}
+.oil-page .hero-actions .btn-ghost {background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.oil-page .hero-actions .btn-ghost:hover {border-color:var(--accent-soft)}
+.oil-page .hero-accent {color:var(--accent-soft)}
+.oil-label {position:relative}
+.oil-ink {width:125px;height:18px;bottom:-20px;left:-9px;rotate:-2deg}
+.oil-page .monitus-art .oil-tide {width:120%;height:80%;left:-10%;top:12%;rotate:-22deg;opacity:.54}
+.oil-page #xueqiao {position:relative;isolation:isolate}
+.oil-meadow {width:70%;height:255px;top:-26px;right:-11%;z-index:-1;rotate:-6deg}
+.oil-page #tech .oil-tide {width:54%;height:250px;top:132px;right:-5%;rotate:8deg;opacity:.76}
+.oil-dusk {width:86%;height:36%;top:5%;right:-22%;rotate:-9deg}
+.dark .oil-page .oil {filter:brightness(1.03) saturate(.92)}
+.dark .oil-page .brand-orbit {color:#f7e7c8}
+.dark .oil-page::after {mix-blend-mode:soft-light}
+@media (max-width: 900px) {
+  .oil-page #tech .oil-tide {width:52%;height:90px;top:64px;right:-18%}
+  .oil-meadow {height:128px;width:65%;top:-14px}
+  .oil-dusk {height:142px;top:2%;width:72%;right:-24%}
+}
+@media (max-width:767px) {
+  .oil-orbit {width:min(60vw,290px);right:-18vw;top:-92px}
+  .oil-page #top .brand-orbit {top:-92px;right:-2vw}
+  .oil-page .hero-title {font-size:min(9.75vw,4.6rem)}
+  .oil-page #top > .oil-tide {height:170px;bottom:-54px}
+  .oil-page .hero-copy {font-size:19px}
+}
+@media(max-width:767px) and (max-height:720px) {
+  .oil-orbit {width:180px;top:-74px;right:-77px}
+  .oil-page #top .brand-orbit {display:none}
+  .oil-page #top > .oil-tide {height:115px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .oil-orbit {animation:oil-turn 36s ease-in-out infinite alternate}
+  #top>.oil-tide {animation:oil-current 16s ease-in-out infinite alternate}
+  .oil.reveal-once:not(.frame-in) {visibility:hidden}
+  .oil.frame-in {animation:lay-pigment 1.25s cubic-bezier(.22,.66,.32,1) both}
+  @keyframes oil-turn {from{rotate:-6deg}to{rotate:10deg}}
+  @keyframes oil-current {from{transform:translateX(-3%) rotate(-1deg)}to{transform:translateX(3%) rotate(2deg)}}
+  @keyframes lay-pigment {from{opacity:.08;clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
+}
+.oil-page .oil-orbit {mask-image:radial-gradient(ellipse,#000 71%,transparent 100%)}
+.oil-page .monitus-art .oil-tide {width:106%;height:62%;left:-3%;top:20%;rotate:-18deg}
+.oil-page .oil-dusk {width:74%;right:-19%;top:4%}
+@media(max-width:900px) {
+  .oil-page .oil-dusk {width:57%;right:-21%;top:1%}
+  .oil-page .oil-meadow {height:92px;width:60%;top:-10px;right:-13%}
+}
+
+/* The DOM text remains selectable and supplies the initial, no-script title. */
+.oil-page .painted-title {position:absolute;inset:0;width:100%;height:2.36em;pointer-events:none}
+.painted-title[data-ready] + .title-fallback {opacity:0}
+.oil-page #top .painted-logo {display:block;opacity:1;height:auto;filter:drop-shadow(0 2px 1px #123c7933)}
+@media(max-width:767px) {
+  .oil-page #top .painted-logo {width:min(33vw,150px);right:-4vw;top:-92px}
+}
+@media(max-width:767px) and (max-height:720px) {
+  .oil-page #top .painted-logo {width:98px;right:-32px;top:-74px}
+}
+@media(forced-colors:active) {
+  .painted-title {display:none}
+  .painted-title[data-ready] + .title-fallback {opacity:1}
+}
+
+/* Reuse the same brush atlas for ink, exposed linen and painted edges. */
+:root {
+  --fg:#203b60;
+  --mute:#52606a;
+  --dim:#58646e;
+  --accent:#20589b;
+  --accent-soft:#184f8b;
+  --line:rgb(62 69 68 / .15);
+  --line-strong:rgb(62 69 68 / .29);
+  --panel-paper:#fcf9ef;
+  --gilt:#dca64d;
+  --paper-shadow:0 12px 24px -20px #523d2099,0 3px 0 -1px var(--bg),0 3px 0 var(--line);
+}
+:root.dark {
+  --bg:#111c28;
+  --surface:#1a2a3b;
+  --fg:#fff3db;
+  --mute:#c5cdd1;
+  --dim:#bdc8d4;
+  --accent:#245895;
+  --accent-soft:#92c7ff;
+  --panel-paper:#1b2b39;
+}
+:is(#xueqiao,#lesson-lab) {--accent:#236858;--accent-soft:#186653;--gilt:#dda53c}
+.dark :is(#xueqiao,#lesson-lab) {--accent-soft:#93dcc0}
+#contact {--accent:#286ac0;--accent-soft:#196bc6}
+.dark #contact {--accent-soft:#92d1ff}
+@supports (background-clip:text) {
+  @media (forced-colors:none) {
+    main :is(h1:not(.hero-title),h2,.monitus-title,#xueqiao h3,.about-copy>p,.stat-reel>span,.scan-head h3,.demo-caption h4,.name-hover) {
+      background-color:currentColor;
+      background-image:var(--oil-type,none);
+      background-blend-mode:soft-light;
+      background-size:216px;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    main :is(h1:not(.hero-title),h2,.about-copy>p) span {-webkit-text-fill-color:currentColor}
+  }
+}
+@media print {
+  main * {-webkit-text-fill-color:currentColor!important}
+  .painted-title,.oil {display:none}
+  .painted-title[data-ready]+.title-fallback {opacity:1}
+}
+body :is(.site-glass,.article-glass,.glass,.exhibition-popup,.ui-pill-btn,.btn-ghost,.contact-input,.study-phone article,.study-tabs,.lesson-desk textarea,.home-note pre) {
+  background-image:var(--oil-wash,none);
+}
+body :is(.btn-primary,.lab-tabs button[aria-pressed=true],.tech-journal button[aria-selected=true],.study-profile span,.study-track i,.study-bars i) {
+  background-color:var(--accent);
+  background-image:var(--oil-ink,none);
+  background-size:180px;
+  background-blend-mode:soft-light;
+  border-radius:5px 9px 4px 7px;
+}
+body :is(.btn,.ui-pill-btn,.lab-tabs button,.scan-head button,.tech-journal button,.contact-input) {border-radius:5px 9px 5px 8px}
+body :is(.site-glass,.article-glass,.glass) {border-radius:9px 14px 7px 12px}
+:is(.story-links a,.journal-entry,.questions details,.journal-search,.contact-details-row,.row-item) {
+  border-color:var(--line);
+}
+.oil-page :is(.story-links a,.journal-entry,.engine-card)::before {
+  background-color:var(--accent);
+  mask:var(--oil-edge,none) center/100% 100% no-repeat;
+}
+.oil-page .story-links a:last-child {--accent:#246856}
+.oil-page .story-links a:last-child :is(small,h3 span) {color:color-mix(in srgb,#228267 72%,var(--fg))}
+.oil-page .story-links a::before,.oil-page .journal-entry::before {height:7px}
+body :is(.member-link+.rounded-2xl,.engine-card,.scan-journey,.terminal,.lab-paper,.lesson-desk,.lesson-note,.phone-stage,.release-canvas,.contact-sheet,.exhibition-popup,.role-list li,.tech-journal a.rounded-2xl,.tech-article .rounded-xl) {
+  border:1px solid var(--line);
+  border-radius:6px 15px 8px 11px;
+  background-color:var(--panel-paper);
+  background-image:var(--oil-wash,none),linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent),transparent 49%,color-mix(in srgb,var(--gilt) 9%,transparent));
+  box-shadow:var(--paper-shadow);
+}
+body :is(.role-list li,.tech-journal a.rounded-2xl,.engine-card):hover {border-color:var(--accent-soft)}
+body .engine-card::before {
+  height:11px;top:6px;left:4%;width:43%;rotate:-1deg;
+  background-image:linear-gradient(90deg,var(--accent),var(--gilt),var(--accent));
+}
+body .engine-card-ai::before {background-image:linear-gradient(90deg,#246657,#efbe58,#246657)}
+body .scan-journey::before,.workshop :is(.visual-field,.release-canvas)::before {
+  background:var(--oil-relief,none) center/228px;
+  opacity:.16;
+  mask:linear-gradient(155deg,#000,transparent 56%);
+}
+.scan-plane[data-lit=true] .plane-face {fill:var(--accent)}
+.scan-plane[data-lit=true] .plane-light {stroke:#f5c66d}
+.oil-page .study-phone {border-color:color-mix(in srgb,var(--accent) 60%,#182c35);box-shadow:0 0 0 2px #ceae76,0 22px 36px -22px #19483888}
+.oil-page .study-phone article,.release-path>div {border-radius:4px 9px}
+.oil-page .study-track i,.oil-page .study-bars i {mask:var(--oil-edge,none) center/100% 100%}
+.oil-page .lesson-note {border-top:3px solid var(--gilt)}
+.oil-page .lesson-stamp {color:var(--accent-soft);rotate:-4deg}
+.oil-page .terminal-bar {background-color:color-mix(in srgb,var(--accent) 8%,transparent)}
+.oil-page .stat-window {color:var(--accent-soft)}
+.oil-page [aria-label="关键数字"]>div>div:nth-child(even) .stat-window {color:color-mix(in srgb,#368b75 70%,var(--fg))}
+.oil-page [aria-label="关键数字"],.workshop .visual-field,footer {
+  background-image:var(--oil-wash,none),linear-gradient(115deg,#77a2bc19,transparent 48%,#e4b95614);
+}
+:is(.lab-kicker,.questions h2,.contact-sheet-title,.journal-shelf h2,.tech-article article section h2,.tech-journal h1,.partners-head,.exhibition-popup>a>span:first-child) {position:relative}
+:is(.questions h2,.journal-shelf h2,.tech-article article section h2,.tech-journal h1,.partners-head,.exhibition-popup>a>span:first-child)::after {
+  content:"";position:absolute;left:-6px;bottom:-12px;width:min(128px,45%);height:9px;
+  background:linear-gradient(100deg,var(--accent-soft),#77adc0,var(--gilt));
+  mask:var(--oil-edge,none) center/100% 100%;
+  rotate:-2deg;pointer-events:none;
+}
+.oil-page .journal-shelf h2 {margin-bottom:26px}
+main:not(.oil-page),footer {position:relative;overflow-x:clip;isolation:isolate}
+main:not(.oil-page)>.bg-grid,main:not(.oil-page)>.ambient {display:none}
+main:not(.oil-page)>.oil {width:min(48%,740px);height:170px;top:80px;right:-8%;rotate:-9deg;opacity:.85;z-index:-1}
+main.tech-article>.oil {width:33%;right:-12%;opacity:.5}
+:root:not(.dark) :is(.tech-article,.tech-journal) {--panel-paper:white;background-color:white}
+body .tech-article blockquote.rounded-xl {border-left:4px solid var(--gilt)}
+.tech-article article section h2 {padding-bottom:6px}
+.tech-article article section h2::after {bottom:-4px;height:6px}
+footer>.oil {top:auto;z-index:-1;bottom:-52px;right:-3%;width:72%;height:115px;opacity:.72;rotate:-2deg}
+@media(max-width:900px) {
+  main:not(.oil-page)>.oil {height:86px;top:65px;right:-14%;opacity:.58}
+  main.tech-article>.oil {height:50px;top:62px}
+  footer>.oil {width:108%;height:75px;bottom:-32px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .is-in :is(.questions h2,.journal-shelf h2,.partners-head)::after,
+  .tech-article article section h2::after,.tech-journal h1::after {
+    background-size:185% 100%;
+    animation:lay-pigment 1.2s var(--motion-out) both, ink-light 6s ease-in-out infinite alternate;
+  }
+  @keyframes ink-light {
+    from {background-position:0% center;transform:scaleX(.93)}
+    to {background-position:100% center;transform:scaleX(1.04)}
+  }
+  main:not(.oil-page)>.oil {
+    animation:lay-pigment 1.6s var(--motion-out) both;
+  }
+}
+
+/* A warm mount around portraits leaves the photographs untouched. */
+main:not(.oil-page) .rounded-2xl:has(>img.aspect-square) {
+  background:var(--oil-wash,none) var(--panel-paper);
+  padding:clamp(8px,1.4vw,17px);
+  border-radius:4px;
+  box-shadow:var(--paper-shadow);
+}
+body .scan-head button {background:var(--oil-wash,none) var(--panel-paper)}
+
+#contact .oil-tide {width:72%;height:34%;top:4%;right:-19%;rotate:-9deg;opacity:.87}
+#contact .contact-scene-glow-soft {background:#96daff;opacity:.15}
+@media(max-width:900px) {
+  #contact .oil-tide {height:120px;width:58%;right:-24%;top:0}
+}
+
+#monitus.art-paused :is(.monitus-stack,.monitus-node,.monitus-signal),
+.inline-lab.art-paused :is(.folio,.ink-path,.ray-path),
+#tech.art-paused .engine-card::before {
+  animation-play-state:paused;
+}
+
+/* Finishing pass: clear typography, comfortable controls, no reading bar. */
+.site-header.nav-home::after {content:none}
+body :is(input,textarea,button,select) {font-family:inherit}
+body :is(code,pre,kbd,samp), .terminal, .terminal * {font-family:var(--font-mono)}
+body .study-phone {width:min(390px,98%)}
+body .study-screen {overflow-wrap:anywhere}
+body .study-tones {flex-wrap:wrap}
+body .study-tones button {min-width:5em}
+body .study-top, body .study-bar {gap:6px}
+body .study-phone button {line-height:1.45;padding-block:7px}
+body .scan-head {flex-wrap:wrap;gap:12px}
+body .scan-head button {white-space:normal}
+body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
+@media (max-width:767px) {
+  .site-glass .link-slide,.article-glass .ui-pill-btn {letter-spacing:0}
+  .article-glass .article-brand span:nth-of-type(2) {display:none}
+  .article-glass .ui-pill-btn {padding-inline:7px}
+}
+@media (max-width:479px) {
+  .article-glass {gap:4px;padding-inline:8px}
+  .article-glass .ui-pill-btn {min-width:0;white-space:nowrap}
+  .article-glass > div {gap:4px}
+  .study-phone .study-log div {flex-wrap:wrap}
+  .study-phone .study-bar {padding-inline:10px}
+  .oil-page .hero-copy span {white-space:normal}
+}
+@media (max-width:379px) {
+  .article-glass .article-brand span,.site-glass:has(.home-return) > a span {display:none}
+}
+@media (forced-colors:active) {
+  .oil-page::after {display:none}
+}

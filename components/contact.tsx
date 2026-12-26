@@ -1,3 +1,4 @@
+import OilPaint from "./oil-paint";
 import ContactDetails from "./contact-details";
 import ContactForm from "./contact-form";
 
@@ -5,12 +6,12 @@ export default function Contact() {
   return (
     <section id="contact" aria-label="联系我们" className="contact-section section-fade relative">
       <div className="contact-scene" aria-hidden="true">
-        <span className="contact-scene-grid" />
+        <OilPaint motif="tide"/>
         <span className="contact-scene-glow" />
         <span className="contact-scene-glow-soft" />
       </div>
       <div className="relative z-[1] mx-auto max-w-[1440px] px-4 pt-16 pb-28 sm:px-6 lg:px-12 lg:pt-20 lg:pb-44">
-        <div className="mb-16 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
+        <div className="mb-16 flex items-center gap-4 font-mono text-[16px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">04</span>
           <span className="h-px w-12 bg-line-strong" />
         </div>

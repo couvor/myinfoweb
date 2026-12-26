@@ -74,10 +74,10 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
             height={25}
             className="translate-y-[3px] transition-transform duration-700 ease-out group-hover:rotate-[10deg]"
           />
-          <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
+          <span className="font-serifcn text-[21px] font-semibold tracking-[0.1em] text-fg">
             明旸信息
           </span>
-          <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
+          <span className="hidden font-mono text-[15px] tracking-[0.34em] text-dim sm:inline">
             MINGYANGINFO
           </span>
         </a>
@@ -90,7 +90,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
               href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
               aria-current={current === l.href ? "page" : undefined}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="link-slide text-[14px] font-medium tracking-[0.06em] text-mute transition-colors duration-300 hover:text-fg"
+              className="link-slide text-[18px] font-medium tracking-[0.06em] text-mute transition-colors duration-300 hover:text-fg"
             >
               {l.cn}
             </a>
@@ -172,7 +172,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
             href="https://github.com/xamyinfo/monitus"
             target="_blank"
             rel="noreferrer"
-            className={`mt-10 flex items-center gap-2 font-mono text-[12px] tracking-[0.28em] text-mute transition-all duration-700 ${
+            className={`mt-10 flex items-center gap-2 font-mono text-[16px] tracking-[0.28em] text-mute transition-all duration-700 ${
               open ? "opacity-100" : "opacity-0"
             }`}
             style={{ transitionDelay: "380ms" }}
@@ -184,7 +184,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
           </a>
           <a
             href={LOGIN_URL}
-            className={`flex items-center gap-2 pt-8 font-mono text-[12px] tracking-[0.28em] text-mute transition-all duration-700 hover:text-fg ${
+            className={`flex items-center gap-2 pt-8 font-mono text-[16px] tracking-[0.28em] text-mute transition-all duration-700 hover:text-fg ${
               open ? "opacity-100" : "opacity-0"
             }`}
             style={{ transitionDelay: "450ms" }}

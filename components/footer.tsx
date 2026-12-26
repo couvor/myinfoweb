@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import Link from "next/link";
 
 const nav = [
@@ -11,6 +12,7 @@ const nav = [
 export default function Footer() {
   return (
     <footer className="border-t border-line">
+        <OilPaint motif="meadow"/>
       <div className="mx-auto max-w-[1440px] px-6 py-14 lg:px-12">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
@@ -23,14 +25,14 @@ export default function Footer() {
                 height={25}
                 className="translate-y-[3px] transition-transform duration-700 group-hover:rotate-[10deg]"
               />
-              <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
+              <span className="font-serifcn text-[21px] font-semibold tracking-[0.1em] text-fg">
                 明旸信息
               </span>
-              <span className="font-mono text-[11px] tracking-[0.34em] text-dim">
+              <span className="font-mono text-[15px] tracking-[0.34em] text-dim">
                 MINGYANGINFO
               </span>
             </Link>
-            <p className="mt-5 text-[12.5px] leading-[1.9] text-dim">
+            <p className="mt-5 text-[16.5px] leading-[1.9] text-dim">
               西安明旸信息技术有限公司
               <br />
               XI&rsquo;AN MINGYANG INFORMATION TECHNOLOGY CO., LTD.
@@ -42,7 +44,7 @@ export default function Footer() {
               <Link
                 key={n.href}
                 href={n.href}
-                className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
+                className="link-slide font-mono text-[16px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
               >
                 {n.label}
               </Link>
@@ -51,14 +53,14 @@ export default function Footer() {
               href="https://github.com/xamyinfo/monitus"
               target="_blank"
               rel="noreferrer"
-              className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
+              className="link-slide font-mono text-[16px] tracking-[0.2em] text-mute transition-colors hover:text-fg"
             >
               MONITUS ↗
             </a>
           </nav>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[11.5px] tracking-[0.18em] text-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[15.5px] tracking-[0.18em] text-dim sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 MINGYANG INFO · ALL RIGHTS RESERVED</span>
           <a
             href="https://beian.miit.gov.cn/"
