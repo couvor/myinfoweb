@@ -109,8 +109,10 @@ function MonitusDemo() {
       frame = 0;
       if (!desktop.matches) { setActive(0); return; }
       const bounds = el.getBoundingClientRect();
-      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-      const focus = (window.innerHeight + 104) / 2;
+      // Reset on large jumps too, even when the entire demo was skipped.
+      const focus = 104 + (window.innerHeight - 104) * 0.35;
+      if (bounds.top >= focus) { setActive(0); return; }
+      if (bounds.bottom <= focus) { setActive(caps.length - 1); return; }
       const next = rows.findIndex(row => row.getBoundingClientRect().bottom > focus);
       setActive(next < 0 ? caps.length - 1 : next);
     };
