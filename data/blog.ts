@@ -1,3 +1,4 @@
+import { fieldNotes } from "./field-notes";
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
@@ -24,6 +25,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  ...fieldNotes,
   {
     slug: "monitus-ai-software-supply-chain-security",
     title: "墨鉴（Monitus）：AI 驱动的软件供应链安全检测架构与实践",

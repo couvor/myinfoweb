@@ -242,6 +242,9 @@ export default function Hero() {
         <div className="hero-stage relative">
           <HeroTitle />
           <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
+            <g className="orbit-lace">
+              {Array.from({length: 15}, (_,i)=><ellipse key={i} cx="305" cy="335" rx="177" ry="87" transform={`rotate(${12*i} 305 335)`} />)}
+            </g>
             <circle cx="305" cy="335" r="194" strokeDasharray="2 6" />
             <circle cx="305" cy="335" r="146" opacity=".35" />
             <path opacity=".45" d="M90 355H515M305 130V540M155 355L455 220 385 458Z" strokeDasharray="4 6" />
@@ -264,8 +267,8 @@ export default function Hero() {
             两大场景的人工智能产品研发。
           </p>
           <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
-            <a href="#products" className="btn btn-primary">
-              探索产品 <span aria-hidden>→</span>
+            <a href="#experience" className="btn btn-primary">
+              进入体验室 <span aria-hidden>→</span>
             </a>
             <a href="#contact" className="btn btn-ghost">
               联系我们
@@ -274,8 +277,11 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="rise rise-4 relative mx-auto w-full max-w-[1440px] px-6 pb-9 lg:px-12">
-        <div className="flex items-center justify-end border-t border-line pt-5 font-mono text-[11.5px] tracking-[0.2em] text-dim">
+      <div className="rise rise-4 relative mx-auto w-full max-w-[1440px] px-6 pb-16 sm:pb-9 lg:px-12">
+        <div className="hero-index flex items-center gap-6 border-t border-line pt-5 font-mono text-[12px] tracking-[0.08em] text-dim">
+          <a href="/monitus">01　墨鉴 ↗</a>
+          <a href="/xueqiao">02　学桥 ↗</a>
+          <a href="/tech" className="hidden sm:inline">03　工程手记 ↗</a>
           <span className="flex items-center gap-4">
             <span className="relative h-9 w-px overflow-hidden bg-line-strong">
               <span className="cue-line absolute inset-0 bg-accent-soft" />

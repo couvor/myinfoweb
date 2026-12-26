@@ -60,7 +60,7 @@ export default async function TechArticlePage({
     datePublished: post.date,
     dateModified: post.date,
     author: {
-      "@type": "Person",
+      "@type": post.author === "明旸信息" ? "Organization" : "Person",
       name: post.author,
     },
     publisher: {
@@ -90,7 +90,7 @@ export default async function TechArticlePage({
         ariaLabel="文章页导航"
       />
 
-      <main className="tech-article relative overflow-x-clip bg-bg transition-colors duration-500">
+      <main className="tech-article relative overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[50vh] w-[58vw] bg-accent opacity-[0.07]"
@@ -163,10 +163,16 @@ export default async function TechArticlePage({
             </p>
           </aside>
 
+          <nav className="reading-map" aria-label="文章目录">
+            <strong>本篇目录</strong>
+            {post.sections.map((section,i)=><a href={`#part-${i+1}`} key={section.heading}>
+              <small>{String(i+1).padStart(2,"0")}</small>{section.heading}
+            </a>)}
+          </nav>
           {/* 正文内容 */}
           <div className="rise rise-4 mt-12 space-y-12 border-t border-line pt-12">
             {post.sections.map((sec, idx) => (
-              <section key={idx} className="space-y-5">
+              <section id={`part-${idx+1}`} key={idx} className="space-y-5">
                 <h2 className="font-serifcn text-[1.45rem] font-bold tracking-[-0.01em] text-fg sm:text-[1.65rem]">
                   <span className="mr-3 font-mono text-[13px] font-normal text-accent-soft">
                     {String(idx + 1).padStart(2, "0")}
@@ -203,6 +209,11 @@ export default async function TechArticlePage({
             ))}
           </div>
 
+          {["reading-sbom","lesson-observation","motion-and-reading"].includes(post.slug) && (
+            <a className="lab-link" href={post.slug === "reading-sbom" ? "/monitus" : post.slug === "lesson-observation" ? "/xueqiao" : "/#products"}>
+              {post.slug === "reading-sbom" ? "模拟一次依赖升级" : post.slug === "lesson-observation" ? "试写一份课堂记录" : "查看产品滚动演示"} <span>↗</span>
+            </a>
+          )}
           {/* 底部文章导航 */}
           <nav
             aria-label="上下篇导航"

@@ -273,6 +273,7 @@ export default function Chapters() {
             <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
           </div>
           <ProductDemo />
+          <a className="lab-link" href="/monitus">试一试 · 对照升级前后的依赖清单 <span>↗</span></a>
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
@@ -331,6 +332,7 @@ export default function Chapters() {
             <p>在「点评」切换语气，到「作业」勾选最后一道练习，再打开「反馈」，看看家长会收到怎样的课后小结。</p>
           </div>
           <ProductDemo education />
+          <a className="lab-link" href="/xueqiao">试一试 · 写下练习，切换家长视角 <span>↗</span></a>
         </div>
       </div>
     </section>

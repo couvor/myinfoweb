@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 const nav = [
+  { href: "/#experience", label: "体验室" },
+  { href: "/#questions", label: "常见问题" },
   { href: "/#about", label: "关于" },
   { href: "/#products", label: "产品" },
   { href: "/#tech", label: "技术" },

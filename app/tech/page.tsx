@@ -68,14 +68,14 @@ export default function TechPage() {
 
       <Navbar current="/tech" />
 
-      <main className="relative tech-journal overflow-x-clip bg-bg transition-colors duration-500">
+      <main className="relative tech-journal overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[56vh] w-[62vw] bg-accent opacity-[0.08]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_80%_40%_at_50%_0%,black_25%,transparent_100%)]"
+          className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_80%_62%_at_50%_16%,black_25%,transparent_100%)]"
         />
 
         <div className="relative mx-auto max-w-[1200px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
@@ -100,7 +100,7 @@ export default function TechPage() {
 
           <div className="rise rise-4">
             <p className="mt-8 max-w-2xl leading-8 text-mute">
-              我们在这里记录工程决策背后的取舍。如何把不同语言的依赖文件整理成一张图？模型服务变慢时，网关该怎样切换？这座网站又有哪些页面可以提前生成？从下面的实践文章进入实现细节。
+              我们在这里记录工程决策背后的取舍。如何把不同语言的依赖文件整理成一张图？模型服务变慢时，网关该怎样切换？怎样把课堂上的一次错误写成可验证的复习任务？从一个具体问题出发，看看我们怎样拆解它。
             </p>
             <TechBlogList posts={blogPosts} />
           </div>
