@@ -56,7 +56,7 @@ export default function Tech() {
 
         <div className="journal-shelf">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div><h2 className="font-serifcn text-3xl font-semibold">明旸技术博客</h2><p className="mt-2 text-[14px] tracking-wide text-mute">以技术连接未来，用智能创造价值</p></div>
+            <div><h2 className="font-serifcn text-3xl font-semibold">明旸技术博客</h2><p className="-mt-1 text-[14px] tracking-wide text-mute">以技术连接未来，用智能创造价值</p></div>
             <a className="link-slide text-sm text-accent-soft" href="/tech">按分类查找文章 →</a>
           </div>
           {blogPosts.slice(0, 3).map(post => (
