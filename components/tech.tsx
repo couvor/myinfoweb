@@ -23,8 +23,8 @@ export default function Tech() {
         </p>
 
         {/* 双引擎对照 */}
-        <div className="mt-20 grid border-y border-line md:grid-cols-2 md:divide-x md:divide-line">
-          <div className="py-12 md:py-16 md:pr-16">
+        <div className="engine-cards mt-20 grid gap-6 md:grid-cols-2">
+          <div className="engine-card">
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
               静态规则引擎
             </h3>
@@ -37,7 +37,7 @@ export default function Tech() {
               <li>每一项结果可追溯、可复核</li>
             </ul>
           </div>
-          <div className="py-12 md:py-16 md:pl-16">
+          <div className="engine-card engine-card-ai">
             <h3 className="mt-5 font-serifcn text-2xl font-semibold">
               AI 语义研判
             </h3>

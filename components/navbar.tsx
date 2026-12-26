@@ -52,7 +52,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4${current === "/" ? " nav-home" : ""}`}>
       <nav
         ref={glassRef}
         onMouseMove={handleMove}
