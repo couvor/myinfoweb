@@ -2024,15 +2024,6 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   .journal-entry span { grid-row: 2; grid-column: 1/-1; }
   .demo-caption { margin-top: 40px; }
 }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    header:has(.glass)::before {
-      content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent-soft);
-      transform-origin: left; animation: track-grow linear both; animation-timeline: scroll(root);
-    }
-  }
-}
-
 /* 扫描分层图 */
 .scan-journey {
   --ink: var(--fg); --sub: var(--mute); --beam: var(--accent-soft);

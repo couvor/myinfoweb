@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useScrollScene } from "./use-scroll-scene";
+import type { CSSProperties } from "react";
 
 const steps = [
   {
@@ -31,77 +32,17 @@ const steps = [
 ];
 
 export default function ScanJourney() {
-  const root = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const indexRef = useRef(0);
-  const locked = useRef(false);
-  const lastStepAt = useRef(0);
-  const accum = useRef(0);
-  const select = (i: number) => { indexRef.current = i; setIndex(i); };
-
-  // 与产品演示一致：滑到先停住，之后每次滑动走一个环节，页面不动；
-  // 走完第五个再滑放行（反向同理）。
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const COOLDOWN = 520;
-    const THRESHOLD = 24;
-    const inZone = () => {
-      const r = el.getBoundingClientRect();
-      return r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.38;
-    };
-    const canStep = (dir: number) =>
-      dir > 0 ? indexRef.current < steps.length - 1 : indexRef.current > 0;
-    const handle = (delta: number, prevent: () => void) => {
-      if (!inZone()) { locked.current = false; return; }
-      const dir = Math.sign(delta);
-      if (!dir) return;
-      if (!locked.current) {
-        if (!canStep(dir)) return;
-        prevent();
-        locked.current = true;
-        accum.current = 0;
-        lastStepAt.current = performance.now();
-        const top = window.scrollY + el.getBoundingClientRect().top - 88;
-        window.scrollTo({ top, behavior: "smooth" });
-        return;
-      }
-      if (!canStep(dir)) { locked.current = false; return; }
-      prevent();
-      accum.current += delta;
-      const now = performance.now();
-      if (Math.abs(accum.current) >= THRESHOLD && now - lastStepAt.current >= COOLDOWN) {
-        lastStepAt.current = now;
-        accum.current = 0;
-        select(indexRef.current + dir);
-      }
-    };
-    const onWheel = (e: WheelEvent) => handle(e.deltaY, () => e.preventDefault());
-    let touchY: number | null = null;
-    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchY === null) return;
-      const y = e.touches[0].clientY;
-      handle((touchY - y) * 2, () => e.preventDefault());
-      if (locked.current) touchY = y;
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-    };
-  }, []);
-
+  const scene = useScrollScene(steps.length);
+  const { index, select } = scene;
   const current = steps[index];
   return (
-    <div ref={root} className="scan-journey" data-running={locked.current} role="group" aria-label="墨鉴五层架构演示">
+    <div ref={scene.track} className="scroll-scene scan-scene" data-enhanced={scene.enabled} data-running={scene.running}
+      style={{ "--scene-count": steps.length } as CSSProperties}>
+    <div ref={scene.pin} className="scroll-scene-pin scan-journey" data-running={scene.running} role="group" aria-label="墨鉴五层架构演示">
       <div className="scan-head">
         <h3>一次扫描的五个环节</h3>
-        <span className="scan-hint">滑动查看五个环节</span>
+        <div className="scene-toolbar"><span className="scan-hint">滑动查看 · {index + 1} / 5</span>
+          <button type="button" onClick={scene.skip}>继续浏览 ↓</button></div>
       </div>
       <div className="scan-layout">
         <svg className="scan-map" aria-hidden="true" viewBox="0 0 440 320" fill="none" stroke="currentColor">
@@ -120,7 +61,7 @@ export default function ScanJourney() {
             </g>
           ))}
         </svg>
-        <div key={index} className="scan-copy" aria-live="polite">
+        <div key={index} className="scan-copy scene-panel-scroll" aria-live="polite">
           <small>0{index + 1} / 05　{current.name}层</small>
           <h4>{current.title}</h4>
           <p>{current.detail}</p>
@@ -136,6 +77,7 @@ export default function ScanJourney() {
           </button>
         ))}
       </div>
+    </div>
     </div>
   );
 }

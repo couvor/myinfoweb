@@ -96,16 +96,29 @@ export default function TerminalDemo({ active }: { active?: number }) {
     };
   }, []);
 
+  // Keep the highlighted output inside the terminal, without shifting the page.
+  useEffect(() => {
+    const body = ref.current?.querySelector<HTMLElement>(".terminal-body");
+    if (!body) return;
+    const highlighted = Array.from(body.querySelectorAll<HTMLElement>('[data-highlight="true"]'));
+    const target = done ? highlighted.find(line => line.textContent?.trim()) : body.querySelector<HTMLElement>(".terminal-cursor");
+    if (!target) return;
+    const panel = body.getBoundingClientRect();
+    const line = target.getBoundingClientRect();
+    if (line.bottom > panel.bottom - 8) body.scrollTop += line.bottom - panel.bottom + 12;
+    else if (line.top < panel.top + 8) body.scrollTop -= panel.top - line.top + 12;
+  }, [active, done, typed, lineChars]);
+
   const currentLine = lineChars.findIndex((n, i) => n < lineText(i).length);
   return (
-    <div ref={ref} className="terminal mt-10" aria-label="Monitus scg scan 命令行输出示意">
+    <div ref={ref} className="terminal mt-10" data-typing={!done} aria-label="Monitus scg scan 命令行输出示意">
       <div className="terminal-bar">
         <span className="terminal-dot terminal-dot-r" aria-hidden />
         <span className="terminal-dot terminal-dot-y" aria-hidden />
         <span className="terminal-dot terminal-dot-g" aria-hidden />
         <span className="terminal-title">MONITUS — SCG CLI</span>
       </div>
-      <div className="terminal-body">
+      <div className="terminal-body scene-panel-scroll">
         <p className="terminal-line">
           <span className="t-prompt">$</span>{" "}
           <span className="t-cmd">{CMD.slice(0, typed)}</span>
