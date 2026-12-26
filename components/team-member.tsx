@@ -18,7 +18,7 @@ export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
         className="member-link block cursor-pointer text-left"
       >
         <span className="name-hover block font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover/p:text-accent-soft">
-          {p.name}<span aria-hidden className="ml-1 inline-block align-top font-sans text-sm text-accent-soft">↗</span>
+          {p.name}
         </span>
         <span className="mt-1.5 block font-mono text-[13px] tracking-[0.06em] text-dim transition-colors duration-300 group-hover/p:text-mute">
           {p.role}
