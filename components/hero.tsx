@@ -175,7 +175,7 @@ function HeroTitle() {
   const shownLine2 = started ? line2 : first.line2;
 
   return (
-    <h1 className="hero-title rise rise-2 font-serifcn text-[clamp(2.45rem,8.6vw,8rem)] font-black leading-[1.18] tracking-[-0.02em]">
+    <h1 className="hero-title rise rise-2 font-serifcn font-black leading-[1.18] tracking-[-0.02em]">
       <span className="sr-only">
         {BRAND}。{SLOGANS.map((s) => s.line1 + s.line2).join("。")}
       </span>
@@ -199,7 +199,7 @@ export default function Hero() {
       {/* 环境光 + 精细网格 */}
       <div
         aria-hidden
-        className="ambient parallax left-[-12vw] top-[-14%] h-[62vh] w-[76vw] bg-accent opacity-[0.13]"
+        className="hero-halo ambient parallax left-[-12vw] top-[-14%] h-[62vh] w-[76vw] bg-accent opacity-[0.13]"
       />
       <div
         aria-hidden
@@ -217,16 +217,31 @@ export default function Hero() {
         <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
         </div>
 
-        <HeroTitle />
+        <div className="hero-stage relative">
+          <HeroTitle />
+          <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
+            <circle cx="305" cy="335" r="194" strokeDasharray="2 6" />
+            <circle cx="305" cy="335" r="146" opacity=".35" />
+            <path opacity=".45" d="M90 355H515M305 130V540M155 355L455 220 385 458Z" strokeDasharray="4 6" />
+            <path className="orbit-wire" strokeWidth="3" d="M385 310Q340 285 305 280Q210 316 155 355Q230 355 285 410L385 458" />
+            {[[155,355,15],[305,280,12],[385,310,8],[285,410,11],[385,458,9]].map(([x,y,r]) => (
+              <g key={y} style={{ animationDelay: `${y * -7}ms` }}>
+                <circle cx={x} cy={y} r={r + 9} />
+                <circle cx={x} cy={y} r={r} fill="currentColor" />
+              </g>
+            ))}
+            <path fill="currentColor" d="M455 184Q460 215 491 220Q460 225 455 256Q450 225 419 220Q450 215 455 184Z" />
+          </svg>
+        </div>
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-[30rem] text-[15px] leading-[2] text-mute">
+          <p className="hero-copy max-w-[34rem] text-base leading-[1.85] text-mute">
             明旸信息专注
             <span className="text-fg">软件供应链安全</span>与
             <span className="text-fg">教育辅助</span>
             两大场景的人工智能产品研发。
           </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
             <a href="#products" className="btn btn-primary">
               探索产品 <span aria-hidden>→</span>
             </a>

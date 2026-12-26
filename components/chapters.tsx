@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
 
@@ -90,12 +94,73 @@ const xueqiao = {
   ],
 };
 
-function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
+function ProductDemo({ education = false }: { education?: boolean }) {
+  const caps = education ? xueqiao.caps : monitus.caps;
+  const container = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const lastRow = useRef(-1);
+  const manual = useRef(false);
+  const selectPage = (index: number) => {
+    manual.current = true;
+    setActive(index);
+  };
+
+  useEffect(() => {
+    const root = container.current;
+    if (!root) return;
+    const rows = Array.from(root.querySelectorAll(".row-item"));
+    const update = () => {
+      // 窄屏上手机和列表上下排列，保留手动选择。
+      if (education && !window.matchMedia("(min-width: 1024px) and (min-height: 740px)").matches) return;
+      const bounds = root.getBoundingClientRect();
+      // 访客手动选页后，离开演示区域再恢复滚动联动。
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) {
+        manual.current = false;
+        lastRow.current = -1;
+        return;
+      }
+      if (manual.current) return;
+      const mid = window.innerHeight * .5;
+      const i = rows.findIndex(row => row.getBoundingClientRect().bottom > mid);
+      const next = i < 0 ? rows.length - 1 : i;
+      if (lastRow.current !== next) {
+        lastRow.current = next;
+        setActive(next);
+      }
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [education]);
+
+  return (
+    <div className="product-demo" data-education={education} ref={container}>
+      <div className={education ? "demo-view lg:order-last" : "demo-view"}>
+        {education ? (
+          <StudyPhone active={active} select={selectPage} />
+        ) : <TerminalDemo active={active} />}
+        <div className="demo-progress" aria-hidden="true">
+          <span>0{active + 1} / 06</span>
+          <span>{caps[active].t}</span>
+          <div><i style={{ width: ((active + 1) / caps.length) * 100 + "%" }} /></div>
+        </div>
+      </div>
+      <CapabilityRows caps={caps} active={active} />
+    </div>
+  );
+}
+
+function CapabilityRows({ caps, active }: { active: number; caps: { t: string; d: string }[] }) {
   return (
     <ul>
       {caps.map((c, i) => (
         <li
           key={c.t}
+          data-active={active === i}
           className="row-item group border-t border-line py-6 last:border-b"
         >
           <div className="flex items-baseline gap-6">
@@ -106,7 +171,7 @@ function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
               <h4 className="font-serifcn text-[17px] font-semibold tracking-wide text-fg">
                 {c.t}
               </h4>
-              <p className="mt-1.5 max-w-[54ch] text-[13.5px] leading-[1.9] text-mute">
+              <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.9] text-mute">
                 {c.d}
               </p>
             </div>
@@ -179,14 +244,11 @@ export default function Chapters() {
             </p>
           </div>
 
-          <TerminalDemo />
-
-          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+          <div className="product-intro">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {monitus.desc}
               </p>
-              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
+              <div className="language-strip font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 {monitus.langs.map((l) => (
                   <div
                     key={l}
@@ -201,15 +263,12 @@ export default function Chapters() {
                 href="https://github.com/xamyinfo/monitus"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-ghost mt-10"
+                className="btn btn-ghost"
               >
                 GITHUB <span aria-hidden>↗</span>
               </a>
-            </div>
-            <div className="lg:w-[62%]">
-              <CapabilityRows caps={monitus.caps} />
-            </div>
           </div>
+          <ProductDemo />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
@@ -226,15 +285,11 @@ export default function Chapters() {
             subtitle="家教辅助微信小程序"
           />
 
-          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:order-1 lg:w-[62%]">
-              <CapabilityRows caps={xueqiao.caps} />
-            </div>
-            <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+          <div className="product-intro">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
-              <div className="mt-9">
+              <div className="role-list">
                 <div className="flex items-baseline justify-between border-b border-line-strong pb-3 font-mono text-[11px] tracking-[0.26em] text-dim">
                   <span>使用角色 —</span>
                   <span className="text-accent-soft">
@@ -263,11 +318,11 @@ export default function Chapters() {
                   ))}
                 </ul>
               </div>
-              <p className="mt-10 font-mono text-[12px] tracking-[0.2em] text-dim">
+              <p className="font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
-            </div>
           </div>
+          <ProductDemo education />
         </div>
       </div>
     </section>
