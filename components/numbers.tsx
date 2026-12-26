@@ -17,7 +17,14 @@ export default function Numbers() {
             } ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i > 0 ? "lg:border-l" : ""}`}
           >
             <div className="font-serif text-[clamp(4.2rem,7.5vw,7.5rem)] leading-none text-fg">
-              {s.n}
+              <span className="sr-only">{s.n}</span>
+              <span aria-hidden="true" className="stat-window">
+                <span className="stat-reel">
+                  {Array.from({length: Number(s.n) + 1}, (_, n) => (
+                    <span key={n}>{String(n).padStart(2, "0")}</span>
+                  ))}
+                </span>
+              </span>
             </div>
             <div className="mt-5 text-[13.5px] tracking-wide text-mute">
               {s.cn}

@@ -86,11 +86,11 @@ export default async function TechArticlePage({
 
       <SubpageNavbar
         backHref="/tech"
-        backLabel="明旸技术"
+        backLabel="文章列表"
         ariaLabel="文章页导航"
       />
 
-      <main className="relative bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+      <main className="tech-article relative overflow-x-clip bg-bg transition-colors duration-500">
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[50vh] w-[58vw] bg-accent opacity-[0.07]"
@@ -104,7 +104,7 @@ export default async function TechArticlePage({
           {/* 面包屑导航（利于搜索引擎理解层级） */}
           <nav
             aria-label="面包屑导航"
-            className="rise mb-6 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-dim"
+            className="rise mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-dim"
           >
             <Link href="/" className="link-slide hover:text-fg">
               首页
@@ -211,7 +211,7 @@ export default async function TechArticlePage({
             {prevPost ? (
               <Link
                 href={`/tech/${prevPost.slug}`}
-                className="group rounded-xl border border-line p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40"
+                className="group min-w-0 rounded-xl border border-line p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40"
               >
                 <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
                   ← 上一篇
@@ -221,13 +221,13 @@ export default async function TechArticlePage({
                 </p>
               </Link>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
             {nextPost && (
               <Link
                 href={`/tech/${nextPost.slug}`}
-                className="group rounded-xl border border-line p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40 sm:text-right"
+                className="group min-w-0 rounded-xl border border-line p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:bg-surface/40 sm:text-right"
               >
                 <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
                   下一篇 →

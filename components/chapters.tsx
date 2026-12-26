@@ -9,7 +9,7 @@ const monitus = {
   marker: "02·A",
   field: "PRODUCT / SECURITY",
   ghost: "01",
-  desc: "面向软件供应链的安全检测工具。检测分两层：静态规则负责确定性检查，每一条结论都可以解释；语义层面的问题交给运行在华为昇腾 NPU 上的微调 Qwen 模型。检测范围包括依赖漏洞、许可证合规、SBOM、恶意代码和项目安全态势，提供 CLI 与 Web API 两种入口，可接入开发、构建或发布环节。",
+  desc: "发布前，开发团队要确认项目安装了哪些包、哪些版本受已知漏洞影响、哪些许可证需要复核。墨鉴（Monitus）从项目清单和锁文件读出依赖关系，把检查结果整理成可供开发、构建和交付环节使用的报告。",
   langs: ["PYTHON", "JAVASCRIPT / TS", "JAVA", "GO", "RUST"],
   caps: [
     {
@@ -22,7 +22,7 @@ const monitus = {
     },
     {
       t: "SBOM 生成",
-      d: "支持导出 CycloneDX 1.5 与 SPDX 2.3 两种物料清单，包含组件、版本及依赖关系，可直接用于下游合规审查。",
+      d: "把组件名称、版本和依赖关系整理成软件物料清单。团队可以随版本交付 CycloneDX 1.5 或 SPDX 2.3 文件，供接收方核对软件组成。",
     },
     {
       t: "AI 恶意代码检测",
@@ -34,7 +34,7 @@ const monitus = {
     },
     {
       t: "多入口交付",
-      d: "CLI 与 Web API 均可输出报告，支持 JSON、HTML、Markdown、SARIF 格式；退出码随严重级别变化，接入 CI/CD 或代码扫描平台无需额外适配。",
+      d: "开发者在本地用命令行查看结果，构建系统可根据退出码决定是否继续发布。通过 Web API，团队也能把同一套检查接入现有平台。",
     },
   ],
 };
@@ -43,7 +43,7 @@ const xueqiao = {
   marker: "02·B",
   field: "PRODUCT / EDUCATION",
   ghost: "02",
-  desc: "面向家教场景的微信小程序。按课次记录出勤、授课内容、作业与课堂表现，生成点评发送给家长，长期积累为持续的学员档案。不改变老师原有的上课方式，课后补录即可。",
+  desc: "一次函数练习答对了九道，剩下的一道错在哪里？在下方示例中，老师把“忽略斜率的负号”记进课堂记录，给学生安排针对性练习。家长能看到孩子已经掌握的内容和待完成的任务，老师也有了下次课的复习起点。",
   roles: [
     {
       name: "家教老师",
@@ -73,15 +73,15 @@ const xueqiao = {
     },
     {
       t: "课堂记录",
-      d: "按课次记录出勤、授课内容、课堂表现与本次作业，形成连续的授课记录。",
+      d: "记下本节课的出勤、授课内容和课堂表现。把“能独立画图”和“容易看错负号”分开记录，便于下次逐项核对。",
     },
     {
       t: "学习点评",
-      d: "按学科和场景提供点评模板，结合当次课堂记录生成点评，老师可修改后发送。",
+      d: "结合本次练习和课堂记录生成点评。老师可以按学科和场景选用模板，补充具体例子，修改后再发给家长。",
     },
     {
       t: "作业跟进",
-      d: "记录作业内容与完成情况，布置、检查、复习对应到具体课次，未完成的作业可以查到。",
+      d: "把画图、订正和课后练习拆成独立任务。检查时逐项确认，未完成的作业仍能追溯到布置它的那节课。",
     },
     {
       t: "家长反馈",
@@ -222,7 +222,7 @@ export default function Chapters() {
     <section id="products" aria-label="产品线" className="relative">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* ——— Monitus ——— */}
-        <div className="section-fade pb-32 lg:pb-44">
+        <div id="monitus" className="section-fade product-chapter pb-32 lg:pb-44">
           <ChapterHeader
             marker={monitus.marker}
             field={monitus.field}
@@ -232,7 +232,7 @@ export default function Chapters() {
                 Monitus
               </h3>
             }
-            subtitle="软件供应链安全检测工具"
+            subtitle="墨鉴 · 开源软件供应链安全检测工具"
           />
 
           <div className="mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
@@ -265,14 +265,18 @@ export default function Chapters() {
                 rel="noreferrer"
                 className="btn btn-ghost"
               >
-                GITHUB <span aria-hidden>↗</span>
+                查看开源项目 <span aria-hidden>↗</span>
               </a>
+          </div>
+          <div className="demo-caption">
+            <h4>一次扫描，六项检查与交付能力</h4>
+            <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
           </div>
           <ProductDemo />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
-        <div className="section-fade pb-32 lg:pb-44">
+        <div id="xueqiao" className="section-fade product-chapter pb-32 lg:pb-44">
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -282,7 +286,7 @@ export default function Chapters() {
                 学桥
               </h3>
             }
-            subtitle="家教辅助微信小程序"
+            subtitle="家教辅助微信小程序 · 从课堂记录到家长反馈"
           />
 
           <div className="product-intro">
@@ -321,6 +325,10 @@ export default function Chapters() {
               <p className="font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
+          </div>
+          <div className="demo-caption">
+            <h4>跟着小满上一节数学课</h4>
+            <p>在「点评」切换语气，到「作业」勾选最后一道练习，再打开「反馈」，看看家长会收到怎样的课后小结。</p>
           </div>
           <ProductDemo education />
         </div>

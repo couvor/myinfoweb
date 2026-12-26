@@ -32,11 +32,11 @@ export default function SubpageNavbar({
         onMouseMove={handleMove}
         onMouseLeave={() => glassRef.current?.style.setProperty("--mx", "50%")}
         aria-label={ariaLabel}
-        className="glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
+        className="article-glass glass is-scrolled mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
       >
         <Link
           href="/"
-          className="group relative z-10 flex items-baseline gap-3"
+          className="article-brand group relative z-10 flex items-baseline gap-3"
           aria-label="明旸信息 — 返回首页"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,10 +54,11 @@ export default function SubpageNavbar({
             MINGYANGINFO
           </span>
         </Link>
-        <div className="relative z-10 flex items-center gap-2">
+        <div className="relative z-10 flex shrink-0 items-center gap-2">
           <Link href={backHref} className="ui-pill-btn">
             {backLabel} <span aria-hidden>↩</span>
           </Link>
+          <Link href="/" className="ui-pill-btn home-return">返回主站</Link>
           <ThemeToggle />
         </div>
       </nav>

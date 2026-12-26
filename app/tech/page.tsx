@@ -99,6 +99,9 @@ export default function TechPage() {
           </div>
 
           <div className="rise rise-4">
+            <p className="mt-8 max-w-2xl leading-8 text-mute">
+              我们在这里记录工程决策背后的取舍。如何把不同语言的依赖文件整理成一张图？模型服务变慢时，网关该怎样切换？这座网站又有哪些页面可以提前生成？从下面的实践文章进入实现细节。
+            </p>
             <TechBlogList posts={blogPosts} />
           </div>
         </div>

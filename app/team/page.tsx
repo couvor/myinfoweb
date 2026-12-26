@@ -42,6 +42,10 @@ export default function TeamPage() {
             西安明旸信息技术有限公司 · 创始成员
           </p>
 
+          <p className="rise rise-3 mt-6 max-w-2xl leading-8 text-mute">
+            从开发者提交代码到老师写下课后点评，我们关注工具在日常工作中怎样被使用。团队成员分工涵盖产品、研发、技术顾问和经营管理，共同推进墨鉴与学桥两条产品线。
+          </p>
+
           {/* 成员卡：悬停浮出简介浮窗，点击进入个人主页 */}
           <div className="rise rise-4 mt-16 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 lg:gap-x-12">
             {team.map((p, i) => (

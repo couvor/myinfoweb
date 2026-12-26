@@ -58,7 +58,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
         onMouseMove={handleMove}
         onMouseLeave={() => glassRef.current?.style.setProperty("--mx", "50%")}
         aria-label="主导航"
-        className="glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
+        className="site-glass glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
       >
         <a
           href={current === "/" ? "#top" : "/"}
@@ -82,7 +82,8 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
           </span>
         </a>
 
-        <div className="relative z-10 hidden items-center gap-7 lg:flex">
+        <div className="relative z-10 hidden items-center gap-6 lg:flex">
+          {current !== "/" && <a href="/" className="ui-pill-btn home-return">返回主站</a>}
           {links.map((l) => (
             <a
               key={l.href}
@@ -117,6 +118,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
         </div>
 
         <div className="relative z-10 flex items-center gap-2 lg:hidden">
+          {current !== "/" && <a href="/" className="ui-pill-btn home-return">返回主站</a>}
           <ThemeToggle />
           <button
             type="button"

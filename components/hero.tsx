@@ -194,6 +194,28 @@ function HeroTitle() {
 }
 
 export default function Hero() {
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    const orbit = hero?.querySelector<SVGElement>(".brand-orbit");
+    if (!hero || !orbit) return;
+    const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+    const move = (event: PointerEvent) => {
+      if (!motion.matches) return;
+      orbit.style.marginRight = `${(0.5 - event.clientX / window.innerWidth) * 32}px`;
+      orbit.style.marginTop = `${(event.clientY / window.innerHeight - 0.5) * 32}px`;
+    };
+    const reset = () => {
+      orbit.style.marginRight = "";
+      orbit.style.marginTop = "";
+    };
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", reset);
+    return () => {
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", reset);
+    };
+  }, []);
+
   return (
     <section id="top" className="relative flex min-h-svh flex-col overflow-clip">
       {/* 环境光 + 精细网格 */}
