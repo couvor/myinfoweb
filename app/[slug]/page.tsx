@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -79,6 +80,7 @@ export default async function ProfilePage({
       </header>
 
       <main className="relative">
+        <OilPaint motif="dusk"/>
         {/* 氛围：单个 accent 光斑 + 渐隐精细网格（克制使用，全屏各一） */}
         <div
           aria-hidden

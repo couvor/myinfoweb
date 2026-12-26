@@ -8,7 +8,7 @@ const nodes = [
   { x: 688, y: 416, line: "M688 441 L609 487 L508 428" },
 ];
 
-function GlassBlock({ x, y, w, h, depth, blue = false }: {
+function PaintedBlock({ x, y, w, h, depth, blue = false }: {
   x: number; y: number; w: number; h: number; depth: number; blue?: boolean;
 }) {
   const r = Math.min(9, w * .12);
@@ -22,32 +22,34 @@ function GlassBlock({ x, y, w, h, depth, blue = false }: {
     <path d={`M0 ${h} ${w} 0 V${depth} L0 ${h+depth} Z`}
       fill={blue ? "url(#mv-blue-right)" : "url(#mv-glass-right)"} stroke={blue ? "#72afff" : "#a6c4ed"} />
     <path d={top} fill={blue ? "url(#mv-blue-top)" : "url(#mv-glass-top)"} stroke={blue ? "#87b9ff" : "#d3e4fa"} />
-    <path d={`M-${w-4} 3 L0 ${h-1} ${w-4} 3`} fill="none" stroke="#ffffff" opacity=".78" />
-    <path d={`M0 ${h+2} V${h+depth-3}`} fill="none" stroke="#ffffff" strokeWidth="2.5" opacity=".72" />
+    <path d={`M-${w} 0 0 -${h} ${w} 0 V${depth} L0 ${h+depth} L-${w} ${depth} Z`}
+      fill="url(#pigment)" stroke="none" opacity=".86"/>
+    <path d={`M-${w-4} 3 L0 ${h-1} ${w-4} 3`} fill="none" stroke="#fff2c8" opacity=".78" />
+    <path d={`M0 ${h+2} V${h+depth-3}`} fill="none" stroke="#fff2c8" strokeWidth="2.5" opacity=".72" />
   </g>;
 }
 
 export default function MonitusVisual() {
-  return <div className="monitus-visual" role="img" aria-label="墨鉴依赖网络的示意图，三层蓝色玻璃模块连接五个软件依赖节点">
+  return <div className="monitus-visual" role="img" aria-label="墨鉴依赖网络的示意图，三层油彩模块连接五个软件依赖节点">
     <svg viewBox="0 0 780 590" fill="none" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="mv-glass-top" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#dcecff" stopOpacity=".91"/><stop offset=".48" stopColor="#8fb7ef" stopOpacity=".85"/><stop offset="1" stopColor="#d9ebff" stopOpacity=".9"/>
+          <stop stopColor="#ffedbf" stopOpacity=".91"/><stop offset=".48" stopColor="#678fae" stopOpacity=".85"/><stop offset="1" stopColor="#d9ebff" stopOpacity=".9"/>
         </linearGradient>
         <linearGradient id="mv-glass-left" x1="0" y1="0" x2="1" y2=".3">
-          <stop stopColor="#b4d2f8" stopOpacity=".85"/><stop offset=".48" stopColor="#edf7ff" stopOpacity=".95"/><stop offset=".91" stopColor="#9dbff2" stopOpacity=".87"/><stop offset="1" stopColor="#f5fbff"/>
+          <stop stopColor="#b4d2f8" stopOpacity=".85"/><stop offset=".48" stopColor="#fff1ca" stopOpacity=".95"/><stop offset=".91" stopColor="#9dbff2" stopOpacity=".87"/><stop offset="1" stopColor="#f5fbff"/>
         </linearGradient>
         <linearGradient id="mv-glass-right" x1="0" y1="0" x2="1" y2=".35">
           <stop stopColor="#f4faff"/><stop offset=".2" stopColor="#b5d4f8" stopOpacity=".92"/><stop offset=".64" stopColor="#8db5eb" stopOpacity=".82"/><stop offset="1" stopColor="#d8eaff" stopOpacity=".93"/>
         </linearGradient>
         <linearGradient id="mv-blue-top" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#60a7ff"/><stop offset="1" stopColor="#1662db"/>
+          <stop stopColor="#4279b3"/><stop offset="1" stopColor="#163c76"/>
         </linearGradient>
         <linearGradient id="mv-blue-left" x1="0" y1="0" x2="1" y2=".2">
-          <stop stopColor="#236fdd"/><stop offset=".7" stopColor="#0c52cd"/><stop offset="1" stopColor="#6eb8ff"/>
+          <stop stopColor="#236fdd"/><stop offset=".7" stopColor="#194170"/><stop offset="1" stopColor="#6eb8ff"/>
         </linearGradient>
         <linearGradient id="mv-blue-right" x1="0" y1="0" x2="1" y2=".2">
-          <stop stopColor="#258df2"/><stop offset=".7" stopColor="#0957d8"/><stop offset="1" stopColor="#3d8aef"/>
+          <stop stopColor="#258df2"/><stop offset=".7" stopColor="#103764"/><stop offset="1" stopColor="#3d8aef"/>
         </linearGradient>
         <radialGradient id="mv-grid-fade"><stop offset=".15" stopColor="white"/><stop offset=".8" stopColor="white" stopOpacity=".45"/><stop offset="1" stopColor="white" stopOpacity="0"/></radialGradient>
         <mask id="mv-grid-mask"><ellipse cx="393" cy="302" rx="390" ry="285" fill="url(#mv-grid-fade)"/></mask>
@@ -64,19 +66,19 @@ export default function MonitusVisual() {
       <g stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
         {nodes.map((n,i) => <g key={n.x}>
           <path d={n.line} opacity=".7" />
-          <path d={n.line} className="monitus-signal" style={{animationDelay: `${i * -.85}s`}} strokeWidth="2.8" stroke="#82baff" strokeDasharray="15 340"/>
+          <path d={n.line} className="monitus-signal" style={{animationDelay: `${i * -.85}s`}} strokeWidth="2.8" stroke="#f4c372" strokeDasharray="15 340"/>
         </g>)}
       </g>
       <g className="monitus-stack">
-        <GlassBlock x={390} y={356} w={148} h={85} depth={42}/>
-        <GlassBlock x={390} y={296} w={148} h={85} depth={38} blue/>
-        <GlassBlock x={390} y={230} w={148} h={85} depth={42}/>
+        <PaintedBlock x={390} y={356} w={148} h={85} depth={42}/>
+        <PaintedBlock x={390} y={296} w={148} h={85} depth={38} blue/>
+        <PaintedBlock x={390} y={230} w={148} h={85} depth={42}/>
         <g stroke="#fff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" opacity=".93">
           <path d="M390 185 437 212 390 239 343 212Z M343 212V244L390 271 437 244V212 M390 239V271 M367 226 414 199 M377 231 424 205"/>
         </g>
       </g>
       {nodes.map((n,i)=><g key={n.x}>
-        <GlassBlock x={n.x} y={n.y} w={45} h={26} depth={44}/>
+        <PaintedBlock x={n.x} y={n.y} w={45} h={26} depth={44}/>
         <circle className="monitus-node" cx={n.x} cy={n.y+48} r="3.4" fill="var(--accent)" style={{animationDelay:`${i*-.65}s`}}/>
       </g>)}
     </svg>

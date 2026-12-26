@@ -13,7 +13,7 @@ const pigments = {
 
 // A small, seeded brush atlas. Each bristle has its own paint load, length
 // and ridge height. Highlight and shadow are derived from adjacent ridges.
-function brushes(palette: string[], rand: () => number) {
+export function brushes(palette: string[], rand: () => number) {
   return palette.map(hex => {
     const brush = document.createElement("canvas");
     brush.width = 132;

@@ -1,5 +1,6 @@
 "use client";
 
+import { PaintedLogo, PaintedTitle } from "./painted-brand";
 import OilPaint from "./oil-paint";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -65,6 +66,8 @@ function renderLine2(typed: string, full: string, accent?: string[]) {
   if (pos < typed.length) out.push(typed.slice(pos));
   return <>{out}</>;
 }
+
+const alphabet = BRAND + SLOGANS.map(s=>s.line1+s.line2).join("");
 
 function HeroTitle() {
   // SSR / 无 JS / reduced-motion 直接显示完整标题；挂载后切入逐字打字
@@ -180,7 +183,12 @@ function HeroTitle() {
       <span className="sr-only">
         {BRAND}。{SLOGANS.map((s) => s.line1 + s.line2).join("。")}
       </span>
-      <span aria-hidden="true" className="block min-h-[2.36em]">
+      <PaintedTitle alphabet={alphabet} copy={{
+        first:shownLine1, second:shownLine2,
+        accents:accentRanges(activeSlogan.line2,activeSlogan.accent ?? []),
+        caret:started ? (caretLine === "line1" ? 0 : 1) : -1,
+      }}/>
+      <span aria-hidden="true" className="title-fallback block min-h-[2.36em]">
         <span className="hero-title-soft block">
           {shownLine1}
           {started && caretLine === "line1" && <span className={caretClass} />}
@@ -197,7 +205,7 @@ function HeroTitle() {
 export default function Hero() {
   useEffect(() => {
     const hero = document.getElementById("top");
-    const orbit = hero?.querySelector<SVGElement>(".brand-orbit");
+    const orbit = hero?.querySelector<HTMLCanvasElement>(".brand-orbit");
     if (!hero || !orbit) return;
     const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
     const move = (event: PointerEvent) => {
@@ -244,22 +252,7 @@ export default function Hero() {
         <div className="hero-stage relative">
           <HeroTitle />
           <OilPaint motif="orbit"/>
-          <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
-            <g className="orbit-lace">
-              {Array.from({length: 15}, (_,i)=><ellipse key={i} cx="305" cy="335" rx="177" ry="87" transform={`rotate(${12*i} 305 335)`} />)}
-            </g>
-            <circle cx="305" cy="335" r="194" strokeDasharray="2 6" />
-            <circle cx="305" cy="335" r="146" opacity=".35" />
-            <path opacity=".45" d="M90 355H515M305 130V540M155 355L455 220 385 458Z" strokeDasharray="4 6" />
-            <path className="orbit-wire" strokeWidth="3" d="M385 310Q340 285 305 280Q210 316 155 355Q230 355 285 410L385 458" />
-            {[[155,355,15],[305,280,12],[385,310,8],[285,410,11],[385,458,9]].map(([x,y,r]) => (
-              <g key={y} style={{ animationDelay: `${y * -7}ms` }}>
-                <circle cx={x} cy={y} r={r + 9} />
-                <circle cx={x} cy={y} r={r} fill="currentColor" />
-              </g>
-            ))}
-            <path fill="currentColor" d="M455 184Q460 215 491 220Q460 225 455 256Q450 225 419 220Q450 215 455 184Z" />
-          </svg>
+          <PaintedLogo />
         </div>
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">

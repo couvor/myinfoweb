@@ -112,6 +112,7 @@ export default function ScanJourney() {
           {[0,1,2,3,4].map(i => (
             <g key={i} className="scan-plane" data-lit={i === index} transform={`translate(220 ${82 + i * 39})`}>
               <path className="plane-face" d="M-146 0 0-57 146 0 0 57Z"/>
+              <path fill="url(#pigment)" stroke="none" opacity=".42" d="M-146 0 0-57 146 0 0 57Z"/>
               <path opacity=".52" d="M-98 0 0-38 98 0 0 38ZM-49-19 49 19M49-19-49 19"/>
               <path className="plane-light" strokeWidth="3" d="M-146 0 0 57 146 0"/>
               <circle cx="-146" cy="0" r="4" fill="currentColor" />

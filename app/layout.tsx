@@ -6,6 +6,8 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/noto-serif-sc/600.css";
 import "@fontsource/noto-serif-sc/900.css";
 import "./globals.css";
+import "./oil.css";
+import OilMaterial from "@/components/oil-material";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mingyanginfo.com"),
@@ -89,6 +91,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <OilMaterial />
         {children}
         {cfAnalyticsToken && (
           <script

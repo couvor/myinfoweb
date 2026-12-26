@@ -1,4 +1,3 @@
-import "./oil.css";
 import Navbar from "@/components/navbar";
 import { Questions } from "@/components/experience";
 import Hero from "@/components/hero";

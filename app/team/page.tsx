@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import { team } from "@/data/team";
 import Navbar from "@/components/navbar";
@@ -16,6 +17,7 @@ export default function TeamPage() {
       <Navbar current="/team" />
 
       <main className="relative overflow-x-clip">
+        <OilPaint motif="meadow"/>
         {/* 氛围：单个 accent 光斑 + 渐隐精细网格（与成员页同族） */}
         <div
           aria-hidden

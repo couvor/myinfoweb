@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import Link from "next/link";
 
 const nav = [
@@ -11,6 +12,7 @@ const nav = [
 export default function Footer() {
   return (
     <footer className="border-t border-line">
+        <OilPaint motif="meadow"/>
       <div className="mx-auto max-w-[1440px] px-6 py-14 lg:px-12">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>

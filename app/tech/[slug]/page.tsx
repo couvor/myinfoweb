@@ -1,3 +1,4 @@
+import OilPaint from "@/components/oil-paint";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,7 @@ export default async function TechArticlePage({
       />
 
       <main className="tech-article relative overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+        <OilPaint motif="tide"/>
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[50vh] w-[58vw] bg-accent opacity-[0.07]"
