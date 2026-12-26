@@ -39,7 +39,7 @@ export default function Partners() {
           io.disconnect();
         }
       },
-      { threshold: 0.15 },
+      { rootMargin: "220px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

@@ -2,29 +2,23 @@
 
 import { useEffect } from "react";
 
-// 板块间渐入渐出：给每个 .section-fade 板块挂 IntersectionObserver，
-// 进入视口时加 .is-in（淡入上浮），离开视口时移除（淡出），与「明旸伙伴」同款体感。
-// 无 Observer / 减弱动态时直接全部显示。
+// 只为尚未进入视口的板块播放一次入场动画。
 export default function SectionFade() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".section-fade"));
     if (!els.length) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || typeof IntersectionObserver === "undefined") {
-      document.documentElement.classList.add("section-fade-ready");
-      els.forEach((el) => el.classList.add("is-in"));
-      return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);
+      }
+    }, { rootMargin: "220px 0px" });
+    for (const el of els) {
+      if (el.getBoundingClientRect().top > window.innerHeight) io.observe(el);
     }
-    document.documentElement.classList.add("section-fade-ready");
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle("is-in", entry.isIntersecting);
-        });
-      },
-      { rootMargin: "-15% 0px -15% 0px", threshold: 0 },
-    );
-    els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 

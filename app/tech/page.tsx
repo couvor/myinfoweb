@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { blogPosts } from "@/data/blog";
-import SubpageNavbar from "@/components/subpage-navbar";
+import Navbar from "@/components/navbar";
 import TechBlogList from "@/components/tech-blog-list";
 import Footer from "@/components/footer";
 
@@ -66,20 +66,16 @@ export default function TechPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <SubpageNavbar
-        backHref="/"
-        backLabel="返回"
-        ariaLabel="明旸技术导航"
-      />
+      <Navbar current="/tech" />
 
-      <main className="relative bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+      <main className="relative tech-journal overflow-x-clip bg-bg transition-colors duration-500">
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[56vh] w-[62vw] bg-accent opacity-[0.08]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_80%_62%_at_50%_16%,black_25%,transparent_100%)]"
+          className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_80%_40%_at_50%_0%,black_25%,transparent_100%)]"
         />
 
         <div className="relative mx-auto max-w-[1200px] px-6 pb-28 pt-32 lg:px-12 lg:pb-44 lg:pt-44">
