@@ -261,8 +261,8 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
   .oil-page::after {display:none}
 }
 
-/* A single sticky scroll-narrative stage for both product demos and the scan.
-   Every step has reserved document travel; the viewport composition stays put. */
+/* Natural document flow is the default on touch, small screens, and reduced motion.
+   Only desktop pointers reserve extra scroll travel and pin the stage. */
 .scroll-scene {
   --scene-top: 88px;
   --scene-height: max(240px, calc(100svh - var(--scene-top) - 12px));
@@ -271,14 +271,16 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
   margin-top:64px;
 }
 .scroll-scene.scan-scene {margin-top:clamp(56px,7vw,108px)}
-.scroll-scene > .scroll-scene-pin {margin-top:0}
-.scroll-scene[data-enhanced=true] {height:calc(var(--scene-height) + var(--scene-count) * var(--scene-step))}
-.scroll-scene[data-enhanced=true] > .scroll-scene-pin {
-  position:sticky; top:var(--scene-top); height:var(--scene-height);
-  max-height:var(--scene-height); min-height:0; margin-top:0;
-  overflow:hidden; align-content:center;
+.scroll-scene > .scroll-scene-pin {margin-top:0;position:relative;top:auto;height:auto;max-height:none;min-height:0}
+.scroll-scene .demo-view {position:relative;top:auto;min-height:0}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .scroll-scene[data-enhanced=true] {height:calc(var(--scene-height) + var(--scene-count) * var(--scene-step))}
+  .scroll-scene[data-enhanced=true] > .scroll-scene-pin {
+    position:sticky; top:var(--scene-top); height:var(--scene-height);
+    max-height:var(--scene-height); min-height:0;
+    overflow:hidden; align-content:center;
+  }
 }
-.scroll-scene[data-enhanced=true] .demo-view {position:relative;top:auto;min-height:0}
 .scene-toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:16px}
 .scene-toolbar button {color:var(--accent-soft);border:1px solid var(--line);padding:5px 12px;border-radius:8px;min-height:40px}
 .scene-toolbar button:hover {border-color:var(--accent-soft)}
@@ -288,6 +290,21 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 .scene-steps button[aria-pressed=true] {color:var(--accent-soft);border-color:var(--accent-soft);background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
 .scroll-scene[data-enhanced=false] .scene-toolbar button {display:none}
 .scroll-scene[data-enhanced=false] .scene-steps {display:flex}
+.scroll-scene[data-enhanced=false] .product-demo > .scene-toolbar {grid-column:1/-1}
+.scroll-scene[data-enhanced=false] .study-screen {min-height:0;max-height:none;overflow:visible}
+.scroll-scene[data-enhanced=false] .terminal-body {max-height:none;overflow-y:visible}
+.scroll-scene[data-enhanced=false] .scan-copy {min-height:0;max-height:none;overflow:visible}
+@media(max-width:1023px), (hover:none), (pointer:coarse) {
+  .scroll-scene {margin-top:44px}
+  .scroll-scene[data-enhanced=false] .product-demo {grid-template-columns:minmax(0,1fr);gap:18px}
+  .scroll-scene[data-enhanced=false] .scene-steps button {min-height:44px;font-size:15px}
+  .scroll-scene[data-enhanced=false] .scene-capabilities {display:flex;flex-direction:column;min-height:0}
+  .scroll-scene[data-enhanced=false] .scene-steps {order:-1;margin:0 0 14px}
+  .scroll-scene[data-enhanced=false] .scan-layout {grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0}
+  .scroll-scene[data-enhanced=false] .scan-map {max-height:215px}
+  .scroll-scene[data-enhanced=false] .scan-steps {flex-wrap:wrap;gap:8px}
+  .scroll-scene[data-enhanced=false] .scan-steps button {flex:1 1 26%;min-width:0;min-height:44px;font-size:16px}
+}
 .scroll-scene[data-enhanced=true] .scene-capabilities .row-item:not([data-active=true]) {display:none}
 .scroll-scene[data-enhanced=true] .product-demo {grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:center}
 .scroll-scene[data-enhanced=true] .product-demo > .scene-toolbar {grid-column:1/-1;align-self:start}
@@ -309,20 +326,6 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
   .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .demo-view {grid-column:2;grid-row:2}
   .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .scene-capabilities {grid-column:1;grid-row:2}
 }
-@media(max-width:1023px) {
-  .scroll-scene {--scene-top:76px;margin-top:44px}
-  .scroll-scene[data-enhanced=true] .product-demo {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
-  .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .demo-view {order:0}
-  .scroll-scene[data-enhanced=true] .scene-capabilities {max-height:min(30svh,175px)}
-  .scroll-scene[data-enhanced=true] .scene-capabilities .row-item {padding-block:8px}
-  .scroll-scene[data-enhanced=true] .scene-capabilities .row-item p {line-height:1.6;font-size:16px}
-  .scroll-scene[data-enhanced=true] .scene-steps {margin-top:6px;gap:4px}
-  .scroll-scene[data-enhanced=true] .scene-steps button {font-size:13px;padding-inline:6px;min-height:34px}
-  .scroll-scene[data-enhanced=true] .scan-layout {grid-template-columns:1fr;grid-template-rows:minmax(85px,40%) minmax(0,1fr);gap:8px}
-  .scroll-scene[data-enhanced=true] .scan-map {height:100%;max-height:150px}
-  .scroll-scene[data-enhanced=true] .scan-copy h4 {margin:8px 0}
-  .scroll-scene[data-enhanced=true] .scan-copy > div {margin:10px 0 6px;padding-top:6px}
-}
 @media(max-height:550px) {
   .scroll-scene[data-enhanced=true] .scene-capabilities {max-height:90px}
   .scroll-scene[data-enhanced=true] .scan-layout {grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
@@ -338,9 +341,6 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 .scroll-scene[data-enhanced=true] .study-screen {flex:1;overscroll-behavior:auto}
 .scroll-scene[data-enhanced=true] .study-tabs {flex-shrink:0}
 .scroll-scene[data-enhanced=true] .scene-capabilities {overscroll-behavior:auto}
-@media(max-width:1023px) {
-  .scroll-scene[data-enhanced=true] .product-demo > .scene-capabilities {max-height:min(27svh,175px)}
-}
 @media(max-height:550px) {
   .scroll-scene[data-enhanced=true] .product-demo > .scene-capabilities {max-height:90px}
 }
