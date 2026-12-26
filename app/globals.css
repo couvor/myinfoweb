@@ -1682,6 +1682,15 @@ textarea.contact-input {
 .logo-cloudflare { height: 28px; }
 .logo-tailscale { height: 44px; }
 
+/* Desktop: the partner marks share the copy column's content bounds.
+   The two headers align and the logo rows span the same vertical space. */
+@media (min-width: 1024px) {
+  .about-grid { align-items: stretch; }
+  .about-partners > .partners { height: 100%; display: flex; flex-direction: column; }
+  .about-grid .partners-head, .about-grid .about-copy > .oil-label { line-height: 1.5; }
+  .about-partners .partners-logos { flex: 1; margin-top: 3rem; align-content: space-between; }
+}
+
 @media (max-width: 1279px) {
   .about-grid { column-gap: 32px; }
   .about-copy { grid-column: 1 / span 6; }
@@ -2141,7 +2150,7 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   @keyframes ink { from {stroke-dashoffset:160;} 75%,to {stroke-dashoffset:0;} }
   .inline-lab.is-in .ray-path { stroke-dasharray:44 380;animation:rays 3s linear infinite; }
   @keyframes rays {from {stroke-dashoffset:48;}to {stroke-dashoffset:-376;}}
-  .release-path > div::after { animation:packet 1.55s linear infinite; }
+  .lab-demo.is-in .release-path > div::after { animation:packet 1.55s linear infinite; }
   @keyframes packet {to {background-position:-200% -200%;}}
   .reading-map a:hover {transform:translateX(6px);}
   .tech-article section:target h2 {animation:focus-title 2.6s ease;}
@@ -2229,8 +2238,8 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
 }
 .engine-card-ai::before { background-image: linear-gradient(90deg, transparent, var(--accent-soft) 28%, var(--accent) 50%, var(--accent-soft) 72%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
-  .engine-card::before { animation: engine-flow 3.2s linear infinite; }
-  .engine-card-ai::before { animation-direction: reverse; }
+  #tech.is-in .engine-card::before { animation: engine-flow 3.2s linear infinite; }
+  #tech.is-in .engine-card-ai::before { animation-direction: reverse; }
   @keyframes engine-flow {
     from { background-position: 120% 0; }
     to { background-position: -120% 0; }

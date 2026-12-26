@@ -23,24 +23,29 @@ export function useVisiblePlayback<T extends HTMLElement>(root: RefObject<T | nu
     motion.addEventListener("change", motionChange);
     document.addEventListener("visibilitychange", visibilityChange);
 
-    let observer: IntersectionObserver | undefined;
+    // Wait for the actual demo to reach screen center, then continue while
+    // it remains readable. Leaving the viewport rearms the center trigger.
+    let reachedCenter = false;
+    let frame = 0;
     const check = () => {
+      frame = 0;
       const rect = el.getBoundingClientRect();
-      setVisible(rect.bottom > 72 && rect.top < window.innerHeight - 32);
+      const middle = window.innerHeight / 2;
+      const onScreen = rect.bottom > 72 && rect.top < window.innerHeight - 32;
+      if (!onScreen) reachedCenter = false;
+      else if (rect.top <= middle && rect.bottom >= middle) reachedCenter = true;
+      setVisible(onScreen && reachedCenter);
     };
-    if (typeof IntersectionObserver !== "undefined") {
-      observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting),
-        { rootMargin: "-72px 0px -32px 0px", threshold: 0 });
-      observer.observe(el);
-    } else {
-      check();
-      window.addEventListener("scroll", check, { passive: true });
-      window.addEventListener("resize", check);
-    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      observer?.disconnect();
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       motion.removeEventListener("change", motionChange);
       document.removeEventListener("visibilitychange", visibilityChange);
     };
