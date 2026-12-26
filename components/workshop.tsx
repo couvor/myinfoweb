@@ -51,7 +51,7 @@ function ReleaseLab() {
 const examples = [
   ["一次函数", "能独立描点并画出直线", "把负斜率看成了正数", "画出两条斜率相反的直线", "比较两条线从左到右的变化，先口述，再画图"],
   ["三角形全等", "能从图中找出两组相等的边", "没有确认已知角是不是夹角", "在图中用同色标出两条边和它们的夹角", "先找夹角，再说出能够使用的判定条件"],
-  ["分式运算", "能正确找到最简公分母", "通分时漏乘了分子中的常数项", "用括号标出分子整体，再完成两道通分题", "让小满讲清楚括号外的因式要乘到哪几项"],
+  ["分式运算", "能正确找到最简公分母", "通分时漏乘了分子中的常数项", "用括号标出分子整体，再完成两道通分题", "让小旸讲清楚括号外的因式要乘到哪几项"],
 ];
 
 function LessonLab(){
@@ -82,13 +82,13 @@ function LessonLab(){
   const [lesson,skill,error,task,review]=examples[topic];
   const practice=draft?.trim() || task;
   const messages=[
-    ["老师的备课本", "今天的观察", `小满${skill}。独立练习时，${error}。下节课请她${review}。`, done?"已交作业，先听她讲思路。":"作业待完成，记得留出核对时间。"],
-    ["小满的任务单","今天的练习",practice,done?"已完成。下次上课时，试着讲讲你是怎么检查的。":"做完后勾选下方的完成状态，留一道题讲给老师听。"],
-    ["家长收到的小结","本次学习反馈",`您好！今天学习了${lesson}，小满已经${skill}。有一道题${error}，我们会在下节课继续练习。`,`${done?"已完成":"本次练习"}：${practice}。`],
+    ["老师的备课本", "今天的观察", `小旸${skill}。独立练习时，${error}。下节课请她${review}。`, done?"已交作业，先听她讲思路。":"作业待完成，记得留出核对时间。"],
+    ["小旸的任务单","今天的练习",practice,done?"已完成。下次上课时，试着讲讲你是怎么检查的。":"做完后勾选下方的完成状态，留一道题讲给老师听。"],
+    ["家长收到的小结","本次学习反馈",`您好！今天学习了${lesson}，小旸已经${skill}。有一道题${error}，我们会在下节课继续练习。`,`${done?"已完成":"本次练习"}：${practice}。`],
   ];
   return <section className="lab-demo" data-lesson-playing={running}>
     <h2>一份课堂记录，三个人怎么用？</h2>
-    <p>以八年级学生小满的数学课为例。选一节课，改一改老师留下的练习，再换到学生和家长的视角，看看哪些信息跟着改变。</p>
+    <p>以八年级学生小旸的数学课为例。选一节课，改一改老师留下的练习，再换到学生和家长的视角，看看哪些信息跟着改变。</p>
     <div className="lesson-controls">
       <div className="lab-tabs">{examples.map(([t],i)=><button key={t} aria-pressed={topic===i} onClick={()=>manually({topic:i,role:0,done:false,draft:null})}>{t}</button>)}</div>
       <button type="button" className="lesson-playback" onClick={()=>setPlaying(p=>!p)}>{playing ? "暂停演示" : "播放演示"}</button>

@@ -19,7 +19,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
   const pages = [
     <>
       <div className="study-profile">
-        <span>林</span><div><b>林小满</b><small>八年级 · 数学 · 一对一</small></div>
+        <span>林</span><div><b>林小旸</b><small>八年级 · 数学 · 一对一</small></div>
       </div>
       <div className="study-metrics">
         <div><b>12</b>已上课次</div><div><b>18 h</b>累计课时</div><div><b>90%</b>本次正确率</div>
@@ -31,7 +31,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
     </>,
     <>
       <small>第 12 课　·　12 月 19 日　14:00 – 15:30</small>
-      <article><b>一次函数的图像与性质</b><p>林小满　·　数学　·　✓ 已出勤</p></article>
+      <article><b>一次函数的图像与性质</b><p>林小旸　·　数学　·　✓ 已出勤</p></article>
       <article className="study-log">
         <div><time>14:00</time>复习坐标系与描点法</div>
         <div><time>14:20</time>对比 y = 2x + 1 与 y = −2x + 1</div>
@@ -41,7 +41,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
       <small>课堂表现　主动提问 · 能独立画图</small>
     </>,
     <>
-      <small>林小满　·　第 12 课　·　数学</small>
+      <small>林小旸　·　第 12 课　·　数学</small>
       <article><b>选择点评语气</b>
         <div className="study-tones">{["客观简洁","鼓励引导"].map((name,i) =>
           <button key={name} type="button" aria-pressed={tone === i} onClick={() => setTone(i)}>{name}</button>)}</div>
@@ -64,7 +64,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
     </>,
     <>
       <small>家长端预览　·　12 月 19 日 15:40</small>
-      <article><b>林小满家长，您好！</b>
+      <article><b>林小旸家长，您好！</b>
         <p>{comments[tone]}</p>
         <p>本次作业已完成 {count} / 3 项。{count === 3 ? "下节课会一起检查。" : "请提醒孩子在 25 日前完成剩余练习。"}</p>
       </article>
@@ -72,7 +72,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
       <small>演示预览 · 不发送消息</small>
     </>,
     <>
-      <small>林小满　·　近 6 次数学课</small>
+      <small>林小旸　·　近 6 次数学课</small>
       <article><b>课堂练习正确率</b>
         <p>第 {lesson + 7} 课　{scores[lesson]}%</p>
         <div className="study-bars">{scores.map((score,i) =>

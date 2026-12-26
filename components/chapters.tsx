@@ -342,7 +342,7 @@ export default function Chapters() {
               </p>
           </div>
           <div className="demo-caption">
-            <h4>跟着小满上一节数学课</h4>
+            <h4>跟着小旸上一节数学课</h4>
             <p>在「点评」切换语气，到「作业」勾选最后一道练习，再打开「反馈」，看看家长会收到怎样的课后小结。</p>
           </div>
           <ProductDemo education />
