@@ -41,7 +41,7 @@ export default function ScanJourney() {
     <div ref={scene.pin} className="scroll-scene-pin scan-journey" data-running={scene.running} role="group" aria-label="墨鉴五层架构演示">
       <div className="scan-head">
         <h3>一次扫描的五个环节</h3>
-        <div className="scene-toolbar"><span className="scan-hint">滑动查看 · {index + 1} / 5</span>
+        <div className="scene-toolbar"><span className="scan-hint">{scene.enabled ? "滑动查看" : "选择环节"} · {index + 1} / 5</span>
           <button type="button" onClick={scene.skip}>继续浏览 ↓</button></div>
       </div>
       <div className="scan-layout">

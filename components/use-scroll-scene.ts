@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 /**
  * A sticky stage backed by real document scroll distance. No body scroll lock:
  * the scrollbar, anchor links, keyboard and touch still have a native route out.
- * Discrete wheel/touch steps keep the current artwork visible until it settles.
+ * Only direct user input changes steps. The pin stays in place during a step.
  */
 export function useScrollScene(count: number) {
   const track = useRef<HTMLDivElement>(null);
@@ -13,7 +13,6 @@ export function useScrollScene(count: number) {
   const [index, setIndex] = useState(0);
   const [enabled, setEnabled] = useState(false);
   const [running, setRunning] = useState(false);
-  const current = useRef(0);
   const lastStep = useRef(-Infinity);
 
   const geometry = useCallback(() => {
@@ -28,18 +27,17 @@ export function useScrollScene(count: number) {
 
   const update = useCallback((next: number) => {
     next = Math.max(0, Math.min(count - 1, next));
-    current.current = next;
     setIndex(next);
   }, [count]);
 
   const jump = useCallback((next: number) => {
     update(next);
     const g = geometry();
-    if (g && window.scrollY >= g.start - 2 && window.scrollY <= g.end + 2) {
+    if (enabled && g) {
       window.scrollTo({ top: g.start + (next + .5) * g.step, behavior: "instant" });
       lastStep.current = performance.now();
     }
-  }, [geometry, update]);
+  }, [enabled, geometry, update]);
 
   const skip = useCallback(() => {
     const g = geometry();
@@ -101,10 +99,8 @@ export function useScrollScene(count: number) {
         lastStep.current = now;
         return true;
       }
-      // While the opening terminal animation types its report, keep it in view.
-      // The explicit step controls and Continue button remain available.
-      if (now - lastStep.current < 700) return true;
-      if (dir > 0 && current.current === 0 && pin.current?.querySelector('.terminal[data-typing="true"]')) return true;
+      // Ignore wheel inertia, but a new touch or key press is a distinct step.
+      if (event.type === "wheel" && now - lastStep.current < 360) return true;
       const at = Math.max(0, Math.min(count - 1, Math.floor((y - g.start) / g.step)));
       const next = at + dir;
       lastStep.current = now;

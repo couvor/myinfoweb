@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
 
 type Partner = {
@@ -23,28 +22,6 @@ const PARTNERS: Partner[] = [
 ];
 
 export default function Partners() {
-  const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      el.classList.add("is-ready");
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          el.classList.add("is-ready");
-          io.disconnect();
-        }
-      },
-      { rootMargin: "220px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   const handleMove = (e: PointerEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
     const rect = el.getBoundingClientRect();
@@ -57,7 +34,7 @@ export default function Partners() {
         <i aria-hidden="true" />
         明旸伙伴
       </div>
-      <div className="partners-logos" ref={listRef}>
+      <div className="partners-logos">
         {PARTNERS.map((partner) => (
           <div className="partner" key={partner.file} onPointerMove={handleMove}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

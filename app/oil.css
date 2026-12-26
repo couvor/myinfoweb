@@ -46,11 +46,9 @@
 @media(prefers-reduced-motion:no-preference) {
   .oil-orbit {animation:oil-turn 36s ease-in-out infinite alternate}
   #top>.oil-tide {animation:oil-current 16s ease-in-out infinite alternate}
-  .oil.reveal-once:not(.frame-in) {visibility:hidden}
-  .oil.frame-in {animation:lay-pigment 1.25s cubic-bezier(.22,.66,.32,1) both}
   @keyframes oil-turn {from{rotate:-6deg}to{rotate:10deg}}
   @keyframes oil-current {from{transform:translateX(-3%) rotate(-1deg)}to{transform:translateX(3%) rotate(2deg)}}
-  @keyframes lay-pigment {from{opacity:.08;clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
+  @keyframes lay-pigment {from{clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
 }
 .oil-page .oil-orbit {mask-image:radial-gradient(ellipse,#000 71%,transparent 100%)}
 .oil-page .monitus-art .oil-tide {width:106%;height:62%;left:-3%;top:20%;rotate:-18deg}
@@ -245,7 +243,6 @@ body .scan-head {flex-wrap:wrap;gap:12px}
 body .scan-head button {white-space:normal}
 body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 @media (max-width:767px) {
-  .site-glass .link-slide,.article-glass .ui-pill-btn {letter-spacing:0}
   .article-glass .article-brand span:nth-of-type(2) {display:none}
   .article-glass .ui-pill-btn {padding-inline:7px}
 }
