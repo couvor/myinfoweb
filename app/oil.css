@@ -379,6 +379,10 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 }
 
 @media (min-width: 1024px) and (min-height: 740px) {
-  .monitus-demo .row-item { min-height: 36svh; display: grid; align-content: center; }
-  .monitus-demo .terminal-body { max-height: calc(100svh - 250px); overflow-y: auto; }
+  .sticky-demo .row-item { min-height: 36svh; display: grid; align-content: center; }
+  .sticky-demo .terminal-body { max-height: calc(100svh - 250px); overflow-y: auto; }
+  .sticky-demo .phone-stage { display: flex; justify-content: center; height: min(650px, calc(100svh - 128px)); padding: 8px; box-sizing: border-box; }
+  .sticky-demo .study-phone { display: flex; flex-direction: column; height: 100%; }
+  .sticky-demo .study-phone :is(.study-top,.study-bar,.study-tabs) { flex-shrink: 0; }
+  .sticky-demo .study-screen { flex: 1; min-height: 0; overflow-y: auto; }
 }
