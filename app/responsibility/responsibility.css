@@ -104,38 +104,48 @@
   margin-top: 1.6rem;
 }
 
-/* The matte photo frame acts as a drawer aperture; the photograph advances
-   across it while the frame and text layout stay in ordinary document flow. */
+/* Story photographs rise and gradually resolve in ordinary document flow.
+   Preserve the full photograph rather than hiding it behind an empty aperture. */
+.responsibility-page .responsibility-opening-stage,
+.responsibility-page .responsibility-first-screen,
+.responsibility-page .responsibility-opening-cover,
+.responsibility-page .responsibility-following { display: flow-root; }
 @media (prefers-reduced-motion: no-preference) {
   main.responsibility-page { animation: none; }
-  .responsibility-page [data-responsibility-reveal="drawer"] {
-    --drawer-start: inset(0 0 94% 0);
-    --drawer-shift: translateY(8%) scale(1.10);
-    --drawer-duration: 1.02s;
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="queued"] {
+    opacity: .42;
+    transform: translateY(22px);
   }
-  .responsibility-page .responsibility-story:not(.responsibility-story-reverse) [data-responsibility-reveal="drawer"] {
-    --drawer-start: inset(0 94% 0 0);
-    --drawer-shift: translateX(-5%) scale(1.10);
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] {
+    animation: responsibility-photo-appear .92s var(--responsibility-motion) both;
   }
-  .responsibility-page .responsibility-story-reverse [data-responsibility-reveal="drawer"] {
-    --drawer-start: inset(0 0 0 94%);
-    --drawer-shift: translateX(5%) scale(1.10);
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img {
+    animation: responsibility-photo-settle 1.3s var(--responsibility-motion) both;
   }
-  .responsibility-page .responsibility-photo[data-responsibility-state="queued"] img {
-    clip-path: var(--drawer-start);
-    transform: var(--drawer-shift);
+  .responsibility-page .responsibility-detail-photo[data-responsibility-state="entered"] { animation-delay: .08s; }
+  @keyframes responsibility-photo-appear {
+    from { opacity: .42; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
   }
-  .responsibility-page .responsibility-photo[data-responsibility-state="entered"] img {
-    animation: responsibility-photo-drawer var(--drawer-duration) var(--responsibility-motion) both;
+  @keyframes responsibility-photo-settle {
+    from { transform: scale(1.06); }
+    to { transform: none; }
   }
-  .responsibility-page .responsibility-detail-photo[data-responsibility-state="entered"] img { animation-delay: .10s; }
-  @keyframes responsibility-photo-drawer {
-    from { clip-path: var(--drawer-start); transform: var(--drawer-shift); filter: brightness(.87); }
-    to { clip-path: inset(0); transform: none; filter: none; }
+  @supports (animation-timeline: view()) {
+    .responsibility-page :is(.responsibility-opening-cover,.responsibility-following) .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img,
+    .responsibility-page figure.responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img {
+      animation: responsibility-photo-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes responsibility-photo-drift {
+      from { transform: translateY(1.4%) scale(1.035); }
+      to { transform: translateY(-1.4%) scale(1.035); }
+    }
   }
   .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="queued"] > * {
-    opacity: .22;
-    transform: translateY(16px);
+    opacity: .46;
+    transform: translateY(14px);
   }
   .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > * {
     animation: responsibility-copy-in .8s var(--responsibility-motion) both;
@@ -149,7 +159,7 @@
     animation: none;
   }
   @keyframes responsibility-copy-in {
-    from { opacity: .22; transform: translateY(16px); }
+    from { opacity: .46; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
   }
   .responsibility-page .responsibility-ridge-art[data-responsibility-state="queued"] .responsibility-ridge-trace {
@@ -176,13 +186,10 @@
   .responsibility-page .responsibility-plan-heading { grid-template-columns: 1fr; gap: .8rem; }
   .responsibility-page .responsibility-ridge-art { width: min(100%, 440px); justify-self: end; }
   .responsibility-page .responsibility-plan-photo { aspect-ratio: 1.6; }
-  .responsibility-page [data-responsibility-reveal="drawer"],
-  .responsibility-page .responsibility-story:not(.responsibility-story-reverse) [data-responsibility-reveal="drawer"],
-  .responsibility-page .responsibility-story-reverse [data-responsibility-reveal="drawer"] {
-    --drawer-start: inset(0 0 83% 0);
-    --drawer-shift: translateY(5%) scale(1.08);
-    --drawer-duration: .70s;
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] {
+    animation-duration: .68s;
   }
+
 }
 @media (max-width: 639px) {
   .responsibility-page .responsibility-header-art { width: 68%; height: 75px; top: -30px; right: -21%; opacity: .44; }
@@ -200,35 +207,33 @@
   .responsibility-page .responsibility-ridge-pigment { display: none; }
 }
 
-/* Scroll-driven layered chapters. Each sheet remains at its own sticky edge
-   while the following opaque sheet rises over it. This is native scrolling,
-   so reversing the gesture reverses the cover without a wheel trap or timer. */
+/* The only covering transition: the opening photograph/title sheet stays put
+   as the index and first story rise above it. The stage ends after that story;
+   everything further down the page scrolls normally. */
 @media (min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-pillars {
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-stage {
     position: relative;
-    display: flow-root;
     isolation: isolate;
   }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story {
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-first-screen {
     position: sticky;
+    z-index: 1;
     top: var(--responsibility-sticky-top, 94px);
     min-block-size: calc(100svh - 94px);
-    margin-bottom: 0;
-    padding-block: clamp(2rem, 4.5vh, 3.25rem);
-    background-color: var(--bg);
     isolation: isolate;
+    background: var(--bg);
   }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story:nth-child(1) { z-index: 1; }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story:nth-child(2) { z-index: 2; }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story:nth-child(3) { z-index: 3; }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story:nth-child(4) { z-index: 4; }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-planning {
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover {
     position: relative;
-    z-index: 5;
+    z-index: 2;
     isolation: isolate;
-    background-color: var(--bg);
+    background: var(--bg);
+    padding-top: clamp(2rem, 5vw, 4.5rem);
   }
-  .responsibility-page[data-responsibility-stack="active"] :is(.responsibility-story,.responsibility-planning)::before {
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover .responsibility-index {
+    margin-top: 0;
+  }
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover::before {
     content: "";
     position: absolute;
     inset-block: 0;
@@ -237,22 +242,6 @@
     pointer-events: none;
     background: var(--bg);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -18px 42px -30px color-mix(in srgb, var(--fg) 35%, transparent);
-  }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story:first-child::before {
-    box-shadow: none;
-  }
-  /* The chapter itself is the drawer; its photograph moves with the sheet,
-     without a second clipping animation producing an empty picture. */
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story .responsibility-photo img {
-    clip-path: none;
-    transform: none;
-    filter: none;
-    animation: none;
-  }
-  .responsibility-page[data-responsibility-stack="active"] .responsibility-story .responsibility-story-content > * {
-    opacity: 1;
-    transform: none;
-    animation: none;
+    box-shadow: 0 -18px 42px -30px color-mix(in srgb, var(--fg) 32%, transparent);
   }
 }

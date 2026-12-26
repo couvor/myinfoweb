@@ -135,6 +135,48 @@ const roadmap = [
   },
 ];
 
+function ResponsibilityStory({ p, reverse = false }: { p: (typeof pillars)[number]; reverse?: boolean }) {
+  return (
+    <section id={p.id} aria-labelledby={`${p.id}-title`} className={`responsibility-story${reverse ? " responsibility-story-reverse" : ""}`}>
+      <div className={`responsibility-story-visual${p.detail ? " responsibility-story-visual-paired" : ""}`}>
+        <div className="responsibility-photo responsibility-story-photo" data-responsibility-reveal="photo">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={p.image}
+          alt={p.alt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          decoding="async"
+          style={{ objectPosition: p.position }}
+        />
+        </div>
+        {p.detail && (
+          <div className="responsibility-photo responsibility-detail-photo" data-responsibility-reveal="photo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={p.detail.image} alt={p.detail.alt} width={960} height={640} loading="lazy" decoding="async" />
+          </div>
+        )}
+      </div>
+      <div className="responsibility-story-content" data-responsibility-reveal="copy">
+        <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[14px] font-semibold tracking-[0.1em] text-accent-soft">
+          {p.title}
+          <span className="font-serif text-[20px] italic font-normal tracking-normal text-dim">{p.english}</span>
+        </p>
+        <h2 id={`${p.id}-title`} className="mt-4 font-serifcn text-[clamp(1.9rem,3.1vw,3.15rem)] font-black leading-[1.35] tracking-[-0.02em]">
+          {p.headline}
+        </h2>
+        <p className="mt-5 text-[17px] leading-[1.95] text-mute">{p.description}</p>
+        <p className="mt-4 text-[15px] leading-[1.95] text-mute"><strong className="font-semibold text-fg">行动方向：</strong>{p.plan}</p>
+        <ul className="responsibility-principles mt-7 flex flex-wrap gap-x-5 gap-y-3 border-t border-line pt-5" aria-label={`${p.title}关注方向`}>
+          {p.principles.map((principle) => <li key={principle}>{principle}</li>)}
+        </ul>
+        {p.note && <p className="mt-4 text-[13px] leading-[1.8] text-dim">{p.note}</p>}
+      </div>
+    </section>
+  );
+}
+
 export default function ResponsibilityPage() {
   return (
     <>
@@ -142,135 +184,107 @@ export default function ResponsibilityPage() {
       <ResponsibilityMotion />
       <main className="responsibility-page">
         <div className="mx-auto max-w-[1440px] px-6 pt-28 pb-20 sm:pt-32 lg:px-12 lg:pt-40 lg:pb-32">
-          <header className="responsibility-heading">
-            <div className="responsibility-header-art" aria-hidden="true"><OilPaint motif="meadow" /></div>
-            <div className="responsibility-title-block" data-responsibility-reveal="copy">
-              <h1 className="font-serifcn font-black leading-[1.09] tracking-[-0.025em] text-[clamp(3rem,6.6vw,6rem)]">
-                明旸责任
-              </h1>
-              <p className="mt-3 font-serif text-[clamp(1.4rem,2.5vw,2rem)] italic leading-none text-dim">
-                Responsibility &amp; Commitment
-              </p>
-            </div>
-            <div className="responsibility-intro" data-responsibility-reveal="copy">
-              <p className="text-[clamp(1.25rem,2.1vw,1.65rem)] font-semibold leading-relaxed">
-                让技术进步与社会价值同行。
-              </p>
-              <p className="mt-3 text-[17px] leading-[1.95] text-mute">
-                我们相信，企业的价值，不仅体现在创造了怎样的产品，也体现在如何对待每一个人、每一份信任与我们共同生活的环境。
-              </p>
-            </div>
-          </header>
+          <div className="responsibility-opening-stage">
+            <div className="responsibility-first-screen">
+              <header className="responsibility-heading">
+                <div className="responsibility-header-art" aria-hidden="true"><OilPaint motif="meadow" /></div>
+                <div className="responsibility-title-block" data-responsibility-reveal="copy">
+                  <h1 className="font-serifcn font-black leading-[1.09] tracking-[-0.025em] text-[clamp(3rem,6.6vw,6rem)]">
+                    明旸责任
+                  </h1>
+                  <p className="mt-3 font-serif text-[clamp(1.4rem,2.5vw,2rem)] italic leading-none text-dim">
+                    Responsibility &amp; Commitment
+                  </p>
+                </div>
+                <div className="responsibility-intro" data-responsibility-reveal="copy">
+                  <p className="text-[clamp(1.25rem,2.1vw,1.65rem)] font-semibold leading-relaxed">
+                    让技术进步与社会价值同行。
+                  </p>
+                  <p className="mt-3 text-[17px] leading-[1.95] text-mute">
+                    我们相信，企业的价值，不仅体现在创造了怎样的产品，也体现在如何对待每一个人、每一份信任与我们共同生活的环境。
+                  </p>
+                </div>
+              </header>
 
-          <figure className="responsibility-hero mt-9 lg:mt-12">
-            <div className="responsibility-photo responsibility-hero-photo" data-responsibility-reveal="drawer">
-              {/* Static export: locally optimized WebP, no remote image dependencies. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/responsibility/hero.webp"
-                width={1672}
-                height={941}
-                alt="自然光下的现代科技工作空间，人与环境和谐共处"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
-            <figcaption className="responsibility-caption">
-              <span>AI生成</span>
-            </figcaption>
-          </figure>
-
-          <nav aria-label="明旸责任栏目" className="responsibility-index">
-            {pillars.map((p) => (
-              <a key={p.id} href={`#${p.id}`} className="group link-slide flex items-center justify-between gap-3">
-                <span>{p.title}</span>
-                <span className="text-accent-soft" aria-hidden>↘</span>
-              </a>
-            ))}
-            <a href="#roadmap" className="group link-slide flex items-center justify-between gap-3">
-              <span>责任发展规划</span>
-              <span className="text-accent-soft" aria-hidden>↘</span>
-            </a>
-          </nav>
-
-          <div className="responsibility-pillars">
-            {pillars.map((p, i) => (
-              <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className={`responsibility-story${i % 2 ? " responsibility-story-reverse" : ""}`}>
-                <div className={`responsibility-story-visual${p.detail ? " responsibility-story-visual-paired" : ""}`}>
-                  <div className="responsibility-photo responsibility-story-photo" data-responsibility-reveal="drawer">
+              <figure className="responsibility-hero mt-9 lg:mt-12">
+                <div className="responsibility-photo responsibility-hero-photo" data-responsibility-reveal="photo">
+                  {/* Static export: locally optimized WebP, no remote image dependencies. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={p.image}
-                    alt={p.alt}
-                    width={1200}
-                    height={800}
-                    loading="lazy"
+                    src="/responsibility/hero.webp"
+                    width={1672}
+                    height={941}
+                    alt="自然光下的现代科技工作空间，人与环境和谐共处"
+                    fetchPriority="high"
                     decoding="async"
-                    style={{ objectPosition: p.position }}
                   />
-                  </div>
-                  {p.detail && (
-                    <div className="responsibility-photo responsibility-detail-photo" data-responsibility-reveal="drawer">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.detail.image} alt={p.detail.alt} width={960} height={640} loading="lazy" decoding="async" />
-                    </div>
-                  )}
                 </div>
-                <div className="responsibility-story-content" data-responsibility-reveal="copy">
-                  <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-[14px] font-semibold tracking-[0.1em] text-accent-soft">
-                    {p.title}
-                    <span className="font-serif text-[20px] italic font-normal tracking-normal text-dim">{p.english}</span>
-                  </p>
-                  <h2 id={`${p.id}-title`} className="mt-4 font-serifcn text-[clamp(1.9rem,3.1vw,3.15rem)] font-black leading-[1.35] tracking-[-0.02em]">
-                    {p.headline}
-                  </h2>
-                  <p className="mt-5 text-[17px] leading-[1.95] text-mute">{p.description}</p>
-                  <p className="mt-4 text-[15px] leading-[1.95] text-mute"><strong className="font-semibold text-fg">行动方向：</strong>{p.plan}</p>
-                  <ul className="responsibility-principles mt-7 flex flex-wrap gap-x-5 gap-y-3 border-t border-line pt-5" aria-label={`${p.title}关注方向`}>
-                    {p.principles.map((principle) => <li key={principle}>{principle}</li>)}
-                  </ul>
-                  {p.note && <p className="mt-4 text-[13px] leading-[1.8] text-dim">{p.note}</p>}
-                </div>
-              </section>
-            ))}
-          <section id="roadmap" className="responsibility-planning" aria-labelledby="roadmap-title">
-            <div className="responsibility-plan-heading">
-              <div data-responsibility-reveal="copy">
-                <h2 id="roadmap-title" className="font-serifcn text-[clamp(2.2rem,4vw,3.7rem)] font-black leading-[1.2] tracking-[-0.025em]">
-                  责任发展规划
-                </h2>
-                <p className="mt-4 max-w-[46rem] text-[17px] leading-[1.95] text-mute">
-                  我们将社会责任与技术研发结合，以长期发展为视角，围绕人工智能的可靠应用、资源效率与可持续经营，逐步探索可落实、可评估的实践路径。
-                </p>
+                <figcaption className="responsibility-caption">
+                  <span>AI生成</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="responsibility-opening-cover">
+              <nav aria-label="明旸责任栏目" className="responsibility-index">
+                {pillars.map((p) => (
+                  <a key={p.id} href={`#${p.id}`} className="group link-slide flex items-center justify-between gap-3">
+                    <span>{p.title}</span>
+                    <span className="text-accent-soft" aria-hidden>↘</span>
+                  </a>
+                ))}
+                <a href="#roadmap" className="group link-slide flex items-center justify-between gap-3">
+                  <span>责任发展规划</span>
+                  <span className="text-accent-soft" aria-hidden>↘</span>
+                </a>
+              </nav>
+
+              <div className="responsibility-pillars">
+                <ResponsibilityStory p={pillars[0]} />
               </div>
-              <QinlingRidge />
             </div>
-            <div className="responsibility-plan-grid">
-              {roadmap.map((plan) => (
-                <article key={plan.id} className="responsibility-plan">
-                  <div className="responsibility-photo responsibility-plan-photo" data-responsibility-reveal="drawer">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={plan.image} alt={plan.alt} width={1200} height={800} loading="lazy" decoding="async" />
-                  </div>
-                  <div className="responsibility-plan-copy" data-responsibility-reveal="copy">
-                    <h3 className="font-serifcn text-[clamp(1.55rem,2.3vw,2.1rem)] font-semibold leading-[1.4] text-fg">{plan.title}</h3>
-                    <p className="mt-3 text-[16px] leading-[1.9] text-mute">{plan.description}</p>
-                  </div>
-                  <dl className="responsibility-plan-actions" aria-label={plan.title + "行动方向"}>
-                    {plan.actions.map((action) => (
-                      <div key={action.title}>
-                        <dt className="font-serifcn text-[17px] font-semibold leading-relaxed text-accent-soft">{action.title}</dt>
-                        <dd className="mt-2 text-[15px] leading-[1.9] text-mute">{action.detail}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              ))}
-            </div>
-          </section>
           </div>
 
-          <figure className="responsibility-photo responsibility-hero-photo mb-10 sm:mb-14 lg:mb-20" data-responsibility-reveal="drawer">
+          <div className="responsibility-following">
+            {pillars.slice(1).map((p, i) => <ResponsibilityStory key={p.id} p={p} reverse={(i + 1) % 2 === 1} />)}
+            <section id="roadmap" className="responsibility-planning" aria-labelledby="roadmap-title">
+              <div className="responsibility-plan-heading">
+                <div data-responsibility-reveal="copy">
+                  <h2 id="roadmap-title" className="font-serifcn text-[clamp(2.2rem,4vw,3.7rem)] font-black leading-[1.2] tracking-[-0.025em]">
+                    责任发展规划
+                  </h2>
+                  <p className="mt-4 max-w-[46rem] text-[17px] leading-[1.95] text-mute">
+                    我们将社会责任与技术研发结合，以长期发展为视角，围绕人工智能的可靠应用、资源效率与可持续经营，逐步探索可落实、可评估的实践路径。
+                  </p>
+                </div>
+                <QinlingRidge />
+              </div>
+              <div className="responsibility-plan-grid">
+                {roadmap.map((plan) => (
+                  <article key={plan.id} className="responsibility-plan">
+                    <div className="responsibility-photo responsibility-plan-photo" data-responsibility-reveal="photo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={plan.image} alt={plan.alt} width={1200} height={800} loading="lazy" decoding="async" />
+                    </div>
+                    <div className="responsibility-plan-copy" data-responsibility-reveal="copy">
+                      <h3 className="font-serifcn text-[clamp(1.55rem,2.3vw,2.1rem)] font-semibold leading-[1.4] text-fg">{plan.title}</h3>
+                      <p className="mt-3 text-[16px] leading-[1.9] text-mute">{plan.description}</p>
+                    </div>
+                    <dl className="responsibility-plan-actions" aria-label={plan.title + "行动方向"}>
+                      {plan.actions.map((action) => (
+                        <div key={action.title} data-responsibility-reveal="copy">
+                          <dt className="font-serifcn text-[17px] font-semibold leading-relaxed text-accent-soft">{action.title}</dt>
+                          <dd className="mt-2 text-[15px] leading-[1.9] text-mute">{action.detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <figure className="responsibility-photo responsibility-hero-photo mb-10 sm:mb-14 lg:mb-20" data-responsibility-reveal="photo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/responsibility/workspace.webp"
