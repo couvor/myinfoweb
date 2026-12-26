@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 
 type Motif = "orbit" | "tide" | "meadow" | "dusk" | "ink";
 const pigments = {
-  orbit: ["#163e84","#1558b7","#337cce","#559bd3","#8cbde2","#b1d9ec","#e5e9dc","#fff5db","#e7af4c"],
-  tide: ["#184075","#185698","#297ec4","#458ac6","#70bad3","#90c5d9","#badcec","#fff8df","#e3b465"],
-  meadow: ["#175565","#257077","#548f77","#84ad82","#b3cd91","#dde2aa","#fff2c3","#ffe4a3","#df9d4c"],
-  dusk: ["#59476a","#96586c","#c57562","#e79965","#f7ae64","#ffce81","#fbe2ac","#fff3dc","#e7793e"],
-  ink: ["#123974","#215db4","#2867c5","#327cd9","#377acd","#659fe0","#a9cde6","#fff8d6","#e4b655"],
+  orbit: ["#387fc9","#458ed7","#337cce","#559bd3","#8cbde2","#b1d9ec","#e5e9dc","#fff5db","#e7af4c"],
+  tide: ["#5196d3","#5ca7de","#79b7e5","#83c1e7","#a0d5ed","#b5def1","#badcec","#fff8df","#e3b465"],
+  meadow: ["#408b92","#599e92","#548f77","#84ad82","#b3cd91","#dde2aa","#fff2c3","#ffe4a3","#df9d4c"],
+  dusk: ["#ba8490","#d89b84","#c57562","#e79965","#f7ae64","#ffce81","#fbe2ac","#fff3dc","#e7793e"],
+  ink: ["#417dbe","#215db4","#2867c5","#327cd9","#377acd","#659fe0","#a9cde6","#fff8d6","#e4b655"],
 };
 
 // A small, seeded brush atlas. Each bristle has its own paint load, length

@@ -23,7 +23,7 @@
 .oil-meadow {width:70%;height:255px;top:-26px;right:-11%;z-index:-1;rotate:-6deg}
 .oil-page #tech .oil-tide {width:54%;height:250px;top:132px;right:-5%;rotate:8deg;opacity:.76}
 .oil-dusk {width:86%;height:36%;top:5%;right:-22%;rotate:-9deg}
-.dark .oil-page .oil {filter:brightness(.82) saturate(1.16)}
+.dark .oil-page .oil {filter:brightness(1.03) saturate(.92)}
 .dark .oil-page .brand-orbit {color:#f7e7c8}
 .dark .oil-page::after {mix-blend-mode:soft-light}
 @media (max-width: 900px) {
@@ -46,10 +46,11 @@
 @media(prefers-reduced-motion:no-preference) {
   .oil-orbit {animation:oil-turn 36s ease-in-out infinite alternate}
   #top>.oil-tide {animation:oil-current 16s ease-in-out infinite alternate}
-  .is-in .oil:not(.oil-orbit) {animation:lay-pigment 1.65s var(--motion-out) both}
+  .oil.reveal-once:not(.frame-in) {visibility:hidden}
+  .oil.frame-in {animation:lay-pigment 1.25s cubic-bezier(.22,.66,.32,1) both}
   @keyframes oil-turn {from{rotate:-6deg}to{rotate:10deg}}
   @keyframes oil-current {from{transform:translateX(-3%) rotate(-1deg)}to{transform:translateX(3%) rotate(2deg)}}
-  @keyframes lay-pigment {from{clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
+  @keyframes lay-pigment {from{opacity:.08;clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
 }
 .oil-page .oil-orbit {mask-image:radial-gradient(ellipse,#000 71%,transparent 100%)}
 .oil-page .monitus-art .oil-tide {width:106%;height:62%;left:-3%;top:20%;rotate:-18deg}
@@ -99,8 +100,8 @@
 }
 :is(#xueqiao,#lesson-lab) {--accent:#236858;--accent-soft:#186653;--gilt:#dda53c}
 .dark :is(#xueqiao,#lesson-lab) {--accent-soft:#93dcc0}
-#contact {--accent:#984b33;--accent-soft:#90432e}
-.dark #contact {--accent-soft:#ffbb91}
+#contact {--accent:#286ac0;--accent-soft:#196bc6}
+.dark #contact {--accent-soft:#92d1ff}
 @supports (background-clip:text) {
   @media (forced-colors:none) {
     main :is(h1:not(.hero-title),h2,.monitus-title,#xueqiao h3,.about-copy>p,.stat-reel>span,.scan-head h3,.demo-caption h4,.name-hover) {
@@ -195,7 +196,7 @@ footer>.oil {top:auto;z-index:-1;bottom:-52px;right:-3%;width:72%;height:115px;o
   footer>.oil {width:108%;height:75px;bottom:-32px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .is-in :is(.questions h2,.journal-shelf h2,.partners-head)::after,main:not(.oil-page)>.oil,footer>.oil {
+  .is-in :is(.questions h2,.journal-shelf h2,.partners-head)::after,main:not(.oil-page)>.oil {
     animation:lay-pigment 1.6s var(--motion-out) both;
   }
 }
@@ -208,3 +209,30 @@ main:not(.oil-page) .rounded-2xl:has(>img.aspect-square) {
   box-shadow:var(--paper-shadow);
 }
 body .scan-head button {background:var(--oil-wash,none) var(--panel-paper)}
+
+/* A thin trail of paint follows reading progress without covering the text. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .site-header.nav-home::after {
+      content:""; display:block; pointer-events:none;
+      max-width:1340px; height:4px; margin:-2px auto 0;
+      background:linear-gradient(90deg,#76bce6,#5d9eda 48%,#99cdbf 76%,#efc879);
+      mask:var(--oil-edge,none) center/100% 100%;
+      transform-origin:left;
+      animation:reading-stroke linear both;
+      animation-timeline:scroll(root block);
+    }
+    @keyframes reading-stroke {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  }
+}
+#contact .oil-tide {width:72%;height:34%;top:4%;right:-19%;rotate:-9deg;opacity:.87}
+#contact .contact-scene-glow-soft {background:#96daff;opacity:.15}
+@media(max-width:900px) {
+  #contact .oil-tide {height:120px;width:58%;right:-24%;top:0}
+}
+
+#monitus.art-paused :is(.monitus-stack,.monitus-node,.monitus-signal),
+.inline-lab.art-paused :is(.folio,.ink-path,.ray-path),
+#tech.art-paused .engine-card::before {
+  animation-play-state:paused;
+}

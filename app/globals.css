@@ -240,25 +240,22 @@ body {
   }
 }
 
-/* 双向入场，保留可读的底层，避免快速跳转时白屏 */
+/* 只在首访且尚未进入视口时准备入场，避免重复滚动时闪回。 */
 @media (prefers-reduced-motion: no-preference) {
-  .section-fade.motion-ready {
-    opacity: .04;
-    transform: translateY(64px) scale(.985);
-    filter: blur(6px);
-    transition: opacity 1.25s ease, transform 1.35s var(--motion-out), filter 1.25s ease;
+  .reveal-once:not(.frame-in):not(:focus-within) {
+    opacity: .28;
+    translate: 0 14px;
   }
-  .section-fade.motion-ready.is-in, .section-fade.motion-ready:focus-within {
-    opacity: 1;
-    transform: none;
-    filter: none;
+  .reveal-once.frame-in:not(.oil) {
+    animation: first-entry .68s var(--motion-out) var(--entry-delay) backwards;
   }
-  .is-in .row-item, .is-in[aria-label="关键数字"] > div > div {
-    animation: section-enter .8s var(--motion-out) backwards;
-    animation-delay: calc(var(--order, 0) * 85ms);
+  .reveal-once:focus-within { animation: none; }
+  @keyframes first-entry {
+    from { opacity: .28; translate: 0 14px; }
+    to { opacity: 1; translate: 0 0; }
   }
   @keyframes section-enter {
-    from { opacity: 0; translate: 0 40px; }
+    from { opacity: .72; translate: 0 7px; }
     to { opacity: 1; translate: 0 0; }
   }
 }
@@ -1976,12 +1973,10 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 .product-demo[data-education=true] .demo-progress { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .study-screen, .study-reveal { animation: screen-in .48s var(--motion-out); }
-  .study-screen article { animation: section-enter .52s var(--motion-out) .08s backwards; }
-  .study-screen article + article { animation-delay: .16s; }
   .study-bars i { animation: bar-grow .65s var(--motion-out) backwards; }
   .study-track i { transition: width .48s var(--motion-out); animation: track-grow .7s var(--motion-out); }
   .study-phone button { transition: background-color .25s, color .25s; }
-  @keyframes screen-in { from { opacity: .2; transform: translateX(16px); } }
+  @keyframes screen-in { from { opacity: .78; transform: translateX(7px); } }
   @keyframes bar-grow { from { transform: scaleY(.05); } }
   @keyframes track-grow { from { transform: scaleX(0); } }
 }
@@ -2100,12 +2095,8 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   .story-links a:hover h3 span { translate: 4px 5px; }
   .journal-entry:hover small { translate: 4px -4px; }
   .product-chapter .text-outline { background: linear-gradient(115deg,transparent 30%,var(--accent-soft) 50%,transparent 70%) 150% 50% / 300% 100%; background-clip: text; }
-  .product-chapter .frame-in .text-outline { animation: number-shine 2.1s ease both; }
+  .product-chapter.is-in .text-outline { animation: number-shine 2.1s ease both; }
   @keyframes number-shine { from { background-position-x: 140%; } to { background-position-x: -40%; } }
-  .frame-in { animation: section-enter .8s var(--motion-out) backwards; }
-  .frame-in .language-strip > div, .frame-in .role-list li, .frame-in .home-note, .frame-in > a {
-    animation: section-enter .8s var(--motion-out) backwards; animation-delay: calc(var(--order,0) * 100ms);
-  }
   .is-in .stat-reel { animation: count-up 1.15s var(--motion-out) both; }
   @keyframes count-up { from { transform: translateY(0); } to { transform: translateY(calc(1em - 100%)); } }
   .hero-stage .brand-orbit { transition: margin-right .75s var(--motion-out), margin-top .75s var(--motion-out); }
@@ -2319,8 +2310,6 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   #monitus.is-in .monitus-stack { animation:monitus-hover 6s ease-in-out infinite; }
   #monitus.is-in .monitus-signal { animation:monitus-flow 4.2s linear infinite; }
   #monitus.is-in .monitus-node { animation:monitus-node-glow 3.8s ease-in-out infinite; }
-  .monitus-cover.frame-in .monitus-copy { animation:section-enter .8s var(--motion-out) both; }
-  .monitus-cover.frame-in .monitus-art { animation:section-enter 1.1s .12s var(--motion-out) both; }
   @keyframes monitus-hover { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-9px)} }
   @keyframes monitus-flow { from {stroke-dashoffset:355} to {stroke-dashoffset:0} }
   @keyframes monitus-node-glow { 0%,100% {opacity:.72} 50% {opacity:1;filter:drop-shadow(0 0 5px #3e8fff)} }
@@ -2375,12 +2364,3 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   box-shadow: 0 36px 64px -32px color-mix(in srgb, var(--fg) 36%, transparent);
 }
 @media (max-width: 767px) { .engine-card { padding: 32px 24px 28px; } }
-
-/* 课堂记录等 lab 区块子元素渐入 */
-@media (prefers-reduced-motion: no-preference) {
-  .lab-demo.section-fade > * { opacity: .04; transform: translateY(44px); filter: blur(5px); transition: opacity 1.1s ease, transform 1.2s var(--motion-out), filter 1.1s ease; }
-  .lab-demo.section-fade.is-in > * { opacity: 1; transform: none; filter: none; }
-  .lab-demo.section-fade.is-in > *:nth-child(2) { transition-delay: .12s; }
-  .lab-demo.section-fade.is-in > *:nth-child(3) { transition-delay: .24s; }
-  .lab-demo.section-fade.is-in > *:nth-child(4) { transition-delay: .36s; }
-}

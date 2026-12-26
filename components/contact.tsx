@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-label="联系我们" className="contact-section section-fade relative">
       <div className="contact-scene" aria-hidden="true">
-        <OilPaint motif="dusk"/>
+        <OilPaint motif="tide"/>
         <span className="contact-scene-glow" />
         <span className="contact-scene-glow-soft" />
       </div>

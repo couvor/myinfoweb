@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { brushes } from "./oil-paint";
 
 function randomSource(seed: number) {
@@ -131,7 +131,7 @@ export function PaintedTitle({copy, alphabet}:{copy:Copy; alphabet:string}) {
     }).catch(()=>{ /* Retain the live HTML title if fonts are unavailable. */ });
     return ()=>{live=false;paint.current=null;resize.disconnect();theme.disconnect();window.removeEventListener("resize",redraw);};
   },[alphabet]);
-  useEffect(()=>{latest.current=copy;paint.current?.(copy);},[copy]);
+  useLayoutEffect(()=>{latest.current=copy;paint.current?.(copy);},[copy]);
   return <canvas className="painted-title" ref={canvas} aria-hidden="true"/>;
 }
 

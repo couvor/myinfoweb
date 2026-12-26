@@ -70,14 +70,14 @@ function renderLine2(typed: string, full: string, accent?: string[]) {
 const alphabet = BRAND + SLOGANS.map(s=>s.line1+s.line2).join("");
 
 function HeroTitle() {
-  // SSR / 无 JS / reduced-motion 直接显示完整标题；挂载后切入逐字打字
+  // 首帧与静态 HTML 使用相同的完整标题，停留后从第二行开始回删。
   const [started, setStarted] = useState(false);
-  const [line1, setLine1] = useState("");
-  const [line2, setLine2] = useState("");
+  const [line1, setLine1] = useState(SLOGANS[0].line1);
+  const [line2, setLine2] = useState(SLOGANS[0].line2);
   // 当前循环到第几句口号（决定第二行哪几个字用强调色）
   const [sloganIdx, setSloganIdx] = useState(0);
   // 整个动画只有一个光标位置：line1 或 line2
-  const [caretLine, setCaretLine] = useState<"line1" | "line2">("line1");
+  const [caretLine, setCaretLine] = useState<"line1" | "line2">("line2");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -118,17 +118,6 @@ function HeroTitle() {
         }
       };
 
-      await sleep(200);
-
-      // 1. 先敲出“明旸信息”，停留后逐字删掉
-      await typeLine(BRAND, setLine1);
-      if (!alive) return;
-      await sleep(1800);
-      await eraseLine(BRAND, setLine1, 120);
-      if (!alive) return;
-      await sleep(320);
-
-      // 2. 各句口号依次打出 → 停留 → 逐字删掉（每句只走一遍）
       const typeSlogan = async (s: Slogan) => {
         await typeLine(s.line1, setLine1);
         if (!alive) return;
@@ -146,7 +135,17 @@ function HeroTitle() {
         await eraseLine(s.line1, setLine1, 70);
       };
 
-      for (let idx = 0; idx < SLOGANS.length && alive; idx++) {
+      await sleep(2700);
+      if (!alive) return;
+      await eraseSlogan(SLOGANS[0]);
+      if (!alive) return;
+      await typeLine(BRAND, setLine1);
+      if (!alive) return;
+      await sleep(1800);
+      await eraseLine(BRAND, setLine1, 120);
+      if (!alive) return;
+
+      for (let idx = 1; idx < SLOGANS.length && alive; idx++) {
         const s = SLOGANS[idx];
         setSloganIdx(idx);
 
@@ -155,7 +154,7 @@ function HeroTitle() {
         await sleep(2200);
         await eraseSlogan(s);
         if (!alive) return;
-        await sleep(420);
+        await sleep(140);
       }
 
       // 3. 全部循环一遍后，停在第一句口号（不再删除，循环结束）
