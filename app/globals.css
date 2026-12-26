@@ -2334,3 +2334,35 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 .lesson-controls .lab-tabs { margin-bottom:0; }
 .lesson-playback { color:var(--accent-soft); min-height:44px; padding:0 12px; border:1px solid var(--line-strong); border-radius:var(--radius-btn); font-size:13px; cursor:pointer; }
 .lesson-playback:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* 首页导航：顶部贴合无边框，滑下去后浮动玻璃 */
+.site-header { transition: padding .55s var(--motion-out); }
+.site-header .site-glass { transition: background-color .55s ease, box-shadow .55s ease, border-color .55s ease, backdrop-filter .55s ease, border-radius .55s ease, max-width .55s var(--motion-out); }
+.site-header.nav-home:not(:has(.is-scrolled)) { padding-top: 0; padding-inline: 0; }
+.site-header.nav-home .site-glass:not(.is-scrolled) {
+  max-width: 100%; border-radius: 0; border-color: transparent;
+  background: transparent; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.site-header.nav-home .site-glass:not(.is-scrolled)::after { opacity: 0; }
+
+/* 双引擎卡片 */
+.engine-card {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 24px;
+  padding: 44px 40px 40px;
+  background: color-mix(in srgb, var(--surface, var(--bg)) 72%, transparent);
+  box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--fg) 28%, transparent);
+  transition: transform .5s var(--motion-out), box-shadow .5s ease, border-color .5s ease;
+}
+.engine-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 4px;
+  background: linear-gradient(90deg, var(--accent), transparent 72%);
+}
+.engine-card-ai::before { background: linear-gradient(90deg, var(--accent-soft), transparent 72%); }
+.engine-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+  box-shadow: 0 36px 64px -32px color-mix(in srgb, var(--fg) 36%, transparent);
+}
+@media (max-width: 767px) { .engine-card { padding: 32px 24px 28px; } }
