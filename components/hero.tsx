@@ -276,19 +276,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="rise rise-4 relative mx-auto w-full max-w-[1440px] px-6 pb-16 sm:pb-9 lg:px-12">
-        <div className="hero-index flex items-center gap-6 border-t border-line pt-5 font-mono text-[12px] tracking-[0.08em] text-dim">
-          <a href="#about">01　公司概况 ↓</a>
-          <a href="#products">02　产品介绍 ↓</a>
-          <a href="#tech" className="hidden sm:inline">03　明旸技术 ↓</a>
-          <span className="flex items-center gap-4">
-            <span className="relative h-9 w-px overflow-hidden bg-line-strong">
-              <span className="cue-line absolute inset-0 bg-accent-soft" />
-            </span>
-          </span>
-        </div>
-      </div>
     </section>
   );
 }

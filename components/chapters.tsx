@@ -99,71 +99,31 @@ function ProductDemo({ education = false }: { education?: boolean }) {
   const caps = education ? xueqiao.caps : monitus.caps;
   const container = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const activeRef = useRef(0);
-  const engaged = useRef(false);
-  const accum = useRef(0);
+  const [inView, setInView] = useState(false);
   const selectPage = (index: number) => {
-    activeRef.current = index;
     setActive(index);
   };
 
   useEffect(() => {
     const root = container.current;
-    if (!root) return;
+    if (!root || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const STEP = 160;
-    const inZone = () => {
-      const r = root.getBoundingClientRect();
-      return r.top < window.innerHeight * 0.55 && r.bottom > window.innerHeight * 0.45;
-    };
-    const advance = (delta: number) => {
-      accum.current += delta;
-      while (Math.abs(accum.current) >= STEP) {
-        const dir = accum.current > 0 ? 1 : -1;
-        const next = Math.min(caps.length - 1, Math.max(0, activeRef.current + dir));
-        if (next === activeRef.current) { accum.current = 0; return false; }
-        activeRef.current = next;
-        setActive(next);
-        accum.current -= dir * STEP;
-      }
-      return true;
-    };
-    const canStep = (dir: number) =>
-      dir > 0 ? activeRef.current < caps.length - 1 : activeRef.current > 0;
-    const onWheel = (e: WheelEvent) => {
-      if (!inZone()) { engaged.current = false; return; }
-      const dir = Math.sign(e.deltaY);
-      if (!dir || !canStep(dir)) { engaged.current = false; return; }
-      e.preventDefault();
-      if (!engaged.current) {
-        engaged.current = true;
-        accum.current = 0;
-        const top = window.scrollY + root.getBoundingClientRect().top - 96;
-        window.scrollTo({ top, behavior: "smooth" });
-      }
-      advance(e.deltaY);
-    };
-    let touchY: number | null = null;
-    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
-    const onTouchMove = (e: TouchEvent) => {
-      if (touchY === null || !inZone()) return;
-      const y = e.touches[0].clientY;
-      const delta = touchY - y;
-      const dir = Math.sign(delta);
-      if (!dir || !canStep(dir)) { touchY = y; return; }
-      e.preventDefault();
-      touchY = y;
-      advance(delta * 2.2);
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-    };
-  }, [caps.length]);
+
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % caps.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [inView, caps.length]);
 
   return (
     <div className="product-demo" data-education={education} ref={container}>
@@ -301,7 +261,6 @@ export default function Chapters() {
             <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
           </div>
           <ProductDemo />
-          <Experience />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
@@ -323,30 +282,29 @@ export default function Chapters() {
                 {xueqiao.desc}
               </p>
               <div className="role-list">
-                <div className="flex items-baseline justify-between border-b border-line-strong pb-3 font-mono text-[11px] tracking-[0.26em] text-dim">
+                <div className="mb-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.26em] text-dim">
                   <span>使用角色 —</span>
                   <span className="text-accent-soft">
                     {String(xueqiao.roles.length).padStart(2, "0")}
                   </span>
                 </div>
-                <ul>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {xueqiao.roles.map((r, i) => (
-                    <li key={r.name} className="group border-b border-line">
-                      <div className="flex items-baseline gap-4 py-4">
-                        <span className="w-5 shrink-0 font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
+                    <li
+                      key={r.name}
+                      className="group rounded-xl bg-surface/35 p-4 transition-colors duration-300 hover:bg-surface/65"
+                    >
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <span className="font-serifcn text-[16px] font-semibold tracking-wide text-fg">
-                              {r.name}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-[12.5px] leading-[1.8] text-mute">
-                            {r.d}
-                          </p>
-                        </div>
+                        <span className="font-serifcn text-[15.5px] font-semibold tracking-wide text-fg">
+                          {r.name}
+                        </span>
                       </div>
+                      <p className="mt-1.5 text-[12.5px] leading-[1.75] text-mute">
+                        {r.d}
+                      </p>
                     </li>
                   ))}
                 </ul>
