@@ -2275,3 +2275,52 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
     @keyframes soft-rise {from {opacity:.48;translate:0 18px;}to {opacity:1;translate:none;}}
   }
 }
+
+/* 墨鉴产品首屏：沿用官网纸面色与排印，插图独立于文案。 */
+.monitus-cover { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); column-gap:clamp(24px,4vw,64px); align-items:center; }
+.monitus-copy { position:relative; z-index:1; min-width:0; padding-block:20px; }
+.monitus-label { display:flex; align-items:center; gap:13px; font-size:12px; letter-spacing:.12em; color:var(--fg); }
+.monitus-label i { width:33px; height:1px; background:var(--line-strong); }
+.monitus-title { font-size:clamp(4.3rem,8.7vw,8rem); line-height:.97; margin:25px 0 23px; color:var(--fg); }
+.monitus-subtitle { font-size:clamp(19px,1.85vw,27px); font-weight:600; line-height:1.6; padding-bottom:22px; border-bottom:1px solid var(--line); }
+.monitus-description { margin-top:22px; font-size:clamp(14px,1.2vw,17px); line-height:1.95; color:var(--mute); }
+.monitus-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 26px; margin-top:28px; }
+.monitus-demo-link { display:inline-flex; align-items:center; min-height:44px; color:var(--accent-soft); font-size:15px; font-weight:500; }
+.monitus-license { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-top:24px; color:var(--mute); font-size:12px; line-height:1.8; }
+.monitus-license > span { letter-spacing:.16em; white-space:nowrap; }
+.monitus-license > p { flex:1 1 205px; }
+.monitus-art { position:relative; min-width:0; isolation:isolate; }
+.monitus-number { position:absolute; top:0; right:0; line-height:1; font-size:clamp(5rem,10vw,9rem); pointer-events:none; z-index:-1; }
+.monitus-visual { width:100%; position:relative; }
+.monitus-visual svg { width:100%; display:block; height:auto; overflow:visible; }
+.monitus-languages { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:10px clamp(16px,3vw,42px); margin-top:24px; padding-block:21px; border-top:1px solid var(--line); }
+.monitus-language-label { color:var(--fg); font-size:14px; }
+.monitus-languages > div { display:flex; align-items:center; gap:8px; color:var(--mute); font:12px/1.5 var(--font-mono); letter-spacing:.12em; white-space:nowrap; }
+.monitus-languages svg { width:19px; height:19px; }
+.monitus-languages [data-language="python"] { color:#3776ab; }
+.monitus-languages [data-language="javascript"] { color:#c49a11; }
+.monitus-languages [data-language="typescript"] { color:#3178c6; }
+.monitus-languages [data-language="java"] { color:#bd6139; }
+.monitus-languages [data-language="go"] { color:#00a6c7; }
+.monitus-languages [data-language="rust"] { color:var(--fg); }
+:root.dark .monitus-visual { opacity:.82; }
+@media(max-width:900px) {
+  .monitus-cover { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .monitus-title { font-size:clamp(4rem,11vw,7rem); }
+  .monitus-art { width:min(100%,620px); margin-inline:auto; }
+  .monitus-languages { margin-top:8px; gap:6px 18px; }
+  .monitus-language-label { flex-basis:100%; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #monitus.is-in .monitus-stack { animation:monitus-hover 6s ease-in-out infinite; }
+  #monitus.is-in .monitus-signal { animation:monitus-flow 4.2s linear infinite; }
+  #monitus.is-in .monitus-node { animation:monitus-node-glow 3.8s ease-in-out infinite; }
+  .monitus-cover.frame-in .monitus-copy { animation:section-enter .8s var(--motion-out) both; }
+  .monitus-cover.frame-in .monitus-art { animation:section-enter 1.1s .12s var(--motion-out) both; }
+  @keyframes monitus-hover { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-9px)} }
+  @keyframes monitus-flow { from {stroke-dashoffset:355} to {stroke-dashoffset:0} }
+  @keyframes monitus-node-glow { 0%,100% {opacity:.72} 50% {opacity:1;filter:drop-shadow(0 0 5px #3e8fff)} }
+}
+@media(min-width:901px) {
+  .monitus-languages { justify-content:space-between; }
+}

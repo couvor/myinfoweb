@@ -5,12 +5,9 @@ import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
+import MonitusVisual from "./monitus-visual";
 
 const monitus = {
-  marker: "02·A",
-  field: "PRODUCT / SECURITY",
-  ghost: "01",
-  desc: "发布前，开发团队要确认项目安装了哪些包、哪些版本受已知漏洞影响、哪些许可证需要复核。墨鉴（Monitus）从项目清单和锁文件读出依赖关系，把检查结果整理成可供开发、构建和交付环节使用的报告。",
   langs: ["PYTHON", "JAVASCRIPT / TS", "JAVA", "GO", "RUST"],
   caps: [
     {
@@ -251,50 +248,28 @@ export default function Chapters() {
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* ——— Monitus ——— */}
         <div id="monitus" className="section-fade product-chapter pb-32 lg:pb-44">
-          <ChapterHeader
-            marker={monitus.marker}
-            field={monitus.field}
-            ghost={monitus.ghost}
-            title={
-              <h3 className="font-serif text-[clamp(3.4rem,8vw,7rem)] italic leading-[0.95] text-fg">
-                Monitus
-              </h3>
-            }
-            subtitle="墨鉴 · 开源软件供应链安全检测工具"
-          />
-
-          <div className="mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-            <span className="mt-[2px] shrink-0 border-l border-line-strong pl-3">
-              MIT LICENSE
-            </span>
-            <p className="max-w-[58ch] font-sans text-[13px] leading-[1.95] tracking-normal text-mute">
-              Monitus 以 MIT 协议开源：自由使用、修改和商用，保留版权与许可声明即可。
-            </p>
-          </div>
-
-          <div className="product-intro">
-              <p className="text-[14.5px] leading-[2.05] text-mute">
-                {monitus.desc}
-              </p>
-              <div className="language-strip font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
-                {monitus.langs.map((l) => (
-                  <div
-                    key={l}
-                    className="flex items-center gap-2.5 border-b border-line py-1"
-                  >
-                    <LangIcons lang={l} />
-                    <span>{l}</span>
-                  </div>
-                ))}
+          <div className="monitus-cover">
+            <div className="monitus-copy">
+              <div className="monitus-label font-mono">
+                <span className="text-accent-soft">02 · A</span><i aria-hidden /><span>产品介绍</span>
               </div>
-              <a
-                href="https://github.com/xamyinfo/monitus"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                查看开源项目 <span aria-hidden>↗</span>
-              </a>
+              <h3 className="monitus-title font-serif italic">Monitus</h3>
+              <p className="monitus-subtitle font-serifcn">墨鉴 · 开源软件供应链安全检测工具</p>
+              <p className="monitus-description">发布前，厘清项目中的每一层依赖。墨鉴从项目清单和锁文件中读取依赖关系，识别已知漏洞，提示许可证风险，并生成可供开发、构建和交付使用的报告。</p>
+              <div className="monitus-actions">
+                <a href="https://github.com/xamyinfo/monitus" target="_blank" rel="noreferrer" className="btn btn-primary">查看开源项目</a>
+                <a href="#release-lab" className="monitus-demo-link link-slide">体验演示</a>
+              </div>
+              <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
+            </div>
+            <div className="monitus-art">
+              <span aria-hidden="true" className="monitus-number text-outline font-serif italic">01</span>
+              <MonitusVisual />
+            </div>
+            <div className="monitus-languages language-strip">
+              <span className="monitus-language-label">支持语言</span>
+              {monitus.langs.map(l => <div key={l}><LangIcons lang={l}/><span>{l}</span></div>)}
+            </div>
           </div>
           <div className="demo-caption">
             <h4>一次扫描，六项检查与交付能力</h4>
