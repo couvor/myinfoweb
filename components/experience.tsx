@@ -40,7 +40,7 @@ export function Experience({education = false}: {education?: boolean}) {
 export function Questions(){
   return <section className="questions section-fade" id="questions">
     <div><div className="lab-kicker">产品与使用</div><h2>常见问题</h2><a href="#contact" className="link-slide text-accent-soft">还有问题？联系我们 ↓</a></div>
-    <div>{questions.map(([q,a],i)=><details key={q} name="product-help">
+    <div>{questions.slice(0, 4).map(([q,a],i)=><details key={q} name="product-help">
       <summary><small>0{i+1}</small>{q}<span aria-hidden>+</span></summary><p>{a}</p>
     </details>)}</div>
   </section>;

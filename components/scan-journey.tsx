@@ -38,7 +38,7 @@ export default function ScanJourney() {
 
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setIndex(i => (i + 1) % steps.length), 2400);
+    const timer = window.setTimeout(() => setIndex(i => (i + 1) % steps.length), 1500);
     return () => window.clearTimeout(timer);
   }, [running, index]);
 
