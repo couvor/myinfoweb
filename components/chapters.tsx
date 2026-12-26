@@ -1,8 +1,8 @@
 "use client";
 
 import OilPaint from "./oil-paint";
-import { useScrollScene } from "./use-scroll-scene";
-import type { CSSProperties } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
@@ -94,36 +94,67 @@ const xueqiao = {
   ],
 };
 
+const stickyDesktop = "(min-width: 1024px) and (min-height: 740px)";
 function ProductDemo({ education = false }: { education?: boolean }) {
   const caps = education ? xueqiao.caps : monitus.caps;
-  const scene = useScrollScene(caps.length);
-  const { index: active, select: selectPage } = scene;
+  const root = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const rows = Array.from(el.querySelectorAll<HTMLElement>(".row-item"));
+    const desktop = window.matchMedia(stickyDesktop);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!desktop.matches) return;
+      const bounds = el.getBoundingClientRect();
+      // Preserve the last step across a jump past the entire demo, so the CLI
+      // shows its completed report on re-entry instead of replaying boot.
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+      const focus = (window.innerHeight + 104) / 2;
+      const next = rows.findIndex(row => row.getBoundingClientRect().bottom > focus);
+      setActive(next < 0 ? caps.length - 1 : next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(el);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [caps]);
+
+  function selectPage(index: number) {
+    const row = root.current?.querySelectorAll<HTMLElement>(".row-item")[index];
+    if (!row || !window.matchMedia(stickyDesktop).matches) {
+      setActive(index);
+      return;
+    }
+    const box = row.getBoundingClientRect();
+    window.scrollBy({ top: box.top + box.height / 2 - (window.innerHeight + 104) / 2, behavior: "instant" });
+    setActive(index);
+  }
 
   return (
-    <div ref={scene.track} className="scroll-scene product-scene" data-enhanced={scene.enabled} data-running={scene.running}
-      style={{ "--scene-count": caps.length } as CSSProperties}>
-      <div ref={scene.pin} className="scroll-scene-pin product-demo" data-education={education}>
-      <div className="scene-toolbar"><span>{scene.enabled ? "滑动逐步查看" : "选择演示步骤"} · {active + 1} / {caps.length}</span>
-        <button type="button" onClick={scene.skip}>继续浏览 ↓</button>
-      </div>
+    <div ref={root} className="product-demo sticky-demo" data-education={education}>
       <div className={education ? "demo-view lg:order-last" : "demo-view"}>
-        {education ? (
-          <StudyPhone active={active} select={selectPage} />
-        ) : <TerminalDemo active={active} />}
+        {education ? <StudyPhone active={active} select={selectPage} /> : <TerminalDemo active={active} />}
         <div className="demo-progress" aria-hidden="true">
           <span>0{active + 1} / 06</span>
           <span>{caps[active].t}</span>
           <div><i style={{ width: ((active + 1) / caps.length) * 100 + "%" }} /></div>
         </div>
       </div>
-      <div className="scene-capabilities scene-panel-scroll">
-        <CapabilityRows caps={caps} active={active} />
-        <div className="scene-steps" aria-label="选择演示步骤">
-          {caps.map((cap,i) => <button key={cap.t} type="button" aria-pressed={i === active}
-            onClick={() => selectPage(i)}>{String(i+1).padStart(2,"0")} · {cap.t}</button>)}
-        </div>
-      </div>
-      </div>
+      <CapabilityRows caps={caps} active={active} />
     </div>
   );
 }
