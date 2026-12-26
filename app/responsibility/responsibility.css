@@ -76,6 +76,11 @@
   opacity: .24;
   mask-image: radial-gradient(ellipse at 55% 55%, #000 20%, transparent 74%);
 }
+/* Clipping keeps the image within its frame without introducing an internal
+   scroll container, so view timelines can follow the page viewport. */
+@supports (overflow: clip) {
+  .responsibility-page .responsibility-photo { overflow: clip; }
+}
 .responsibility-page .responsibility-plan-photo { aspect-ratio: 1.6; margin-bottom: 1.6rem; }
 .responsibility-page .responsibility-plan-photo img { object-position: center 51%; }
 .responsibility-page .responsibility-plan-copy { min-width: 0; }
