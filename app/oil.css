@@ -196,7 +196,16 @@ footer>.oil {top:auto;z-index:-1;bottom:-52px;right:-3%;width:72%;height:115px;o
   footer>.oil {width:108%;height:75px;bottom:-32px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .is-in :is(.questions h2,.journal-shelf h2,.partners-head)::after,main:not(.oil-page)>.oil {
+  .is-in :is(.questions h2,.journal-shelf h2,.partners-head)::after,
+  .tech-article article section h2::after,.tech-journal h1::after {
+    background-size:185% 100%;
+    animation:lay-pigment 1.2s var(--motion-out) both, ink-light 6s ease-in-out infinite alternate;
+  }
+  @keyframes ink-light {
+    from {background-position:0% center;transform:scaleX(.93)}
+    to {background-position:100% center;transform:scaleX(1.04)}
+  }
+  main:not(.oil-page)>.oil {
     animation:lay-pigment 1.6s var(--motion-out) both;
   }
 }

@@ -41,7 +41,7 @@ export function brushes(palette: string[], rand: () => number) {
   });
 }
 
-function paint(canvas: HTMLCanvasElement, motif: Motif, animate: boolean) {
+function paint(canvas: HTMLCanvasElement, motif: Motif) {
   const ctx = canvas.getContext("2d");
   if (!ctx || !canvas.clientWidth || !canvas.clientHeight) return;
   const w=canvas.clientWidth, h=canvas.clientHeight;
@@ -51,13 +51,18 @@ function paint(canvas: HTMLCanvasElement, motif: Motif, animate: boolean) {
   let seed=731;
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   const tips=brushes(pigments[motif],rand);
+  let drift:DOMMatrix | undefined;
   const stroke=(x:number,y:number,angle:number,length:number,size:number,tone:number,alpha:number)=>{
     const a=Math.cos(angle)*scale, b=Math.sin(angle)*scale;
-    ctx.setTransform(a,b,-b,a,x*scale,y*scale);
+    if(drift) {
+      ctx.setTransform(drift);
+      ctx.transform(a,b,-b,a,x*scale,y*scale);
+    } else ctx.setTransform(a,b,-b,a,x*scale,y*scale);
     ctx.globalAlpha=alpha;
     ctx.drawImage(tips[Math.max(0,Math.min(8,Math.round(tone)))],-length/2,-size/2,length,size);
   };
   const highlights: (()=>void)[] = [];
+  const ridges: {t:number; light:(offset:number, opacity:number)=>void}[] = [];
   if(motif==="orbit") {
     // Follow the angular field around the original logo, opening the ring
     // on the left so the moving headline always has an unpainted margin.
@@ -95,21 +100,59 @@ function paint(canvas: HTMLCanvasElement, motif: Motif, animate: boolean) {
         const tone=motif==="ink" ? 2+rand()*2 : 3.7-u*4+Math.sin(t*9)*1.3+(rand()-.5)*3;
         const opacity=Math.min(1,t*10,(1-t)*12)*(1-u*u);
         const length=Math.min(size*(2+rand()*5),w*Math.min(t,1-t)*(1.2+rand()*.75));
-        stroke(t*w,y*h,angle,length,size*(.45+rand())*(.28+.72*taper),tone,opacity);
+        const breadth=size*(.45+rand())*(.28+.72*taper);
+        stroke(t*w,y*h,angle,length,breadth,tone,opacity);
+        // Keep highlights on the original brush tracks, including the edge taper.
+        if(layer===2 && i%3===0) {
+          ridges.push({t, light:(offset, strength)=>{
+            const dx=offset*length;
+            stroke(t*w+dx,y*h+dx*Math.tan(angle),angle,length*.82,
+              Math.max(.65,breadth*.48),i%12===0 ? 8 : 7,opacity*strength);
+          }});
+        }
       }
     }
   }
 
-  // Add the finest highlights progressively without repainting the base layer.
-  let frame=0, count=0;
-  const start=performance.now();
-  function glaze(now:number) {
-    const fraction=animate ? Math.min(1,Math.max(0,(now-start)/2200)) : 1;
-    while(count<Math.floor(fraction*highlights.length)) highlights[count++]();
-    if(count<highlights.length) frame=requestAnimationFrame(glaze);
+  // Reuse the painted ground. Only the thin ridges move relative to it.
+  ctx.resetTransform();
+  ctx.globalAlpha=1;
+  let count=0;
+  if(motif==="orbit") {
+    return (seconds:number)=>{
+      const end=Math.floor(Math.min(1,seconds/2.2)*highlights.length);
+      while(count<end) highlights[count++]();
+      return count<highlights.length;
+    };
   }
-  glaze(start);
-  return ()=>cancelAnimationFrame(frame);
+
+  const ground=document.createElement("canvas");
+  ground.width=canvas.width;
+  ground.height=canvas.height;
+  ground.getContext("2d")!.drawImage(canvas,0,0);
+  const period=motif==="meadow" ? 13 : motif==="ink" ? 8 : 16;
+  return (seconds:number)=>{
+    const phase=seconds*Math.PI*2/period;
+    const shimmer=(seconds/8.5)%1*1.6-.3;
+    ctx.resetTransform();
+    ctx.globalAlpha=1;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.translate(canvas.width*(.5+.021*Math.sin(phase)),canvas.height*(.5+.032*Math.sin(phase*2)));
+    ctx.rotate(.023*Math.sin(phase));
+    ctx.translate(-canvas.width/2,-canvas.height/2);
+    ctx.drawImage(ground,0,0);
+    ctx.save();
+    // Clip the travelling glints to painted pixels, keeping the edges feathered.
+    ctx.globalCompositeOperation="source-atop";
+    drift=ctx.getTransform();
+    for(const {t,light} of ridges) {
+      const distance=(t-shimmer)/.14;
+      if(Math.abs(distance)>2.5) continue;
+      light(-distance*.13,.8*Math.exp(-distance*distance));
+    }
+    ctx.restore();
+    return true;
+  };
 }
 
 export default function OilPaint({motif}:{motif:Motif}) {
@@ -117,28 +160,59 @@ export default function OilPaint({motif}:{motif:Motif}) {
   useEffect(()=>{
     const canvas=ref.current;
     if(!canvas) return;
-    let cancel: (()=>void) | undefined;
-    let timer=0;
-    let width=0,height=0;
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let render:ReturnType<typeof paint>;
+    let frame=0, timer=0, previous=0, elapsed=0;
+    let width=0, height=0, visible=false;
+    function tick(now:number) {
+      const delta=now-previous;
+      if(delta>=1000/24-1 || !previous) {
+        if(previous) elapsed+=Math.min(delta,100);
+        previous=now;
+        if(!render?.(elapsed/1000)) return;
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      previous=0;
+      if(!render) return;
+      if(motion.matches) render(motif==="orbit" ? 2.2 : 0);
+      else if(visible && !document.hidden) frame=requestAnimationFrame(tick);
+    }
     const draw=()=>{
       if(width===canvas.clientWidth && height===canvas.clientHeight) return;
       width=canvas.clientWidth;
       height=canvas.clientHeight;
-      cancel?.();
-      cancel=paint(canvas,motif,!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      render=paint(canvas,motif);
+      sync();
     };
     const resize=new ResizeObserver(()=>{
       window.clearTimeout(timer);
       timer=window.setTimeout(draw,120);
     });
     const observer=new IntersectionObserver(([entry])=>{
-      if(!entry.isIntersecting) return;
-      draw();
-      resize.observe(canvas);
-      observer.disconnect();
-    },{rootMargin:"260px"});
+      visible=entry.isIntersecting;
+      if(visible) {
+        draw();
+        resize.observe(canvas);
+      } else {
+        resize.disconnect();
+        window.clearTimeout(timer);
+      }
+      sync();
+    },{rootMargin:"48px"});
     observer.observe(canvas);
-    return ()=>{cancel?.();observer.disconnect();resize.disconnect();window.clearTimeout(timer)};
+    motion.addEventListener("change",sync);
+    document.addEventListener("visibilitychange",sync);
+    return ()=>{
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      resize.disconnect();
+      window.clearTimeout(timer);
+      motion.removeEventListener("change",sync);
+      document.removeEventListener("visibilitychange",sync);
+    };
   },[motif]);
   return <canvas ref={ref} className={"oil oil-"+motif} aria-hidden="true"/>;
 }

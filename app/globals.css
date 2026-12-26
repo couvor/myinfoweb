@@ -247,7 +247,7 @@ body {
     translate: 0 14px;
   }
   .reveal-once.frame-in:not(.oil) {
-    animation: first-entry .68s var(--motion-out) var(--entry-delay) backwards;
+    animation: first-entry .86s cubic-bezier(.22,.64,.3,1) var(--entry-delay) backwards;
   }
   .reveal-once:focus-within { animation: none; }
   @keyframes first-entry {
