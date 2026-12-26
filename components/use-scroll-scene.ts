@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+// Desktop pointers only: even a wide phone in landscape or a touch tablet
+// must retain native scrolling. Keep the query in sync with the pin CSS.
+const PINNED_SCENE_QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+
 /**
- * A sticky stage backed by real document scroll distance. No body scroll lock:
- * the scrollbar, anchor links, keyboard and touch still have a native route out.
- * Only direct user input changes steps. The pin stays in place during a step.
+ * Desktop: a sticky stage backed by real document scroll distance. The last
+ * step must complete before natural scrolling resumes.
+ * Touch/small screens and reduced motion: normal document flow and manual
+ * step buttons only, with no wheel/touch/key interception.
  */
 export function useScrollScene(count: number) {
   const track = useRef<HTMLDivElement>(null);
@@ -43,8 +48,8 @@ export function useScrollScene(count: number) {
   }, [geometry]);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setEnabled(!media.matches);
+    const media = window.matchMedia(PINNED_SCENE_QUERY);
+    const sync = () => setEnabled(media.matches);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
@@ -52,6 +57,7 @@ export function useScrollScene(count: number) {
 
   useEffect(() => {
     if (!enabled) { setRunning(false); return; }
+    const desktop = window.matchMedia(PINNED_SCENE_QUERY);
     let frame = 0;
     const refresh = () => {
       const g = geometry();
@@ -77,7 +83,7 @@ export function useScrollScene(count: number) {
 
     /** The sticky track consumes real pixel distance, not one step per wheel event. */
     const advance = (delta: number, target: EventTarget | null, event: Event, discrete = false) => {
-      if (!delta || event.defaultPrevented || !event.cancelable) return false;
+      if (!desktop.matches || !delta || event.defaultPrevented || !event.cancelable) return false;
       const g = geometry();
       if (!g) return false;
       const y = window.scrollY;
@@ -143,6 +149,7 @@ export function useScrollScene(count: number) {
       advance(delta, e.target, e);
     };
     const key = (e: KeyboardEvent) => {
+      if (!desktop.matches) return;
       if (e.key === "Escape" && pin.current && geometry()) {
         const g = geometry()!;
         if (window.scrollY >= g.start && window.scrollY <= g.end) { e.preventDefault(); skip(); }

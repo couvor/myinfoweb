@@ -103,7 +103,7 @@ function ProductDemo({ education = false }: { education?: boolean }) {
     <div ref={scene.track} className="scroll-scene product-scene" data-enhanced={scene.enabled} data-running={scene.running}
       style={{ "--scene-count": caps.length } as CSSProperties}>
       <div ref={scene.pin} className="scroll-scene-pin product-demo" data-education={education}>
-      <div className="scene-toolbar"><span>{scene.enabled ? "滑动逐步查看" : "选择演示步骤"} · {active + 1} / {caps.length}</span>
+      <div className="scene-toolbar"><span>{scene.enabled ? "滑动逐步查看" : "自由浏览 · 点击选择步骤"} · {active + 1} / {caps.length}</span>
         <button type="button" onClick={scene.skip}>继续浏览 ↓</button>
       </div>
       <div className={education ? "demo-view lg:order-last" : "demo-view"}>
@@ -222,7 +222,7 @@ export default function Chapters() {
           </div>
           <div className="demo-caption">
             <h4>一次扫描，六项检查与交付能力</h4>
-            <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
+            <p>下方为命令行输出示例。<span className="hidden lg:inline">电脑可滚动查看各项能力，也可点击步骤切换，蓝色高亮标出对应的输出。</span></p>
           </div>
           <ProductDemo />
         </div>
