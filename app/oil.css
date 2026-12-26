@@ -243,7 +243,6 @@ body .scan-head {flex-wrap:wrap;gap:12px}
 body .scan-head button {white-space:normal}
 body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 @media (max-width:767px) {
-  .site-glass .link-slide,.article-glass .ui-pill-btn {letter-spacing:0}
   .article-glass .article-brand span:nth-of-type(2) {display:none}
   .article-glass .ui-pill-btn {padding-inline:7px}
 }

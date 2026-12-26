@@ -90,7 +90,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
               href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
               aria-current={current === l.href ? "page" : undefined}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="link-slide text-[14px] font-medium tracking-[0.06em] text-mute transition-colors duration-300 hover:text-fg"
+              className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors duration-300 hover:text-fg"
             >
               {l.cn}
             </a>
@@ -163,7 +163,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
               }`}
               style={{ transitionDelay: `${80 + i * 70}ms` }}
             >
-              <span className="font-serifcn text-3xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
+              <span className="font-serifcn text-4xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
                 {l.cn}
               </span>
             </a>

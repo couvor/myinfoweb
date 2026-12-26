@@ -1992,10 +1992,16 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 .stat-reel { display: block; transform: translateY(calc(1em - 100%)); }
 .stat-reel > span { display: block; height: 1em; }
 
-/* Preserve the original navigation scale independently of the body type. */
-header.fixed { font-family:var(--font-serifcn); font-size:16px; }
-header .ui-pill-btn { font-size:12px; }
-header.fixed :is(.font-mono,.ui-pill-btn) { font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace; }
+/* Navigation keeps the pre-redesign type scale, independent of body copy. */
+header.fixed {
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 1rem;
+}
+header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+}
 
 /* 主站与文章页的常驻返回入口 */
 .site-glass, .article-glass { white-space: nowrap; gap: 8px; }
@@ -2006,8 +2012,7 @@ header.fixed :is(.font-mono,.ui-pill-btn) { font-family:"IBM Plex Mono","SFMono-
 @media (max-width: 639px) {
   .site-glass, .article-glass { padding-inline: 10px; }
   .site-glass > a, .article-brand { gap: 7px; }
-  .site-glass > a span:first-of-type, .article-brand span:first-of-type { letter-spacing: .04em; font-size: 16px; }
-  .site-glass .home-return, .article-glass .ui-pill-btn { padding-inline: 8px; letter-spacing: .04em; font-size: 13px; }
+  .site-glass .home-return, .article-glass .ui-pill-btn { padding-inline: 8px; }
   .article-glass .ui-pill-btn > span { display: none; }
   .tech-article article { padding: 102px 20px 72px; }
   .tech-article article h1 { font-size: clamp(26px,7.6vw,32px); line-height: 1.35; }
