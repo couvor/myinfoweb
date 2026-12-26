@@ -614,6 +614,13 @@ body {
   overflow-x: auto;
 }
 
+@media (min-width: 1024px) {
+  .terminal-body {
+    min-height: 360px;
+    padding-bottom: 40px;
+  }
+}
+
 /* 结果行的弹出：t-hide 由 JS 逐行摘掉，摘掉时走这组过渡 */
 .terminal-line {
   margin: 0;
