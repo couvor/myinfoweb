@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const releases = [
   {name:"日历组件", version:"2.4.0", dependency:"日期工具", pinned:"1.8.2", direct:"2.4.1", next:"1.8.3", purpose:"日期工具由日历组件带入。日历组件的新版本已经更新了这项依赖，先在分支上升级日历，再验证日期选择和跨月切换。"},
@@ -57,6 +57,35 @@ function LessonLab(){
   const [topic,choose]=useState(0);
   const [done,finish]=useState(false);
   const [role,view]=useState(0);
+  const containerRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    const timer = setInterval(() => {
+      view((prev) => {
+        const nextRole = (prev + 1) % 3;
+        if (nextRole === 0) {
+          choose((t) => (t + 1) % examples.length);
+        }
+        return nextRole;
+      });
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [inView, paused]);
   const [lesson,skill,error,task,review]=examples[topic];
   const [draft,edit]=useState<string | null>(null);
   const practice=draft?.trim() || task;
@@ -65,7 +94,7 @@ function LessonLab(){
     ["小满的任务单","今天的练习",practice,done?"已完成。下次上课时，试着讲讲你是怎么检查的。":"做完后勾选下方的完成状态，留一道题讲给老师听。"],
     ["家长收到的小结","本次学习反馈",`您好！今天学习了${lesson}，小满已经${skill}。有一道题${error}，我们会在下节课继续练习。`,`${done?"已完成":"本次练习"}：${practice}。`],
   ];
-  return <section className="lab-demo">
+  return <section ref={containerRef} onPointerDown={() => setPaused(true)} className="lab-demo">
     <h2>一份课堂记录，三个人怎么用？</h2>
     <p>以八年级学生小满的数学课为例。选一节课，改一改老师留下的练习，再换到学生和家长的视角，看看哪些信息跟着改变。</p>
     <div className="lab-tabs">{examples.map(([t],i)=><button key={t} aria-pressed={topic===i} onClick={()=>{choose(i);finish(false);edit(null)}}>{t}</button>)}</div>

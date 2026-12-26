@@ -59,7 +59,7 @@ export default function Tech() {
             <h2 className="font-serifcn text-3xl font-semibold">工程手记</h2>
             <a className="link-slide text-sm text-accent-soft" href="/tech">按分类查找文章 →</a>
           </div>
-          {blogPosts.map(post => (
+          {blogPosts.slice(0, 3).map(post => (
             <details key={post.slug} className="home-note">
               <summary className="journal-entry">
                 <time dateTime={post.date}>{post.date}</time>

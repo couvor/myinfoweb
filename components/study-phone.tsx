@@ -95,7 +95,6 @@ export default function StudyPhone({ active, select }: { active: number; select:
         <div className="study-tabs">{tabs.map((tab,i) =>
           <button type="button" key={tab} aria-label={titles[i]} aria-pressed={active === i} onClick={() => select(i)}>{tab}</button>)}</div>
       </div>
-      <small>交互示意 · 虚构数据 · 点击底部标签体验</small>
     </div>
   );
 }
