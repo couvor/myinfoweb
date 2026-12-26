@@ -1,5 +1,5 @@
 import Navbar from "@/components/navbar";
-import { Experience, Questions } from "@/components/experience";
+import { Questions } from "@/components/experience";
 import Hero from "@/components/hero";
 import Narrative from "@/components/narrative";
 import Chapters from "@/components/chapters";
@@ -17,7 +17,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Experience />
         <Narrative />
         <Chapters />
         <Numbers />

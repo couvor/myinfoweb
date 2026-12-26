@@ -210,7 +210,7 @@ export default async function TechArticlePage({
           </div>
 
           {["reading-sbom","lesson-observation","motion-and-reading"].includes(post.slug) && (
-            <a className="lab-link" href={post.slug === "reading-sbom" ? "/monitus" : post.slug === "lesson-observation" ? "/xueqiao" : "/#products"}>
+            <a className="lab-link" href={post.slug === "reading-sbom" ? "/#release-lab" : post.slug === "lesson-observation" ? "/#lesson-lab" : "/#products"}>
               {post.slug === "reading-sbom" ? "模拟一次依赖升级" : post.slug === "lesson-observation" ? "试写一份课堂记录" : "查看产品滚动演示"} <span>↗</span>
             </a>
           )}

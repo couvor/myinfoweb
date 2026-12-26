@@ -57,14 +57,27 @@ export default function Tech() {
         <div className="journal-shelf">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-serifcn text-3xl font-semibold">工程手记</h2>
-            <a className="link-slide text-sm text-accent-soft" href="/tech">全部技术文章 →</a>
+            <a className="link-slide text-sm text-accent-soft" href="/tech">按分类查找文章 →</a>
           </div>
-          {blogPosts.slice(0, 3).map(post => (
-            <a key={post.slug} href={`/tech/${post.slug}`} className="journal-entry">
-              <time dateTime={post.date}>{post.date}</time>
-              <span>{post.title}</span>
-              <small>{post.readTime}　↗</small>
-            </a>
+          {blogPosts.map(post => (
+            <details key={post.slug} className="home-note">
+              <summary className="journal-entry">
+                <time dateTime={post.date}>{post.date}</time>
+                <span>{post.title}</span>
+                <small>{post.readTime}　<b aria-hidden>＋</b></small>
+              </summary>
+              <article>
+                <p>{post.summary}</p>
+                {post.sections.map(part => (
+                  <section key={part.heading}>
+                    <h3>{part.heading}</h3>
+                    {part.paragraphs.map(text => <p key={text}>{text}</p>)}
+                    {part.callout && <blockquote>{part.callout}</blockquote>}
+                    {part.code && <pre><code>{part.code.snippet}</code></pre>}
+                  </section>
+                ))}
+              </article>
+            </details>
           ))}
         </div>
       </div>

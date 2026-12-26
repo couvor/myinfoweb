@@ -267,8 +267,8 @@ export default function Hero() {
             两大场景的人工智能产品研发。
           </p>
           <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
-            <a href="#experience" className="btn btn-primary">
-              进入体验室 <span aria-hidden>→</span>
+            <a href="#about" className="btn btn-primary">
+              了解明旸 <span aria-hidden>→</span>
             </a>
             <a href="#contact" className="btn btn-ghost">
               联系我们
@@ -279,9 +279,9 @@ export default function Hero() {
 
       <div className="rise rise-4 relative mx-auto w-full max-w-[1440px] px-6 pb-16 sm:pb-9 lg:px-12">
         <div className="hero-index flex items-center gap-6 border-t border-line pt-5 font-mono text-[12px] tracking-[0.08em] text-dim">
-          <a href="/monitus">01　墨鉴 ↗</a>
-          <a href="/xueqiao">02　学桥 ↗</a>
-          <a href="/tech" className="hidden sm:inline">03　工程手记 ↗</a>
+          <a href="#about">01　公司概况 ↓</a>
+          <a href="#products">02　产品介绍 ↓</a>
+          <a href="#tech" className="hidden sm:inline">03　明旸技术 ↓</a>
           <span className="flex items-center gap-4">
             <span className="relative h-9 w-px overflow-hidden bg-line-strong">
               <span className="cue-line absolute inset-0 bg-accent-soft" />

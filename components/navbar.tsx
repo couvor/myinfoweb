@@ -87,7 +87,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
+              href={current === "/" && l.href === "/tech" ? "#tech" : l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
               aria-current={current === l.href ? "page" : undefined}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
               className="link-slide text-[14px] font-medium tracking-[0.06em] text-mute transition-colors duration-300 hover:text-fg"
@@ -155,7 +155,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
           {links.map((l, i) => (
             <a
               key={l.href}
-              href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
+              href={current === "/" && l.href === "/tech" ? "#tech" : l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
               aria-current={current === l.href ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={`group flex items-baseline gap-4 border-b border-line py-4 transition-all duration-700 ease-out ${
