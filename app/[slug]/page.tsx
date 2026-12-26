@@ -114,8 +114,7 @@ export default async function ProfilePage({
                   className="aspect-square w-full object-cover"
                 />
               </div>
-              <div className="mt-4 flex items-center justify-between font-mono text-[15.5px] tracking-[0.2em] text-dim">
-                <span>{p.school}</span>
+              <div className="mt-4 text-right font-mono text-[15.5px] tracking-[0.2em] text-dim">
                 <span>/{p.slug}</span>
               </div>
             </div>
@@ -130,16 +129,13 @@ export default async function ProfilePage({
               <p className="rise rise-3 mt-1.5 font-serif text-[clamp(1.4rem,2.4vw,1.9rem)] italic leading-tight text-dim">
                 {p.latin}
               </p>
-              <p className="rise rise-3 mt-4 text-[19px] leading-[1.9] text-mute">
-                {p.school}
-              </p>
 
               <div className="rise rise-4 mt-12 border-t border-line pt-8">
                 <div className="mb-6 font-mono text-[15.5px] tracking-[0.3em] text-dim">
                   简介 — PROFILE
                 </div>
-                <p className="text-[19px] leading-[2] text-mute">{p.intro}</p>
-                <p className="mt-6 text-[17.5px] leading-[1.9] text-dim">{p.bio}</p>
+                <p className="text-[19px] leading-[2] text-mute">{p.bio}</p>
+                <p className="mt-6 text-[18px] leading-[1.9] text-mute">{p.intro}</p>
               </div>
 
               {/* 资料行：编辑感列表（与首页「布局」行同族） */}
