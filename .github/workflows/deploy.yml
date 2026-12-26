@@ -1,0 +1,44 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Generate wrangler config
+        env:
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+        run: |
+          cat > wrangler.jsonc <<JSON
+          {
+            "name": "myinfoweb",
+            "main": "worker/index.ts",
+            "compatibility_date": "2026-10-01",
+            "keep_vars": true,
+            "routes": [{ "pattern": "www.mingyanginfo.com/*", "zone_name": "mingyanginfo.com" }],
+            "observability": { "logs": { "enabled": true, "invocation_logs": true }, "traces": { "enabled": false } },
+            "assets": { "directory": "./out", "binding": "ASSETS", "not_found_handling": "404-page" },
+            "d1_databases": [{ "binding": "MESSAGES_DB", "database_name": "mingyang-messages", "database_id": "$D1_DATABASE_ID" }]
+          }
+          JSON
+      - name: Deploy production
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy
+      - name: Upload preview version
+        if: github.event_name == 'pull_request'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler versions upload
