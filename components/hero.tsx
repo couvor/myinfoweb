@@ -194,86 +194,24 @@ function HeroTitle() {
 }
 
 export default function Hero() {
-  useEffect(() => {
-    const hero = document.getElementById("top");
-    const orbit = hero?.querySelector<SVGElement>(".brand-orbit");
-    if (!hero || !orbit) return;
-    const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-    const move = (event: PointerEvent) => {
-      if (!motion.matches) return;
-      orbit.style.marginRight = `${(0.5 - event.clientX / window.innerWidth) * 32}px`;
-      orbit.style.marginTop = `${(event.clientY / window.innerHeight - 0.5) * 32}px`;
-    };
-    const reset = () => {
-      orbit.style.marginRight = "";
-      orbit.style.marginTop = "";
-    };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", reset);
-    return () => {
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", reset);
-    };
-  }, []);
-
   return (
-    <section id="top" className="relative flex min-h-svh flex-col overflow-clip">
-      {/* 环境光 + 精细网格 */}
-      <div
-        aria-hidden
-        className="hero-halo ambient parallax left-[-12vw] top-[-14%] h-[62vh] w-[76vw] bg-accent opacity-[0.13]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_78%_64%_at_52%_36%,black_28%,transparent_100%)]"
-      />
-      {/* 品牌空心大字 */}
-      <div
-        aria-hidden
-        className="text-outline pointer-events-none absolute -right-8 top-[14vh] select-none font-serif text-[21vw] italic leading-none"
-      >
-        Mingyang
+    <section id="top" className="pencil-morning relative overflow-clip">
+      <picture aria-hidden="true">
+        <source media="(max-aspect-ratio: 4/5)" srcSet="/pencil/portrait.webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/pencil/morning.webp" alt="" fetchPriority="high" />
+      </picture>
+      <div className="morning-air" aria-hidden="true">
+        {[0,1,2].map(i=><span key={i} className="swallow"><i/><i/></span>)}
+        {[0,1,2,3].map(i=><b key={i} className="wind-leaf"/>)}
       </div>
-
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
-        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-        </div>
-
-        <div className="hero-stage relative">
-          <HeroTitle />
-          <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
-            <g className="orbit-lace">
-              {Array.from({length: 15}, (_,i)=><ellipse key={i} cx="305" cy="335" rx="177" ry="87" transform={`rotate(${12*i} 305 335)`} />)}
-            </g>
-            <circle cx="305" cy="335" r="194" strokeDasharray="2 6" />
-            <circle cx="305" cy="335" r="146" opacity=".35" />
-            <path opacity=".45" d="M90 355H515M305 130V540M155 355L455 220 385 458Z" strokeDasharray="4 6" />
-            <path className="orbit-wire" strokeWidth="3" d="M385 310Q340 285 305 280Q210 316 155 355Q230 355 285 410L385 458" />
-            {[[155,355,15],[305,280,12],[385,310,8],[285,410,11],[385,458,9]].map(([x,y,r]) => (
-              <g key={y} style={{ animationDelay: `${y * -7}ms` }}>
-                <circle cx={x} cy={y} r={r + 9} />
-                <circle cx={x} cy={y} r={r} fill="currentColor" />
-              </g>
-            ))}
-            <path fill="currentColor" d="M455 184Q460 215 491 220Q460 225 455 256Q450 225 419 220Q450 215 455 184Z" />
-          </svg>
-        </div>
-
-        <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="hero-copy max-w-[34rem] text-base leading-[1.85] text-mute">
-            明旸信息专注
-            <span className="text-fg">软件供应链安全</span>与
-            <span className="text-fg">教育辅助</span>
-            两大场景的人工智能产品研发。
-          </p>
-          <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
-            <a href="#about" className="btn btn-primary">
-              了解明旸 <span aria-hidden>→</span>
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              联系我们
-            </a>
-          </div>
+      <div className="pencil-intro">
+        <div className="pencil-time rise"><time>07:00</time>西安 · 城墙晨光</div>
+        <HeroTitle />
+        <p className="hero-copy rise rise-3">明旸信息专注于软件供应链安全与教育辅助<br className="hidden sm:block"/>两大场景的人工智能产品研发。</p>
+        <div className="hero-actions rise rise-4 flex flex-wrap gap-3">
+          <a href="#about" className="btn btn-primary">了解明旸</a>
+          <a href="#contact" className="btn btn-ghost">联系我们</a>
         </div>
       </div>
     </section>

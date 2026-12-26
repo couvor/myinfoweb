@@ -1,0 +1,125 @@
+/* 明旸绘卷。仅首页使用纸色，文章页沿用白底。 */
+:root:not(.dark) .pencil {
+  --bg:#faf6ed; --fg:#203550; --mute:#485767; --surface:#ece5d3;
+  --accent:#2861bd; --accent-soft:#235bae;
+}
+.pencil {background:var(--bg);color:var(--fg);overflow:clip}
+.pencil-morning {min-height:max(660px,100svh);isolation:isolate;background:#fbf3e5}
+.pencil-morning picture,.pencil-morning picture img,.morning-air,.pencil-morning::after {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.pencil-morning picture img {object-fit:cover;object-position:62% 65%}
+.pencil-morning::after {content:"";background:linear-gradient(0deg,var(--bg),transparent 7%),linear-gradient(90deg,#fff5e75c,transparent 65%)}
+.pencil-intro {position:relative;z-index:1;padding:clamp(145px,21svh,250px) 0 180px max(7vw,calc(50% - 680px));width:max-content;max-width:100%;color:#1e3451}
+.pencil-time,.sketch figcaption {display:flex;gap:15px;align-items:center;font-size:13px;letter-spacing:.15em}
+.pencil-time time,.sketch time {color:#275caa;font:500 13px var(--font-mono);letter-spacing:.1em}
+.pencil-time time:after,.sketch time:after {content:"";display:inline-block;vertical-align:middle;width:38px;margin-left:15px;border-top:1px solid currentColor}
+.pencil .hero-title {margin:26px 0 20px;font-size:min(5vw,8.4svh,84px);line-height:1.28;letter-spacing:.01em;white-space:nowrap}
+.pencil .hero-title-soft {color:inherit}
+.pencil-intro .hero-copy {font-size:clamp(15px,1.25vw,20px);line-height:1.9;letter-spacing:.03em;max-width:42vw}
+.pencil-intro .hero-actions {margin-top:26px}
+.pencil-intro .btn-ghost {background:#fff8e9cf;color:#213650;border-color:#23395266}
+.pencil-intro .btn-primary {background:#285db0;color:white}
+.pencil-intro .text-accent-soft {color:#2459af}
+.pencil .btn {border-radius:6px 10px 7px 9px}
+.pencil .about-grid {align-items:center;grid-template-columns:1fr 1.1fr;gap:5%}
+.pencil .about-grid > div {grid-column:auto}
+.pencil .about-copy p {font-size:clamp(22px,2.3vw,36px)}
+.school-spread,.partner-spread,.letter-spread,.reading-spread {display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.school-spread .text-outline {display:none}
+.letter-spread,.reading-spread {grid-template-columns:1fr 1.13fr}
+.letter-spread h2 {font-size:clamp(32px,4vw,64px)}
+.partner-spread {max-width:1440px;padding:64px 48px 90px;margin:auto}
+.pencil .partners-head {font:600 clamp(27px,3vw,42px) var(--font-serifcn);color:var(--fg);letter-spacing:.04em}
+.pencil .partners-head i {display:none}
+.pencil .partners-logos {grid-template-columns:repeat(3,minmax(0,1fr))}
+.pencil .contact-scene {display:none}
+.pencil #contact {background:linear-gradient(transparent,color-mix(in srgb,#eea460 11%,var(--bg)) 58%,var(--bg))}
+.pencil .contact-sheet,.pencil .lesson-note {border-radius:3px 8px 3px 6px;box-shadow:0 3px 0 var(--bg),0 4px 0 var(--line-strong),0 10px 26px #72411310}
+.pencil .story-links h3 span {display:none}
+.pencil .engine-card,.pencil .scan-journey,.pencil .lesson-desk {border-radius:9px 16px 10px 13px;background-color:color-mix(in srgb,var(--bg) 70%,var(--surface))}
+.sketch {position:relative;min-width:0}
+.sketch-page {position:relative;isolation:isolate;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.sketch-page img {display:block;width:100%;height:auto}
+.sketch figcaption {justify-content:flex-end;margin:8px 6% 0 0;color:var(--mute)}
+.sketch time {color:var(--accent-soft)}
+.sketch-machine .sketch-page {mask-image:radial-gradient(ellipse,#000 58%,transparent 72%)}
+.sketch-machine {mix-blend-mode:multiply}
+.dark .sketch-machine {mix-blend-mode:normal}
+.dark .sketch-page {filter:brightness(.8)}
+.dark .pencil-morning {background:#172439}
+.dark .pencil-morning::after {background:linear-gradient(0deg,var(--bg),transparent 12%),linear-gradient(90deg,#091832f2,#102344c9 38%,#071d3922 80%)}
+.dark .pencil-intro {color:#fff6db}
+.dark .pencil-intro .text-accent-soft {color:#adceff}
+.morning-air {overflow:hidden}
+.wind-leaf,.swallow,.sun-dust i {position:absolute;display:block}
+.wind-leaf {width:15px;height:7px;top:-4%;right:5%;border-radius:90% 0;background:#8b9e3b}
+.swallow {top:25%;left:55%;width:22px;height:10px}
+.swallow i {position:absolute;width:50%;height:100%;border-top:2px solid #243f55;border-radius:60%}
+.swallow i:first-child {transform:rotate(25deg);transform-origin:right}
+.swallow i+i {left:46%;transform:rotate(-25deg);transform-origin:left}
+.sun-dust i {width:4px;height:4px;border-radius:50%;background:#fffadd;box-shadow:0 0 7px 2px #ffda8599;opacity:0}
+@media(max-aspect-ratio: 6/5) {
+  .pencil-morning::after {background:linear-gradient(0deg,var(--bg),transparent 7%),linear-gradient(90deg,#fff6e8ee,transparent 75%)}
+  .pencil-intro {padding-left:6vw}
+  .pencil .hero-title {font-size:6vw}
+}
+@media(max-aspect-ratio:4/5) {
+  .pencil-morning {min-height:max(100svh,740px,158vw)}
+  .pencil-morning picture img {object-position:center 65%}
+  .pencil-intro {padding: max(109px,12svh) 7vw 0}
+  .pencil .hero-title {font-size:min(9.1vw,66px);margin:18px 0 14px}
+  .pencil-intro .hero-copy {font-size:clamp(14px,3.6vw,18px);max-width:85vw;line-height:1.75}
+  .pencil-intro .hero-actions {margin-top:18px}
+  .pencil-intro .btn {padding-inline:14px;min-height:44px}
+  .pencil-morning::after {background:linear-gradient(0deg,var(--bg),transparent 5%),linear-gradient(#fff4df55 36%,transparent 60%)}
+  .dark .pencil-morning::after {background:linear-gradient(0deg,var(--bg),transparent 8%),linear-gradient(#071732e8 30%,#0b1b36b0 48%,transparent 72%)}
+  .swallow {top:62%;left:19%}
+}
+@media(max-width:900px) {
+  .pencil .about-grid,.school-spread,.letter-spread,.reading-spread,.partner-spread {grid-template-columns:100%;gap:30px}
+  .partner-spread {padding:48px 24px}
+  .school-spread .sketch,.partner-spread .sketch {order:1}
+  .pencil .partners-logos {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pencil .product-chapter {padding-bottom:70px}
+  .pencil .sketch {max-width:620px;margin:auto;width:100%}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .swallow {animation:glide 22s ease-in-out infinite alternate}
+  .swallow:nth-child(2){margin:23px 0 0 36px;scale:.72;animation-delay:-3s}
+  .swallow:nth-child(3){margin:-20px 0 0 32px;scale:.56;animation-delay:-6s}
+  .swallow i {animation:beat 1.2s ease-in-out infinite alternate}
+  .wind-leaf {animation:leaffall 15s linear infinite}
+  .wind-leaf:nth-of-type(2){animation-delay:-5s;right:18%}
+  .wind-leaf:nth-of-type(3){animation-delay:-8s;right:10%}
+  .wind-leaf:nth-of-type(4){animation-delay:-12s;scale:.65}
+  .is-in .sun-dust i {animation:mote 8s ease-in-out infinite}
+  .is-in .pencil-scan {position:absolute;left:5%;top:10%;bottom:10%;width:2px;background:#78c5ff;box-shadow:0 0 14px 3px #8bd4ff;animation:lens 5s ease-in-out infinite}
+  .pencil .is-in .sketch figcaption {animation:section-enter 1.2s .3s backwards}
+  .contact-sent-body::before {content:"";position:absolute;right:10%;top:40%;width:48px;height:34px;clip-path:polygon(0 26%,100% 0,36% 100%,31% 57%,85% 10%,26% 49%);background:var(--accent-soft);animation:letter-flight 2.4s ease-out both}
+  @keyframes letter-flight {from{translate:-100px 55px;rotate:15deg}to{translate:38px -145px;rotate:-18deg;opacity:0}}
+  @keyframes lens {0%,100%{opacity:0}50%{opacity:.75}100%{left:90%}}
+  @keyframes glide {to{translate:12vw -6vh}}
+  @keyframes beat {to{scale:1 -.5}}
+  @keyframes leaffall {0%{translate:0 -3vh}45%{translate:-14vw 51vh;rotate:280deg}100%{translate:-25vw 112vh;rotate:580deg}}
+  @keyframes mote {45%{opacity:.9}to{translate:18px -55px;opacity:0}}
+  @supports(animation-timeline:view()) {
+    .sketch-page {animation:pencil-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 72%}
+    @keyframes pencil-reveal {from{clip-path:inset(0 100% 0 0);opacity:.25}to{clip-path:inset(0);opacity:1}}
+  }
+}
+/* 让插画透过页眉，保持菜单和图标可读。 */
+body:has(.pencil) .nav-home .site-glass:not(.is-scrolled) {
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom-color:var(--line);
+}
+@media(min-width:901px) {
+  .pencil-morning .hero-actions .btn {min-width:128px}
+  .pencil-intro {padding-top:clamp(132px,19svh,238px)}
+}
+@media(max-width:620px) and (min-aspect-ratio:4/5) {
+  .pencil-intro .hero-copy {max-width:70vw}
+}
+/* 人物位于画面右下角，展览入口移到左侧城墙上。 */
+body:has(.pencil) .exhibition-popup {left:clamp(16px,4vw,64px);right:auto}

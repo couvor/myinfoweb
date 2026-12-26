@@ -5,7 +5,8 @@ import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
-import MonitusVisual from "./monitus-visual";
+import { Scene } from "./pencil-scene";
+
 
 const monitus = {
   langs: ["PYTHON", "JAVASCRIPT / TS", "JAVA", "GO", "RUST"],
@@ -275,8 +276,7 @@ export default function Chapters() {
               <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
             </div>
             <div className="monitus-art">
-              <span aria-hidden="true" className="monitus-number text-outline font-serif italic">01</span>
-              <MonitusVisual />
+              <Scene name="machine" />
             </div>
             <div className="monitus-languages language-strip">
               <span className="monitus-language-label">支持语言</span>
@@ -292,6 +292,8 @@ export default function Chapters() {
 
         {/* ——— 学桥（镜像布局）——— */}
         <div id="xueqiao" className="section-fade product-chapter pb-32 lg:pb-44">
+          <div className="school-spread">
+          <Scene name="school" />
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -304,6 +306,7 @@ export default function Chapters() {
             subtitle="家教辅助微信小程序 · 从课堂记录到家长反馈"
           />
 
+          </div>
           <div className="product-intro">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}

@@ -1,3 +1,4 @@
+import { Scene } from "./pencil-scene";
 import { blogPosts } from "@/data/blog";
 import ScanJourney from "./scan-journey";
 
@@ -9,6 +10,8 @@ export default function Tech() {
         className="ambient right-[-16vw] top-[30%] h-[46vh] w-[52vw] bg-accent opacity-[0.09]"
       />
       <div className="relative mx-auto max-w-[1440px] px-6 pt-28 pb-16 lg:px-12 lg:pt-44 lg:pb-24">
+        <div className="reading-spread">
+        <div>
         <div className="mb-14 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
           <span className="text-accent-soft">03</span>墨鉴的技术架构
           <span className="h-px w-12 bg-line-strong" />
@@ -22,6 +25,9 @@ export default function Tech() {
           锁文件能告诉我们项目用了哪个版本，却无法单独解释一段代码为什么发起网络请求。墨鉴把这两个问题分开处理，分别给出版本比对结果和需要进一步复核的代码线索。
         </p>
 
+        </div>
+        <Scene name="library" />
+        </div>
         {/* 双引擎对照 */}
         <div className="engine-cards mt-20 grid gap-6 md:grid-cols-2">
           <div className="engine-card">
@@ -57,7 +63,7 @@ export default function Tech() {
         <div className="journal-shelf">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div><h2 className="font-serifcn text-3xl font-semibold">明旸技术博客</h2><p className="-mt-1 text-[14px] tracking-wide text-mute">以技术连接未来，用智能创造价值</p></div>
-            <a className="link-slide text-sm text-accent-soft" href="/tech">按分类查找文章 →</a>
+            <a className="link-slide text-sm text-accent-soft" href="/tech">按分类查找文章</a>
           </div>
           {blogPosts.slice(0, 3).map(post => (
             <details key={post.slug} className="home-note">

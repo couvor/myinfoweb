@@ -1,4 +1,5 @@
-import Partners from "./partners";
+import { Scene } from "./pencil-scene";
+
 
 export default function Narrative() {
   return (
@@ -20,18 +21,18 @@ export default function Narrative() {
           </div>
 
           <div className="about-partners">
-            <Partners />
+            <Scene name="studio" />
           </div>
         </div>
         <div className="story-links">
           <a href="#monitus">
             <small>01　开发团队</small>
-            <h3>这个依赖，是谁引进来的？<span>↘</span></h3>
+            <h3>这个依赖，是谁引进来的？</h3>
             <p>一个没有写进项目清单的包，也可能随其他组件一起安装。墨鉴把直接依赖和间接依赖画在同一张图里，帮助开发者找到引入路径，核对版本，安排修复。</p>
           </a>
           <a href="#xueqiao">
             <small>02　家教老师</small>
-            <h3>下一节课，从哪里接着讲？<span>↘</span></h3>
+            <h3>下一节课，从哪里接着讲？</h3>
             <p>课堂上订正过的题，学生回家后能独立做对吗？学桥把课堂表现、作业和家长反馈放回同一节课。老师备课时，可以沿着上次的记录找到复习重点。</p>
           </a>
         </div>
