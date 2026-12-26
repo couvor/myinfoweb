@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Only the opening sheet sticks; subsequent chapters use ordinary scroll flow. */
+/** Opening cover, chapter reveals and the replayable Qinling trace. */
 export default function ResponsibilityMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("main.responsibility-page");
@@ -11,8 +11,10 @@ export default function ResponsibilityMotion() {
     const stackMedia = window.matchMedia("(min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)");
     const firstScreen = root.querySelector<HTMLElement>(".responsibility-first-screen");
     if (!firstScreen) return;
-    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-responsibility-reveal]"));
+    const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-responsibility-reveal]:not([data-responsibility-reveal="ridge"])'));
+    const ridge = root.querySelector<HTMLElement>('[data-responsibility-reveal="ridge"]');
     let observer: IntersectionObserver | undefined;
+    let ridgeObserver: IntersectionObserver | undefined;
     let sizeObserver: ResizeObserver | undefined;
     let frame = 0;
 
@@ -50,12 +52,31 @@ export default function ResponsibilityMotion() {
 
     function reset() {
       observer?.disconnect();
+      ridgeObserver?.disconnect();
       targets.forEach(el => delete el.dataset.responsibilityState);
+      if (ridge) delete ridge.dataset.responsibilityState;
     }
 
     function setup() {
       reset();
       if (motion.matches) return;
+
+      // Draw the ridgelines when they are actually visible, including direct
+      // anchor navigation. Leaving the viewport re-arms the next entrance.
+      if (ridge) {
+        ridge.dataset.responsibilityState = "queued";
+        ridgeObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) {
+              ridge.dataset.responsibilityState = "queued";
+            } else if (entry.intersectionRatio >= .25) {
+              ridge.dataset.responsibilityState = "entered";
+            }
+          }
+        }, { threshold: [0, .25] });
+        ridgeObserver.observe(ridge);
+      }
+
       observer = new IntersectionObserver(entries => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;

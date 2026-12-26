@@ -261,7 +261,7 @@ export default function ResponsibilityPage() {
               </div>
               <div className="responsibility-plan-grid">
                 {roadmap.map((plan) => (
-                  <article key={plan.id} className="responsibility-plan">
+                  <article key={plan.id} className={`responsibility-plan${plan.id === "green" ? " responsibility-plan-reverse" : ""}`}>
                     <div className="responsibility-photo responsibility-plan-photo" data-responsibility-reveal="photo">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={plan.image} alt={plan.alt} width={1200} height={800} loading="lazy" decoding="async" />
