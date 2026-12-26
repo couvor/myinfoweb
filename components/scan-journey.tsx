@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useVisiblePlayback } from "./use-visible-playback";
 
 const steps = [
   {
@@ -34,20 +33,75 @@ const steps = [
 export default function ScanJourney() {
   const root = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  const { playing, setPlaying, running } = useVisiblePlayback(root);
+  const indexRef = useRef(0);
+  const locked = useRef(false);
+  const lastStepAt = useRef(0);
+  const accum = useRef(0);
+  const select = (i: number) => { indexRef.current = i; setIndex(i); };
 
+  // 与产品演示一致：滑到先停住，之后每次滑动走一个环节，页面不动；
+  // 走完第五个再滑放行（反向同理）。
   useEffect(() => {
-    if (!running) return;
-    const timer = window.setTimeout(() => setIndex(i => (i + 1) % steps.length), 1500);
-    return () => window.clearTimeout(timer);
-  }, [running, index]);
+    const el = root.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const COOLDOWN = 520;
+    const THRESHOLD = 24;
+    const inZone = () => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.38;
+    };
+    const canStep = (dir: number) =>
+      dir > 0 ? indexRef.current < steps.length - 1 : indexRef.current > 0;
+    const handle = (delta: number, prevent: () => void) => {
+      if (!inZone()) { locked.current = false; return; }
+      const dir = Math.sign(delta);
+      if (!dir) return;
+      if (!locked.current) {
+        if (!canStep(dir)) return;
+        prevent();
+        locked.current = true;
+        accum.current = 0;
+        lastStepAt.current = performance.now();
+        const top = window.scrollY + el.getBoundingClientRect().top - 88;
+        window.scrollTo({ top, behavior: "smooth" });
+        return;
+      }
+      if (!canStep(dir)) { locked.current = false; return; }
+      prevent();
+      accum.current += delta;
+      const now = performance.now();
+      if (Math.abs(accum.current) >= THRESHOLD && now - lastStepAt.current >= COOLDOWN) {
+        lastStepAt.current = now;
+        accum.current = 0;
+        select(indexRef.current + dir);
+      }
+    };
+    const onWheel = (e: WheelEvent) => handle(e.deltaY, () => e.preventDefault());
+    let touchY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY === null) return;
+      const y = e.touches[0].clientY;
+      handle((touchY - y) * 2, () => e.preventDefault());
+      if (locked.current) touchY = y;
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+  }, []);
 
   const current = steps[index];
   return (
-    <div ref={root} className="scan-journey" data-running={running} role="group" aria-label="墨鉴五层架构演示">
+    <div ref={root} className="scan-journey" data-running={locked.current} role="group" aria-label="墨鉴五层架构演示">
       <div className="scan-head">
         <h3>一次扫描的五个环节</h3>
-        <button type="button" onClick={() => setPlaying(p => !p)}>{playing ? "暂停演示" : "播放演示"}</button>
+        <span className="scan-hint">滑动查看五个环节</span>
       </div>
       <div className="scan-layout">
         <svg className="scan-map" aria-hidden="true" viewBox="0 0 440 320" fill="none" stroke="currentColor">
@@ -65,7 +119,7 @@ export default function ScanJourney() {
             </g>
           ))}
         </svg>
-        <div key={index} className="scan-copy" aria-live={running ? "off" : "polite"}>
+        <div key={index} className="scan-copy" aria-live="polite">
           <small>0{index + 1} / 05　{current.name}层</small>
           <h4>{current.title}</h4>
           <p>{current.detail}</p>
@@ -76,7 +130,7 @@ export default function ScanJourney() {
       <div className="scan-steps">
         {steps.map((step,i) => (
           <button key={step.name} type="button" aria-pressed={i === index}
-            onClick={() => { setIndex(i); setPlaying(false); }}>
+            onClick={() => select(i)}>
             {step.name}<span>层</span>
           </button>
         ))}
