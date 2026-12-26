@@ -183,6 +183,18 @@ export default function ResponsibilityPage() {
       <Navbar current="/responsibility" />
       <ResponsibilityMotion />
       <main className="responsibility-page">
+        <nav className="responsibility-chapter-nav" aria-label="责任章节导航">
+          {pillars.map((p) => (
+            <a key={p.id} href={`#${p.id}`} aria-label={p.title}>
+              <span className="responsibility-chapter-dot" aria-hidden="true" />
+              <span className="responsibility-chapter-label" aria-hidden="true">{p.title}</span>
+            </a>
+          ))}
+          <a href="#roadmap" aria-label="责任发展规划">
+            <span className="responsibility-chapter-dot" aria-hidden="true" />
+            <span className="responsibility-chapter-label" aria-hidden="true">责任发展规划</span>
+          </a>
+        </nav>
         <div className="mx-auto max-w-[1440px] px-6 pt-28 pb-20 sm:pt-32 lg:px-12 lg:pt-40 lg:pb-32">
           <div className="responsibility-opening-stage">
             <div className="responsibility-first-screen">
@@ -226,7 +238,7 @@ export default function ResponsibilityPage() {
             </div>
 
             <div className="responsibility-opening-cover">
-              <nav aria-label="明旸责任栏目" className="responsibility-index">
+              <nav aria-label="明旸责任栏目" className="responsibility-index" data-responsibility-reveal="copy">
                 {pillars.map((p) => (
                   <a key={p.id} href={`#${p.id}`} className="group link-slide flex items-center justify-between gap-3">
                     <span>{p.title}</span>

@@ -129,7 +129,7 @@
   main.responsibility-page { animation: none; }
   .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="queued"] {
     opacity: .42;
-    transform: translateY(22px);
+    transform: translate3d(var(--responsibility-photo-enter-x, 0px), 22px, 0);
   }
   .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] {
     animation: responsibility-photo-appear .92s var(--responsibility-motion) both;
@@ -139,7 +139,7 @@
   }
   .responsibility-page .responsibility-detail-photo[data-responsibility-state="entered"] { animation-delay: .08s; }
   @keyframes responsibility-photo-appear {
-    from { opacity: .42; transform: translateY(22px); }
+    from { opacity: .42; transform: translate3d(var(--responsibility-photo-enter-x, 0px), 22px, 0); }
     to { opacity: 1; transform: none; }
   }
   @keyframes responsibility-photo-settle {
@@ -154,13 +154,13 @@
       animation-range: entry 0% exit 100%;
     }
     @keyframes responsibility-photo-drift {
-      from { transform: translateY(1.4%) scale(1.035); }
-      to { transform: translateY(-1.4%) scale(1.035); }
+      from { transform: translateY(var(--responsibility-drift-from, 1.4%)) scale(var(--responsibility-drift-scale, 1.035)); }
+      to { transform: translateY(var(--responsibility-drift-to, -1.4%)) scale(var(--responsibility-drift-scale, 1.035)); }
     }
   }
   .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="queued"] > * {
     opacity: .46;
-    transform: translateY(14px);
+    transform: translate3d(var(--responsibility-copy-enter-x, 0px), 14px, 0);
   }
   .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > * {
     animation: responsibility-copy-in .8s var(--responsibility-motion) both;
@@ -174,7 +174,7 @@
     animation: none;
   }
   @keyframes responsibility-copy-in {
-    from { opacity: .46; transform: translateY(14px); }
+    from { opacity: .46; transform: translate3d(var(--responsibility-copy-enter-x, 0px), 14px, 0); }
     to { opacity: 1; transform: none; }
   }
   .responsibility-page .responsibility-ridge-art[data-responsibility-state="queued"] .responsibility-ridge-trace {
@@ -258,4 +258,244 @@
     border-top: 1px solid var(--line);
     box-shadow: 0 -18px 42px -30px color-mix(in srgb, var(--fg) 32%, transparent);
   }
+}
+
+/* Chapter navigation and active reading markers. The narrow rail stays outside
+   the editorial columns and is omitted on compact screens. */
+.responsibility-page .responsibility-chapter-nav {
+  display: none;
+}
+@media (min-width: 1100px) and (min-height: 460px) {
+  .responsibility-page .responsibility-chapter-nav {
+    position: fixed;
+    z-index: 30;
+    inset: 50% 6px auto auto;
+    transform: translateY(-50%);
+    display: grid;
+    align-items: center;
+    width: 34px;
+    isolation: isolate;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .35s var(--responsibility-motion), visibility .35s;
+  }
+  .responsibility-page .responsibility-chapter-nav[data-visible="true"],
+  .responsibility-page .responsibility-chapter-nav:focus-within {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .responsibility-page .responsibility-chapter-nav::before,
+  .responsibility-page .responsibility-chapter-nav::after {
+    content: "";
+    position: absolute;
+    inset: 18px auto 18px 50%;
+    width: 1px;
+    pointer-events: none;
+    background: color-mix(in srgb, var(--responsibility-ink) 22%, var(--line));
+    transform: translateX(-50%);
+  }
+  .responsibility-page .responsibility-chapter-nav::after {
+    background: var(--responsibility-ink);
+    transform: translateX(-50%) scaleY(var(--chapter-progress, 0));
+    transform-origin: top;
+    transition: transform .5s var(--responsibility-motion);
+  }
+  .responsibility-page .responsibility-chapter-nav > a {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 36px;
+    border-radius: 50%;
+  }
+  .responsibility-page .responsibility-chapter-dot {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--responsibility-ink);
+    background: var(--bg);
+    border-radius: 50%;
+    transition: background-color .25s, transform .35s var(--responsibility-motion), box-shadow .35s;
+  }
+  .responsibility-page .responsibility-chapter-nav a[aria-current="location"] .responsibility-chapter-dot {
+    background: var(--responsibility-ink);
+    transform: scale(1.22);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--responsibility-ink) 14%, transparent);
+  }
+  .responsibility-page .responsibility-chapter-label {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translate(5px, -50%);
+    white-space: nowrap;
+    padding: 5px 12px;
+    color: var(--responsibility-ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .22s, transform .22s var(--responsibility-motion), visibility .22s;
+  }
+  .responsibility-page .responsibility-chapter-nav a:is(:hover,:focus-visible) .responsibility-chapter-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+  .responsibility-page .responsibility-chapter-nav a:focus-visible {
+    outline: 2px solid var(--responsibility-ink);
+    outline-offset: 1px;
+  }
+}
+
+.responsibility-page .responsibility-plan-actions {
+  position: relative;
+  padding-inline-start: 20px;
+}
+.responsibility-page .responsibility-plan-actions::before,
+.responsibility-page .responsibility-plan-actions::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset-inline-start: 4px;
+  top: 24px;
+  height: var(--action-track, calc(100% - 48px));
+  width: 1px;
+  background: color-mix(in srgb, var(--responsibility-ink) 25%, var(--line));
+}
+.responsibility-page .responsibility-plan-actions::after {
+  background: var(--responsibility-ink);
+  transform: scaleY(var(--action-progress, 0));
+  transform-origin: top;
+  transition: transform .16s linear;
+}
+.responsibility-page .responsibility-plan-actions > div {
+  position: relative;
+}
+.responsibility-page .responsibility-plan-actions > div::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 23px;
+  inset-inline-start: -16px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid color-mix(in srgb, var(--responsibility-ink) 52%, var(--line));
+  border-radius: 50%;
+  background: var(--bg);
+  transform: translate(-50%, -50%);
+  transition: background .28s, border-color .28s, box-shadow .3s var(--responsibility-motion), scale .3s var(--responsibility-motion);
+}
+.responsibility-page .responsibility-plan-actions > div[data-responsibility-action="passed"]::before,
+.responsibility-page .responsibility-plan-actions > div[data-responsibility-action="active"]::before {
+  border-color: var(--responsibility-ink);
+  background: var(--responsibility-ink);
+}
+.responsibility-page .responsibility-plan-actions > div[data-responsibility-action="active"]::before {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--responsibility-ink) 15%, transparent);
+  scale: 1.15;
+}
+.responsibility-page .responsibility-plan-actions dt {
+  transition: color .3s;
+}
+.responsibility-page .responsibility-plan-actions [data-responsibility-action="active"] dt {
+  color: var(--responsibility-ink);
+}
+
+/* Alternating entrances, depth between paired photographs and small staggered
+   details preserve the existing images and natural reading order. */
+.responsibility-page .responsibility-story-photo {
+  --responsibility-drift-from: 3.2%;
+  --responsibility-drift-to: -3.2%;
+  --responsibility-drift-scale: 1.08;
+}
+.responsibility-page .responsibility-detail-photo {
+  --responsibility-drift-from: -2.2%;
+  --responsibility-drift-to: 2.2%;
+  --responsibility-drift-scale: 1.06;
+}
+@media (min-width: 901px) {
+  .responsibility-page :is(.responsibility-story, .responsibility-plan) {
+    --responsibility-photo-enter-x: -24px;
+    --responsibility-copy-enter-x: 16px;
+  }
+  .responsibility-page :is(.responsibility-story-reverse, .responsibility-plan-reverse) {
+    --responsibility-photo-enter-x: 24px;
+    --responsibility-copy-enter-x: -16px;
+  }
+  .responsibility-page .responsibility-detail-photo {
+    --responsibility-photo-enter-x: 12px;
+  }
+  .responsibility-page .responsibility-story-reverse .responsibility-detail-photo {
+    --responsibility-photo-enter-x: -12px;
+  }
+}
+.responsibility-page .responsibility-story-content > p:first-child::after {
+  content: "";
+  display: block;
+  flex: 0 1 64px;
+  height: 1px;
+  align-self: center;
+  background: linear-gradient(90deg, var(--responsibility-ink), transparent);
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .responsibility-page .responsibility-story-content[data-responsibility-state="queued"] > p:first-child::after {
+    transform: scaleX(0);
+  }
+  .responsibility-page .responsibility-story-content[data-responsibility-state="entered"] > p:first-child::after {
+    animation: responsibility-ink-rule 1.05s .18s var(--responsibility-motion) both;
+  }
+  @keyframes responsibility-ink-rule {
+    from { transform: scaleX(0); opacity: .3; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+  .responsibility-page .responsibility-story-content[data-responsibility-state="entered"] .responsibility-principles li {
+    animation: responsibility-principle-in .65s .25s var(--responsibility-motion) both;
+  }
+  .responsibility-page .responsibility-story-content[data-responsibility-state="entered"] .responsibility-principles li:nth-child(2) {
+    animation-delay: .34s;
+  }
+  .responsibility-page .responsibility-story-content[data-responsibility-state="entered"] .responsibility-principles li:nth-child(3) {
+    animation-delay: .43s;
+  }
+  @keyframes responsibility-principle-in {
+    from { opacity: .4; transform: translateY(9px); }
+    to { opacity: 1; transform: none; }
+  }
+  .responsibility-page .responsibility-index[data-responsibility-state="entered"] > a:nth-child(4) { animation-delay: .21s; }
+  .responsibility-page .responsibility-index[data-responsibility-state="entered"] > a:nth-child(5) { animation-delay: .28s; }
+  .responsibility-page .responsibility-index > a > span:last-child {
+    display: inline-block;
+    transition: transform .3s var(--responsibility-motion);
+  }
+  .responsibility-page .responsibility-index > a:is(:hover,:focus-visible) > span:last-child {
+    transform: translate(3px, 3px);
+  }
+  .responsibility-page .responsibility-contact > span {
+    display: inline-block;
+    transition: transform .28s var(--responsibility-motion);
+  }
+  .responsibility-page .responsibility-contact:is(:hover,:focus-visible) > span { transform: translate(3px,-3px); }
+  @supports (animation-timeline: view()) {
+    /* Also works for visible photos when arriving via a chapter anchor. */
+    .responsibility-page :is(.responsibility-story-photo, .responsibility-detail-photo) img {
+      animation: responsibility-photo-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media (max-width: 900px) {
+  .responsibility-page :is(.responsibility-story-photo, .responsibility-detail-photo) {
+    --responsibility-drift-from: 1.4%;
+    --responsibility-drift-to: -1.4%;
+    --responsibility-drift-scale: 1.035;
+  }
+  .responsibility-page .responsibility-plan-actions { padding-inline-start: 18px; }
+  .responsibility-page .responsibility-plan-actions > div::before { inset-inline-start: -14px; }
 }
