@@ -9,7 +9,7 @@
 - **首页 `/`**：一条完整的叙事线——Hero 品牌主张 → 关于（含伙伴 logo 墙）→ 关键数字 → 产品线（Monitus / 学桥镜像布局）→ 技术架构 → 联系我们；右下角另有一个可关闭的展览入口。各板块用 `.section-fade` 整块渐入渐出衔接。
 - **团队页 `/team`**：创始团队名单，数据与个人主页同源。
 - **成员个人页 `/{slug}`**：构建期为每位成员各生成一张静态页（如 `/ydy`），玻璃顶栏 + 不对称栅格，PREV / NEXT 环形切换；未知 slug 走全局 404。
-- **留言接口 `POST /api/contact`**：先过 Cloudflare Turnstile（进站），提交时再过 reCAPTCHA 兜底，通过后写入 D1 的 `messages` 表；静态资产未命中时才会进 Worker 脚本。
+- **留言接口 `POST /api/contact`**：优先 Cloudflare Turnstile，失败时切换至 reCAPTCHA；两者择一验证成功后写入 D1 的 `messages` 表。`/api/contact` 始终由 Worker 优先处理。
 
 ## 技术栈
 
@@ -59,7 +59,7 @@ npm run build      # 静态导出到 out/
 
 - **本地视觉验证走 `preview`**：`wrangler dev` 会同时起静态资产和 Worker 脚本，行为与线上一致；`next dev` 在本机可能起得来但请求不返回。
 - **构建产物可丢**：`.next/`、`out/` 都是派生物，删掉重跑即可，不参与版本管理。
-- **留言调试**：`npm run preview` 后填一条表单，再用 `tools/view-messages.mjs`（或根目录的 `查看留言.cmd`）直接看 D1 里的记录。
+- **留言回归测试**：`node --test worker/contact.test.mjs`（Node.js 22.18+），使用模拟验证服务与 D1，不消耗真实验证码或写入正式库。正式环境需配置相应密钥、授权域名及 D1 表。
 - **旧产物备份**：本机构建前会把 `.next` / `out` 改名成 `.next.old-*` / `out.old-*` 备份（规避导出时的文件占用冲突），这些目录已被 `.gitignore` 忽略，随时可删。
 
 ## 部署
