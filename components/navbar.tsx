@@ -27,7 +27,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const sync = () => glassRef.current?.classList.toggle("is-scrolled", window.scrollY > 36);
+    const sync = () => { const el = glassRef.current; if (!el) return; const on = el.classList.contains("is-scrolled"); el.classList.toggle("is-scrolled", on ? window.scrollY > 10 : window.scrollY > 64); };
     const reset = () => setOpen(false);
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") reset();

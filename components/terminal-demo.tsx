@@ -70,13 +70,13 @@ export default function TerminalDemo({ active }: { active?: number }) {
     const later = (fn: () => void, ms: number) => timers.current.push(setTimeout(fn, ms));
     const typeLine = (i: number, n: number) => {
       setLineChars((prev) => prev.map((v, j) => (j === i ? n : v)));
-      if (n < lineText(i).length) later(() => typeLine(i, n + 2), 9);
+      if (n < lineText(i).length) later(() => typeLine(i, n + 2), 17);
       else if (i + 1 < LINES.length) later(() => typeLine(i + 1, 0), 90);
       else later(() => setDone(true), 250);
     };
     const typeCmd = (n: number) => {
       setTyped(n);
-      if (n < CMD.length) later(() => typeCmd(n + 1), 26);
+      if (n < CMD.length) later(() => typeCmd(n + 1), 42);
       else later(() => typeLine(0, 0), 220);
     };
     const io = new IntersectionObserver(

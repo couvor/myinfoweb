@@ -22,7 +22,7 @@ function ReleaseLab() {
     ["结构化数据", "给自动化流程", JSON.stringify({component:item.dependency, version:second, via:item.name},null,2)],
   ];
   return (
-    <section className="lab-demo">
+    <section className="lab-demo section-fade">
       <h2>沿着一条依赖，走到发布前。</h2>
       <p>假设一套课程平台准备发布。项目清单里只有日历、导出和图表三个组件，安装完成后却多出了三个工具包。选一个组件，看看它带进了什么。</p>
       <div className="lab-tabs">{releases.map((r,i)=><button key={r.name} aria-pressed={selected===i} onClick={()=>{choose(i);update(false)}}>{r.name}</button>)}</div>
@@ -86,7 +86,7 @@ function LessonLab(){
     ["小旸的任务单","今天的练习",practice,done?"已完成。下次上课时，试着讲讲你是怎么检查的。":"做完后勾选下方的完成状态，留一道题讲给老师听。"],
     ["家长收到的小结","本次学习反馈",`您好！今天学习了${lesson}，小旸已经${skill}。有一道题${error}，我们会在下节课继续练习。`,`${done?"已完成":"本次练习"}：${practice}。`],
   ];
-  return <section className="lab-demo" data-lesson-playing={running}>
+  return <section className="lab-demo section-fade" data-lesson-playing={running}>
     <h2>一份课堂记录，三个人怎么用？</h2>
     <p>以八年级学生小旸的数学课为例。选一节课，改一改老师留下的练习，再换到学生和家长的视角，看看哪些信息跟着改变。</p>
     <div className="lesson-controls">
