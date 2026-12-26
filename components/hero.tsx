@@ -178,7 +178,7 @@ function HeroTitle() {
   const shownLine2 = started ? line2 : first.line2;
 
   return (
-    <h1 className="hero-title rise rise-2 font-serifcn font-black leading-[1.18] tracking-[-0.02em]">
+    <h1 className="hero-title font-serifcn font-black leading-[1.18] tracking-[-0.02em]">
       <span className="sr-only">
         {BRAND}。{SLOGANS.map((s) => s.line1 + s.line2).join("。")}
       </span>
@@ -244,17 +244,14 @@ export default function Hero() {
         Mingyang
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
-        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[15.5px] tracking-[0.22em] text-dim">
-        </div>
-
-        <div className="hero-stage relative">
+      <div className="hero-content relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
+        <div className="hero-stage relative mt-16">
           <HeroTitle />
           <OilPaint motif="orbit"/>
           <PaintedLogo />
         </div>
 
-        <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+        <div className="mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
           <p className="hero-copy max-w-[34rem] text-[20px] leading-[1.85] text-mute">
             明旸信息专注
             <span className="text-fg">软件供应链安全</span>与

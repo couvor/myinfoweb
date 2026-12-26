@@ -60,10 +60,10 @@ export default async function ProfilePage({
               height={25}
               className="translate-y-[3px] transition-transform duration-700 ease-out group-hover:rotate-[10deg]"
             />
-            <span className="font-serifcn text-[21px] font-semibold tracking-[0.1em] text-fg">
+            <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
               明旸信息
             </span>
-            <span className="hidden font-mono text-[15px] tracking-[0.34em] text-dim sm:inline">
+            <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
               MINGYANGINFO
             </span>
           </Link>
