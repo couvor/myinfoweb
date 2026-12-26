@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 
-// 导航（桌面端与移动端汉堡菜单共用）：团队介绍独立页 + 联系
+// 导航（桌面端与移动端汉堡菜单共用）
 const links = [
   { href: "/team", cn: "公司人事", en: "TEAM" },
   { href: "/tech", cn: "明旸技术", en: "TECH" },
+  { href: "/responsibility", cn: "明旸责任", en: "RESPONSIBILITY" },
   { href: "#contact", cn: "联系我们", en: "CONTACT" },
   { href: "https://my.mingyanginfo.com", cn: "明旸论坛", en: "FORUM", external: true },
 ];
@@ -14,7 +15,7 @@ const links = [
 // 登录页地址：腾讯云服务器上的认证服务
 const LOGIN_URL = "https://x.mingyanginfo.com";
 
-export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/team" }) {
+export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/team" | "/responsibility" }) {
   const [open, setOpen] = useState(false);
   const glassRef = useRef<HTMLElement>(null);
 
@@ -63,7 +64,7 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
         <a
           href={current === "/" ? "#top" : "/"}
           onClick={() => setOpen(false)}
-          className="group relative z-10 flex items-baseline gap-3"
+          className="group relative z-10 flex shrink-0 items-baseline gap-3"
           aria-label={current === "/" ? "明旸信息 — 返回顶部" : "明旸信息 — 返回首页"}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -77,12 +78,12 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
           <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
             明旸信息
           </span>
-          <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
+          <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim xl:inline">
             MINGYANGINFO
           </span>
         </a>
 
-        <div className="relative z-10 hidden items-center gap-6 lg:flex">
+        <div className="relative z-10 hidden items-center gap-4 lg:flex xl:gap-6">
           {current !== "/" && <a href="/" className="ui-pill-btn home-return">返回主站</a>}
           {links.map((l) => (
             <a

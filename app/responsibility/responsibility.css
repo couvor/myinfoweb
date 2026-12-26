@@ -1,0 +1,247 @@
+/* Only the responsibility route: original linen/brush vocabulary from home. */
+.responsibility-page {
+  --responsibility-motion: cubic-bezier(.22,.72,.20,1);
+  --responsibility-mountain: color-mix(in srgb, var(--responsibility-ink) 80%, var(--accent-soft));
+}
+.responsibility-page .responsibility-heading,
+.responsibility-page .responsibility-closing {
+  position: relative;
+  isolation: isolate;
+}
+.responsibility-page .responsibility-header-art,
+.responsibility-page .responsibility-closing-art,
+.responsibility-page .responsibility-ridge-pigment {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.responsibility-page .responsibility-header-art {
+  width: min(52%, 650px);
+  height: clamp(100px, 12vw, 154px);
+  top: -82px;
+  right: -5%;
+  opacity: .75;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 87%, transparent),
+              linear-gradient(0deg, transparent, #000 27%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+.responsibility-page .responsibility-closing-art {
+  width: min(67%, 820px);
+  height: clamp(120px, 14vw, 200px);
+  right: -9%;
+  top: -25px;
+  opacity: .47;
+  mask-image: linear-gradient(90deg, transparent, #000 45%, #000 80%, transparent);
+}
+.responsibility-page :is(.responsibility-header-art,.responsibility-closing-art,.responsibility-ridge-pigment) > .oil {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  rotate: 0deg;
+  transform: none;
+  z-index: auto;
+}
+.responsibility-page .responsibility-heading > :not(.responsibility-header-art),
+.responsibility-page .responsibility-closing > :not(.responsibility-closing-art) {
+  position: relative;
+}
+.responsibility-page .responsibility-closing .responsibility-contact {
+  background-color: var(--bg);
+}
+
+/* A layered, hand-contoured interpretation of Qinling, painted from the same
+   moving meadow brush atlas as the homepage. No visible caption. */
+.responsibility-page .responsibility-plan-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(300px,.65fr);
+  align-items: center;
+}
+.responsibility-page .responsibility-ridge-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 550px;
+  color: var(--responsibility-mountain);
+}
+.responsibility-page .responsibility-ridge-art svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+}
+.responsibility-page .responsibility-ridge-pigment {
+  width: 112%;
+  height: 90%;
+  inset: 10% -6% 0;
+  opacity: .24;
+  mask-image: radial-gradient(ellipse at 55% 55%, #000 20%, transparent 74%);
+}
+.responsibility-page .responsibility-plan-photo { aspect-ratio: 1.6; margin-bottom: 1.6rem; }
+.responsibility-page .responsibility-plan-photo img { object-position: center 51%; }
+.responsibility-page .responsibility-plan-copy { min-width: 0; }
+.responsibility-page .responsibility-plan-grid { align-items: start; position: relative; }
+.responsibility-page .responsibility-plan-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.responsibility-page .responsibility-plan-grid .responsibility-plan + .responsibility-plan {
+  border-left: 0;
+  padding-left: 0;
+}
+@media (min-width: 901px) {
+  .responsibility-page .responsibility-plan-copy > p { min-block-size: 3.8em; }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  .responsibility-page .responsibility-plan-copy > h3 { min-block-size: 2.8em; }
+  .responsibility-page .responsibility-plan-copy > p { min-block-size: 5.7em; }
+}
+.responsibility-page .responsibility-plan-actions {
+  border-bottom: 1px solid var(--line);
+  margin-top: 1.6rem;
+}
+
+/* Story photographs rise and gradually resolve in ordinary document flow.
+   Preserve the full photograph rather than hiding it behind an empty aperture. */
+.responsibility-page .responsibility-opening-stage,
+.responsibility-page .responsibility-first-screen,
+.responsibility-page .responsibility-opening-cover,
+.responsibility-page .responsibility-following { display: flow-root; }
+@media (prefers-reduced-motion: no-preference) {
+  main.responsibility-page { animation: none; }
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="queued"] {
+    opacity: .42;
+    transform: translateY(22px);
+  }
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] {
+    animation: responsibility-photo-appear .92s var(--responsibility-motion) both;
+  }
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img {
+    animation: responsibility-photo-settle 1.3s var(--responsibility-motion) both;
+  }
+  .responsibility-page .responsibility-detail-photo[data-responsibility-state="entered"] { animation-delay: .08s; }
+  @keyframes responsibility-photo-appear {
+    from { opacity: .42; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes responsibility-photo-settle {
+    from { transform: scale(1.06); }
+    to { transform: none; }
+  }
+  @supports (animation-timeline: view()) {
+    .responsibility-page :is(.responsibility-opening-cover,.responsibility-following) .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img,
+    .responsibility-page figure.responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] img {
+      animation: responsibility-photo-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes responsibility-photo-drift {
+      from { transform: translateY(1.4%) scale(1.035); }
+      to { transform: translateY(-1.4%) scale(1.035); }
+    }
+  }
+  .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="queued"] > * {
+    opacity: .46;
+    transform: translateY(14px);
+  }
+  .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > * {
+    animation: responsibility-copy-in .8s var(--responsibility-motion) both;
+  }
+  .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > :nth-child(2) { animation-delay: .07s; }
+  .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > :nth-child(3) { animation-delay: .13s; }
+  .responsibility-page [data-responsibility-reveal="copy"][data-responsibility-state="entered"] > :nth-child(n+4) { animation-delay: .18s; }
+  .responsibility-page [data-responsibility-reveal="copy"]:focus-within > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  @keyframes responsibility-copy-in {
+    from { opacity: .46; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  .responsibility-page .responsibility-ridge-art[data-responsibility-state="queued"] .responsibility-ridge-trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .responsibility-page .responsibility-ridge-art[data-responsibility-state="entered"] .responsibility-ridge-trace {
+    stroke-dasharray: 1;
+    animation: responsibility-trace 1.6s var(--responsibility-motion) both;
+  }
+  .responsibility-page .responsibility-ridge-art .responsibility-ridge-trace-second { animation-delay: .16s !important; }
+  .responsibility-page .responsibility-ridge-art .responsibility-ridge-trace-third { animation-delay: .32s !important; }
+  @keyframes responsibility-trace {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+@media (max-width: 900px) {
+  .responsibility-page .responsibility-plan-grid::before { display: none; }
+  .responsibility-page .responsibility-header-art {
+    width: 56%; height: 91px; top: -36px; right: -12%; opacity: .53;
+  }
+  .responsibility-page .responsibility-closing-art { width: 78%; height: 112px; top: -4px; right: -21%; opacity: .30; }
+  .responsibility-page .responsibility-plan-heading { grid-template-columns: 1fr; gap: .8rem; }
+  .responsibility-page .responsibility-ridge-art { width: min(100%, 440px); justify-self: end; }
+  .responsibility-page .responsibility-plan-photo { aspect-ratio: 1.6; }
+  .responsibility-page .responsibility-photo[data-responsibility-reveal="photo"][data-responsibility-state="entered"] {
+    animation-duration: .68s;
+  }
+
+}
+@media (max-width: 639px) {
+  .responsibility-page .responsibility-header-art { width: 68%; height: 75px; top: -30px; right: -21%; opacity: .44; }
+  .responsibility-page .responsibility-ridge-art { width: 100%; }
+  .responsibility-page .responsibility-closing-art { width: 85%; height: 105px; top: 14px; opacity: .26; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .responsibility-page *,
+  .responsibility-page *::before,
+  .responsibility-page *::after { animation: none !important; transition: none !important; }
+}
+@media (forced-colors: active) {
+  .responsibility-page .responsibility-header-art,
+  .responsibility-page .responsibility-closing-art,
+  .responsibility-page .responsibility-ridge-pigment { display: none; }
+}
+
+/* The only covering transition: the opening photograph/title sheet stays put
+   as the index and first story rise above it. The stage ends after that story;
+   everything further down the page scrolls normally. */
+@media (min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-stage {
+    position: relative;
+    isolation: isolate;
+  }
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-first-screen {
+    position: sticky;
+    z-index: 1;
+    top: var(--responsibility-sticky-top, 94px);
+    min-block-size: calc(100svh - 94px);
+    isolation: isolate;
+    background: var(--bg);
+  }
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+    background: var(--bg);
+    padding-top: clamp(2rem, 5vw, 4.5rem);
+  }
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover .responsibility-index {
+    margin-top: 0;
+  }
+  .responsibility-page[data-responsibility-cover="active"] .responsibility-opening-cover::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc((100% - 100vw) / 2);
+    z-index: -1;
+    pointer-events: none;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -18px 42px -30px color-mix(in srgb, var(--fg) 32%, transparent);
+  }
+}

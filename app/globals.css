@@ -2251,3 +2251,168 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   box-shadow: 0 36px 64px -32px color-mix(in srgb, var(--fg) 36%, transparent);
 }
 @media (max-width: 767px) { .engine-card { padding: 32px 24px 28px; } }
+
+/* 明旸责任：沿用主站主题与排印，让纪实场景图片成为阅读主线。 */
+.responsibility-page { --responsibility-ink: #28634e; }
+:root.dark .responsibility-page { --responsibility-ink: #abd3b8; }
+.responsibility-page h1, .responsibility-page h2 { color: var(--responsibility-ink); }
+.responsibility-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .82fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.responsibility-intro { max-width: 32rem; }
+.responsibility-photo {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 4px;
+  box-shadow: var(--paper-shadow, var(--glass-shadow));
+}
+.responsibility-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.responsibility-hero-photo { aspect-ratio: 2.35; }
+.responsibility-hero-photo img { object-position: center 54%; }
+.responsibility-caption {
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: right;
+}
+.responsibility-index {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 0 2rem;
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.responsibility-index a {
+  padding-block: 1.15rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+  transition: color .22s ease;
+}
+.responsibility-index a:hover { color: var(--accent-soft); }
+.responsibility-pillars { margin-top: clamp(4rem, 8vw, 7.5rem); }
+.responsibility-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6.2vw, 6.5rem);
+  margin-bottom: clamp(4.5rem, 9vw, 9rem);
+  scroll-margin-top: 100px;
+}
+.responsibility-story-reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); }
+.responsibility-story-reverse .responsibility-story-visual { grid-column: 2; grid-row: 1; }
+.responsibility-story-reverse .responsibility-story-content { grid-column: 1; grid-row: 1; }
+.responsibility-story-photo { aspect-ratio: 1.4; }
+.responsibility-story-visual-paired { display: grid; gap: 14px; }
+.responsibility-detail-photo { aspect-ratio: 1.85; width: 64%; justify-self: end; }
+.responsibility-principles { list-style: none; }
+.responsibility-principles li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.responsibility-principles li::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: var(--accent-soft);
+  flex: none;
+}
+.responsibility-planning {
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+  scroll-margin-top: 100px;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(2.3rem, 5vw, 4.5rem);
+}
+.responsibility-plan-heading {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(220px,.48fr);
+  align-items: end;
+  gap: clamp(1.25rem,4vw,3.25rem);
+  margin-bottom: clamp(2.25rem, 5vw, 4rem);
+}
+.responsibility-ridge {
+  width: 100%;
+  max-width: 390px;
+  justify-self: end;
+  color: var(--accent-soft);
+  margin: 0;
+}
+.responsibility-ridge svg { display: block; width: 100%; height: auto; opacity: .76; }
+.responsibility-ridge figcaption {
+  color: var(--dim);
+  text-align: right;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+.responsibility-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(2rem,5.6vw,5rem);
+}
+.responsibility-plan { min-width: 0; }
+.responsibility-plan + .responsibility-plan {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(2rem,5.6vw,5rem);
+}
+.responsibility-plan-actions { margin-top: 1.5rem; }
+.responsibility-plan-actions > div {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem 1.2rem;
+}
+.responsibility-closing {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding-top: clamp(2.25rem, 5vw, 4.75rem);
+}
+.responsibility-contact { align-self: flex-end; }
+@media (max-width: 900px) {
+  .responsibility-heading { grid-template-columns: 1fr; gap: 1.6rem; }
+  .responsibility-index { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .responsibility-index a:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .responsibility-plan-heading { grid-template-columns: 1fr; gap: 1.25rem; }
+  .responsibility-ridge { max-width: 290px; }
+  .responsibility-plan-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .responsibility-plan + .responsibility-plan { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 2rem; }
+  .responsibility-intro { max-width: 38rem; }
+  .responsibility-hero-photo { aspect-ratio: 1.75; }
+  .responsibility-story, .responsibility-story-reverse { grid-template-columns: 1fr; gap: 1.8rem; }
+  .responsibility-story-reverse .responsibility-story-visual,
+  .responsibility-story-reverse .responsibility-story-content { grid-column: auto; grid-row: auto; }
+  .responsibility-story-photo { aspect-ratio: 1.6; }
+  .responsibility-story-content { max-width: 42rem; }
+}
+@media (max-width: 639px) {
+  .responsibility-hero-photo { aspect-ratio: 1.25; }
+  .responsibility-caption { text-align: left; }
+  .responsibility-index { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.2rem; }
+  .responsibility-index a { font-size: 14px; padding-block: .85rem; }
+  .responsibility-index a:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+  .responsibility-index a:last-child { grid-column: 1 / -1; }
+  .responsibility-story-photo { aspect-ratio: 1.35; }
+  .responsibility-detail-photo { width: 70%; }
+  .responsibility-closing { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .responsibility-contact { align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .responsibility-page { animation: none !important; }
+}

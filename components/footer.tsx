@@ -5,6 +5,7 @@ const nav = [
   { href: "/#about", label: "关于" },
   { href: "/#products", label: "产品" },
   { href: "/#tech", label: "技术" },
+  { href: "/responsibility", label: "明旸责任" },
   { href: "/#questions", label: "常见问题" },
   { href: "/#contact", label: "联系" },
 ];

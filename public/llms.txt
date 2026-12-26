@@ -24,6 +24,7 @@
 - [官网首页](https://mingyanginfo.com/): 公司介绍、产品与联系方式。
 - [创始团队](https://mingyanginfo.com/team): 9 名成员，来自西安邮电大学、西北工业大学、西安电子科技大学、浙江大学等高校。
 - [明旸技术](https://mingyanginfo.com/tech): 技术博客索引页。
+- [明旸责任](https://mingyanginfo.com/responsibility): 企业文化、社会责任、环保责任与员工福利关怀理念。
 
 ## 联系方式
 
