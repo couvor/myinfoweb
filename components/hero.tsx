@@ -244,19 +244,18 @@ export default function Hero() {
         Mingyang
       </div>
 
-      <div className="hero-content relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
-        <div className="hero-stage relative mt-16">
+      <div className="hero-content relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-20 pt-28 md:pb-28 md:pt-24 lg:px-12">
+        <div className="hero-stage relative mt-12 md:mt-4">
           <HeroTitle />
           <OilPaint motif="orbit"/>
           <PaintedLogo />
         </div>
 
         <div className="mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="hero-copy max-w-[34rem] text-[20px] leading-[1.85] text-mute">
-            明旸信息专注
-            <span className="text-fg">软件供应链安全</span>与
-            <span className="text-fg">教育辅助</span>
-            两大场景的人工智能产品研发。
+          <p className="hero-copy min-w-0 max-w-[34rem] text-[20px] leading-[1.75] text-mute">
+            <span className="block font-medium text-fg">西安明旸信息技术有限公司</span>
+            <span className="block">专注<span className="text-fg">软件供应链安全</span>与<span className="text-fg">教育辅助</span>的</span>
+            <span className="block font-medium text-accent-soft">定制化人工智能产品研发。</span>
           </p>
           <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
             <a href="#about" className="btn btn-primary">

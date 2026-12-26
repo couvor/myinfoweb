@@ -36,7 +36,7 @@
   .oil-page #top .brand-orbit {top:-92px;right:-2vw}
   .oil-page .hero-title {font-size:min(9.75vw,4.6rem)}
   .oil-page #top > .oil-tide {height:170px;bottom:-54px}
-  .oil-page .hero-copy {font-size:19px}
+  .oil-page .hero-copy {font-size:clamp(17px,5vw,19px)}
 }
 @media(max-width:767px) and (max-height:720px) {
   .oil-orbit {width:180px;top:-74px;right:-77px}
@@ -66,7 +66,7 @@
   .oil-page #top .painted-logo {width:min(33vw,150px);right:-4vw;top:-92px}
 }
 @media(max-width:767px) and (max-height:720px) {
-  .oil-page #top .painted-logo {width:98px;right:-32px;top:-74px}
+  .oil-page #top .painted-logo {width:98px;right:-32px;top:-54px}
 }
 @media(forced-colors:active) {
   .painted-title {display:none}
