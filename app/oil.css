@@ -263,3 +263,87 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 @media (forced-colors:active) {
   .oil-page::after {display:none}
 }
+
+/* A single sticky scroll-narrative stage for both product demos and the scan.
+   Every step has reserved document travel; the viewport composition stays put. */
+.scroll-scene {
+  --scene-top: 88px;
+  --scene-height: max(240px, calc(100svh - var(--scene-top) - 12px));
+  --scene-step: clamp(220px, 60svh, 680px);
+  position:relative;
+  margin-top:64px;
+}
+.scroll-scene.scan-scene {margin-top:clamp(56px,7vw,108px)}
+.scroll-scene > .scroll-scene-pin {margin-top:0}
+.scroll-scene[data-enhanced=true] {height:calc(var(--scene-height) + var(--scene-count) * var(--scene-step))}
+.scroll-scene[data-enhanced=true] > .scroll-scene-pin {
+  position:sticky; top:var(--scene-top); height:var(--scene-height);
+  max-height:var(--scene-height); min-height:0; margin-top:0;
+  overflow:hidden; align-content:center;
+}
+.scroll-scene[data-enhanced=true] .demo-view {position:relative;top:auto;min-height:0}
+.scene-toolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:16px}
+.scene-toolbar button {color:var(--accent-soft);border:1px solid var(--line);padding:5px 12px;border-radius:8px;min-height:40px}
+.scene-toolbar button:hover {border-color:var(--accent-soft)}
+.scene-capabilities {min-width:0;min-height:0}
+.scene-steps {display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.scene-steps button {font-size:15px;min-height:40px;border:1px solid var(--line);padding:5px 8px;border-radius:6px;color:var(--mute)}
+.scene-steps button[aria-pressed=true] {color:var(--accent-soft);border-color:var(--accent-soft);background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.scroll-scene[data-enhanced=false] .scene-toolbar button {display:none}
+.scroll-scene[data-enhanced=false] .scene-steps {display:flex}
+.scroll-scene[data-enhanced=true] .scene-capabilities .row-item:not([data-active=true]) {display:none}
+.scroll-scene[data-enhanced=true] .product-demo {grid-template-rows:auto minmax(0,1fr);gap:16px;align-items:center}
+.scroll-scene[data-enhanced=true] .product-demo > .scene-toolbar {grid-column:1/-1;align-self:start}
+.scroll-scene[data-enhanced=true] .product-demo > .scene-capabilities {overflow-y:auto;max-height:100%}
+.scroll-scene[data-enhanced=true] .demo-view {max-height:100%;overflow:hidden;display:flex;flex-direction:column}
+.scroll-scene[data-enhanced=true] .terminal {min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.scroll-scene[data-enhanced=true] .terminal-body {min-height:0;overflow:auto}
+.scroll-scene[data-enhanced=true] .phone-stage {min-height:0;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.scroll-scene[data-enhanced=true] .study-phone {min-height:0;max-height:100%;display:flex;flex-direction:column}
+.scroll-scene[data-enhanced=true] .study-phone :is(.study-top,.study-bar,.study-tabs) {flex-shrink:0}
+.scroll-scene[data-enhanced=true] .study-screen {min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.scroll-scene[data-enhanced=true] .scan-journey {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(14px,3vw,44px)}
+.scroll-scene[data-enhanced=true] .scan-layout {min-height:0;max-height:100%;margin:0}
+.scroll-scene[data-enhanced=true] .scan-copy {min-height:0;max-height:100%;overflow-y:auto;justify-content:start}
+.scroll-scene[data-enhanced=true] .scan-map {max-height:100%;min-height:0}
+.scroll-scene[data-enhanced=true] .scan-head>.scene-toolbar {margin-left:auto}
+@media(min-width:1024px) {
+  .scroll-scene[data-enhanced=true] .product-demo {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .demo-view {grid-column:2;grid-row:2}
+  .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .scene-capabilities {grid-column:1;grid-row:2}
+}
+@media(max-width:1023px) {
+  .scroll-scene {--scene-top:76px;margin-top:44px}
+  .scroll-scene[data-enhanced=true] .product-demo {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+  .scroll-scene[data-enhanced=true] .product-demo[data-education=true] .demo-view {order:0}
+  .scroll-scene[data-enhanced=true] .scene-capabilities {max-height:min(30svh,175px)}
+  .scroll-scene[data-enhanced=true] .scene-capabilities .row-item {padding-block:8px}
+  .scroll-scene[data-enhanced=true] .scene-capabilities .row-item p {line-height:1.6;font-size:16px}
+  .scroll-scene[data-enhanced=true] .scene-steps {margin-top:6px;gap:4px}
+  .scroll-scene[data-enhanced=true] .scene-steps button {font-size:13px;padding-inline:6px;min-height:34px}
+  .scroll-scene[data-enhanced=true] .scan-layout {grid-template-columns:1fr;grid-template-rows:minmax(85px,40%) minmax(0,1fr);gap:8px}
+  .scroll-scene[data-enhanced=true] .scan-map {height:100%;max-height:150px}
+  .scroll-scene[data-enhanced=true] .scan-copy h4 {margin:8px 0}
+  .scroll-scene[data-enhanced=true] .scan-copy > div {margin:10px 0 6px;padding-top:6px}
+}
+@media(max-height:550px) {
+  .scroll-scene[data-enhanced=true] .scene-capabilities {max-height:90px}
+  .scroll-scene[data-enhanced=true] .scan-layout {grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .scroll-scene[data-enhanced=true] {height:auto}
+  .scroll-scene[data-enhanced=true] > .scroll-scene-pin {position:relative;height:auto;max-height:none;overflow:visible}
+}
+/* Keep the phone frame and its tabs fixed even as lesson content changes. */
+.scroll-scene[data-enhanced=true] .product-demo .demo-view {height:100%;justify-content:center}
+.scroll-scene[data-enhanced=true] .product-demo[data-education=true] .phone-stage {height:100%;max-height:650px;padding:8px;box-sizing:border-box}
+.scroll-scene[data-enhanced=true] .study-phone {height:100%;align-self:stretch}
+.scroll-scene[data-enhanced=true] .study-screen {flex:1;overscroll-behavior:auto}
+.scroll-scene[data-enhanced=true] .study-tabs {flex-shrink:0}
+.scroll-scene[data-enhanced=true] .scene-capabilities {overscroll-behavior:auto}
+@media(max-width:1023px) {
+  .scroll-scene[data-enhanced=true] .product-demo > .scene-capabilities {max-height:min(27svh,175px)}
+}
+@media(max-height:550px) {
+  .scroll-scene[data-enhanced=true] .product-demo > .scene-capabilities {max-height:90px}
+}

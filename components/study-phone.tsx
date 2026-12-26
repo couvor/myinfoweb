@@ -88,7 +88,7 @@ export default function StudyPhone({ active, select }: { active: number; select:
       <div className="study-phone">
         <div className="study-top" aria-hidden="true"><b>9:41</b><i/>▴ ▴ ▴　▰</div>
         <div className="study-bar">学桥<span aria-hidden="true">•••　│　◎</span></div>
-        <div className="study-screen" key={active}>
+        <div className="study-screen scene-panel-scroll" key={active}>
           <strong>{titles[active]}</strong>
           {pages[active]}
         </div>
