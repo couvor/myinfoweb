@@ -164,6 +164,9 @@ export default function OilPaint({motif}:{motif:Motif}) {
     let render:ReturnType<typeof paint>;
     let frame=0, timer=0, previous=0, elapsed=0;
     let width=0, height=0, visible=false;
+    // The hero is the initial view; all other brush animations wait until
+    // their actual canvas reaches the middle of the viewport.
+    let centered=!!canvas.closest("#top"), centerFrame=0;
     function tick(now:number) {
       const delta=now-previous;
       if(delta>=1000/24-1 || !previous) {
@@ -178,8 +181,23 @@ export default function OilPaint({motif}:{motif:Motif}) {
       previous=0;
       if(!render) return;
       if(motion.matches) render(motif==="orbit" ? 2.2 : 0);
-      else if(visible && !document.hidden) frame=requestAnimationFrame(tick);
+      else if(visible && centered && !document.hidden) frame=requestAnimationFrame(tick);
     }
+    const checkCenter=()=>{
+      centerFrame=0;
+      if(centered) return;
+      const rect=canvas.getBoundingClientRect();
+      const middle=window.innerHeight/2;
+      if(rect.top<=middle && rect.bottom>=middle) {
+        centered=true;
+        window.removeEventListener("scroll",scheduleCenter);
+        window.removeEventListener("resize",scheduleCenter);
+        sync();
+      }
+    };
+    const scheduleCenter=()=>{
+      if(!centered && !centerFrame) centerFrame=requestAnimationFrame(checkCenter);
+    };
     const draw=()=>{
       if(width===canvas.clientWidth && height===canvas.clientHeight) return;
       width=canvas.clientWidth;
@@ -200,13 +218,22 @@ export default function OilPaint({motif}:{motif:Motif}) {
         resize.disconnect();
         window.clearTimeout(timer);
       }
+      checkCenter();
       sync();
     },{rootMargin:"48px"});
     observer.observe(canvas);
+    if(!centered) {
+      window.addEventListener("scroll",scheduleCenter,{passive:true});
+      window.addEventListener("resize",scheduleCenter);
+      scheduleCenter();
+    }
     motion.addEventListener("change",sync);
     document.addEventListener("visibilitychange",sync);
     return ()=>{
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(centerFrame);
+      window.removeEventListener("scroll",scheduleCenter);
+      window.removeEventListener("resize",scheduleCenter);
       observer.disconnect();
       resize.disconnect();
       window.clearTimeout(timer);

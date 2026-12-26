@@ -266,7 +266,7 @@ body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
 .scroll-scene {
   --scene-top: 88px;
   --scene-height: max(240px, calc(100svh - var(--scene-top) - 12px));
-  --scene-step: clamp(220px, 60svh, 680px);
+  --scene-step: clamp(330px, 90svh, 1020px); /* 1.5× the original travel per step */
   position:relative;
   margin-top:64px;
 }

@@ -13,7 +13,6 @@ export function useScrollScene(count: number) {
   const [index, setIndex] = useState(0);
   const [enabled, setEnabled] = useState(false);
   const [running, setRunning] = useState(false);
-  const lastStep = useRef(-Infinity);
 
   const geometry = useCallback(() => {
     if (!track.current || !pin.current) return null;
@@ -35,7 +34,6 @@ export function useScrollScene(count: number) {
     const g = geometry();
     if (enabled && g) {
       window.scrollTo({ top: g.start + (next + .5) * g.step, behavior: "instant" });
-      lastStep.current = performance.now();
     }
   }, [enabled, geometry, update]);
 
@@ -77,38 +75,51 @@ export function useScrollScene(count: number) {
         : scroller.scrollTop > 2;
     };
 
-    /** Return true only when this scene actually consumes the gesture. */
-    const advance = (delta: number, target: EventTarget | null, event: Event) => {
+    /** The sticky track consumes real pixel distance, not one step per wheel event. */
+    const advance = (delta: number, target: EventTarget | null, event: Event, discrete = false) => {
       if (!delta || event.defaultPrevented || !event.cancelable) return false;
       const g = geometry();
       if (!g) return false;
       const y = window.scrollY;
       const dir = Math.sign(delta);
-      const active = y >= g.start - 2 && y <= g.end + 2;
-      // Capture an incoming large wheel delta before it skips the whole track.
+      const active = y >= g.start - 1 && y <= g.end + 1;
       const entering = dir > 0 ? y < g.start && y + delta >= g.start
         : y > g.end && y + delta <= g.end;
       if (!active && !entering) return false;
       if (active && nestedCanScroll(target, dir)) return false;
       event.preventDefault();
-      const now = performance.now();
+
+      // Always show the first/last scene when entering, even with a large flick.
       if (entering) {
         const first = dir > 0 ? 0 : count - 1;
         update(first);
-        window.scrollTo({ top: g.start + (first + .5) * g.step, behavior: "instant" });
-        lastStep.current = now;
+        window.scrollTo({ top: dir > 0 ? Math.ceil(g.start) : Math.floor(g.end - 1), behavior: "instant" });
         return true;
       }
-      // Ignore wheel inertia, but a new touch or key press is a distinct step.
-      if (event.type === "wheel" && now - lastStep.current < 360) return true;
-      const at = Math.max(0, Math.min(count - 1, Math.floor((y - g.start) / g.step)));
-      const next = at + dir;
-      lastStep.current = now;
-      if (next < 0 || next >= count) {
-        window.scrollTo({ top: dir > 0 ? g.end + 8 : Math.max(0, g.start - 8), behavior: "instant" });
+
+      // Keys remain deliberate step controls; wheel and touch use real travel.
+      if (discrete) {
+        const at = Math.max(0, Math.min(count - 1, Math.floor((y - g.start) / g.step)));
+        const next = at + dir;
+        if (next < 0 || next >= count) {
+          window.scrollTo({ top: dir > 0 ? g.end + 8 : Math.max(0, g.start - 8), behavior: "instant" });
+        } else {
+          update(next);
+          window.scrollTo({ top: g.start + (next + .5) * g.step, behavior: "instant" });
+        }
+        return true;
+      }
+
+      // A single unusually large event cannot jump over an intermediate scene.
+      const travel = dir * Math.min(Math.abs(delta), g.step);
+      const next = y + travel;
+      if (next > g.end) {
+        window.scrollTo({ top: Math.max(g.end + 8, next), behavior: "instant" });
+      } else if (next < g.start) {
+        window.scrollTo({ top: Math.max(0, Math.min(g.start - 8, next)), behavior: "instant" });
       } else {
-        update(next);
-        window.scrollTo({ top: g.start + (next + .5) * g.step, behavior: "instant" });
+        window.scrollTo({ top: next, behavior: "instant" });
+        update(Math.floor((window.scrollY - g.start) / g.step));
       }
       return true;
     };
@@ -118,18 +129,18 @@ export function useScrollScene(count: number) {
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
       advance(e.deltaY * unit, e.target, e);
     };
-    let touchStart: number | null = null;
-    let touchConsumed = false;
+    let previousTouch: number | null = null;
     const startTouch = (e: TouchEvent) => {
-      touchStart = e.touches.length === 1 ? e.touches[0].clientY : null;
-      touchConsumed = false;
+      previousTouch = e.touches.length === 1 ? e.touches[0].clientY : null;
     };
     const moveTouch = (e: TouchEvent) => {
-      if (touchStart === null || e.touches.length !== 1) return;
-      if (touchConsumed) { if (e.cancelable) e.preventDefault(); return; }
-      const delta = touchStart - e.touches[0].clientY;
-      if (Math.abs(delta) < 20) return;
-      if (advance(delta * 2, e.target, e)) touchConsumed = true;
+      if (previousTouch === null || e.touches.length !== 1) return;
+      // Incremental movement, so a long swipe contributes its entire distance,
+      // rather than one fixed step after the first 20px.
+      const current = e.touches[0].clientY;
+      const delta = previousTouch - current;
+      previousTouch = current;
+      advance(delta, e.target, e);
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && pin.current && geometry()) {
@@ -140,7 +151,7 @@ export function useScrollScene(count: number) {
       if (e.target instanceof Element && e.target.closest("input,textarea,select,button,a,[contenteditable]")) return;
       const dir = ["ArrowDown","PageDown"," "].includes(e.key) ? (e.shiftKey && e.key === " " ? -1 : 1)
         : ["ArrowUp","PageUp"].includes(e.key) ? -1 : 0;
-      if (dir) advance(dir * (e.key.startsWith("Arrow") ? 80 : window.innerHeight), e.target, e);
+      if (dir) advance(dir * (e.key.startsWith("Arrow") ? 80 : window.innerHeight), e.target, e, true);
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
