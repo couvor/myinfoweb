@@ -2336,8 +2336,8 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 .lesson-playback:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
 /* 首页导航：顶部贴合无边框，滑下去后浮动玻璃 */
-.site-header { transition: padding .55s var(--motion-out); }
-.site-header .site-glass { transition: background-color .55s ease, box-shadow .55s ease, border-color .55s ease, backdrop-filter .55s ease, border-radius .55s ease, max-width .55s var(--motion-out); }
+.site-header { transition: padding .85s var(--motion-out); will-change: padding; }
+.site-header .site-glass { transition: background-color .85s ease, box-shadow .85s ease, border-color .85s ease, backdrop-filter .85s ease, border-radius .85s var(--motion-out), max-width .85s var(--motion-out); will-change: max-width, border-radius; }
 .site-header.nav-home:not(:has(.is-scrolled)) { padding-top: 0; padding-inline: 0; }
 .site-header.nav-home .site-glass:not(.is-scrolled) {
   max-width: 100%; border-radius: 0; border-color: transparent;
@@ -2366,3 +2366,12 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   box-shadow: 0 36px 64px -32px color-mix(in srgb, var(--fg) 36%, transparent);
 }
 @media (max-width: 767px) { .engine-card { padding: 32px 24px 28px; } }
+
+/* 课堂记录等 lab 区块子元素渐入 */
+@media (prefers-reduced-motion: no-preference) {
+  .lab-demo.section-fade > * { opacity: .04; transform: translateY(44px); filter: blur(5px); transition: opacity 1.1s ease, transform 1.2s var(--motion-out), filter 1.1s ease; }
+  .lab-demo.section-fade.is-in > * { opacity: 1; transform: none; filter: none; }
+  .lab-demo.section-fade.is-in > *:nth-child(2) { transition-delay: .12s; }
+  .lab-demo.section-fade.is-in > *:nth-child(3) { transition-delay: .24s; }
+  .lab-demo.section-fade.is-in > *:nth-child(4) { transition-delay: .36s; }
+}
