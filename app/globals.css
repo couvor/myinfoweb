@@ -2015,7 +2015,7 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 .product-demo [data-active="true"]::before { transform: scaleY(1); }
 .product-chapter .language-strip > div { min-height: 40px; }
 .product-chapter .role-list p { font-size: 14px; }
-.journal-shelf { margin-top: clamp(72px,9vw,136px); }
+.journal-shelf { margin-top: clamp(36px,5vw,72px); }
 .journal-shelf > div { margin-bottom: 36px; }
 .journal-entry { display: grid; align-items: center; gap: 32px; grid-template-columns: 124px 1fr auto; }
 .journal-entry span { font-size: clamp(18px,1.65vw,24px); }
