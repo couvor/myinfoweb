@@ -2357,9 +2357,18 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 }
 .engine-card::before {
   content: ""; position: absolute; inset: 0 0 auto; height: 4px;
-  background: linear-gradient(90deg, var(--accent), transparent 72%);
+  background: linear-gradient(90deg, transparent, var(--accent) 28%, var(--accent-soft) 50%, var(--accent) 72%, transparent);
+  background-size: 220% 100%;
 }
-.engine-card-ai::before { background: linear-gradient(90deg, var(--accent-soft), transparent 72%); }
+.engine-card-ai::before { background-image: linear-gradient(90deg, transparent, var(--accent-soft) 28%, var(--accent) 50%, var(--accent-soft) 72%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .engine-card::before { animation: engine-flow 3.2s linear infinite; }
+  .engine-card-ai::before { animation-direction: reverse; }
+  @keyframes engine-flow {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+  }
+}
 .engine-card:hover {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
