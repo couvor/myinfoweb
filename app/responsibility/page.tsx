@@ -233,8 +233,6 @@ export default function ResponsibilityPage() {
                 </div>
               </section>
             ))}
-          </div>
-
           <section id="roadmap" className="responsibility-planning" aria-labelledby="roadmap-title">
             <div className="responsibility-plan-heading">
               <div data-responsibility-reveal="copy">
@@ -258,21 +256,19 @@ export default function ResponsibilityPage() {
                     <h3 className="font-serifcn text-[clamp(1.55rem,2.3vw,2.1rem)] font-semibold leading-[1.4] text-fg">{plan.title}</h3>
                     <p className="mt-3 text-[16px] leading-[1.9] text-mute">{plan.description}</p>
                   </div>
-                  <div className="responsibility-plan-actions" aria-label={plan.title + "行动方向"}>
-                    {plan.actions.map((action, index) => (
-                      <details key={action.title} className="responsibility-drawer" name={"responsibility-"+plan.id} open={index === 0 ? true : undefined}>
-                        <summary>
-                          <span>{action.title}</span>
-                          <span className="responsibility-drawer-icon" aria-hidden="true" />
-                        </summary>
-                        <div className="responsibility-drawer-body"><p>{action.detail}</p></div>
-                      </details>
+                  <dl className="responsibility-plan-actions" aria-label={plan.title + "行动方向"}>
+                    {plan.actions.map((action) => (
+                      <div key={action.title}>
+                        <dt className="font-serifcn text-[17px] font-semibold leading-relaxed text-accent-soft">{action.title}</dt>
+                        <dd className="mt-2 text-[15px] leading-[1.9] text-mute">{action.detail}</dd>
+                      </div>
                     ))}
-                  </div>
+                  </dl>
                 </article>
               ))}
             </div>
           </section>
+          </div>
 
           <figure className="responsibility-photo responsibility-hero-photo mb-10 sm:mb-14 lg:mb-20" data-responsibility-reveal="drawer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
