@@ -36,7 +36,7 @@
   .oil-page #top .brand-orbit {top:-92px;right:-2vw}
   .oil-page .hero-title {font-size:min(9.75vw,4.6rem)}
   .oil-page #top > .oil-tide {height:170px;bottom:-54px}
-  .oil-page .hero-copy {font-size:19px}
+  .oil-page .hero-copy {font-size:clamp(17px,5vw,19px)}
 }
 @media(max-width:767px) and (max-height:720px) {
   .oil-orbit {width:180px;top:-74px;right:-77px}
