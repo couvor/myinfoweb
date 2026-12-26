@@ -25,3 +25,4 @@
 
 - 官网留言: https://mingyanginfo.com/#contact
 - GitHub: https://github.com/xamyinfo/monitus
+- [文件夹打不开，最后竟查到网银证书上？一次离奇的 Windows 卡顿排查](https://mingyanginfo.com/tech/windows-certificate-invisible-character-hang): 电脑卡顿、文件夹打不开、游戏无法启动，顺着资源管理器的线程等待链穿过四个系统服务，最后在 Windows 证书库里找到一条名字带不可见字符的重复 CFCA 中间证书记录。清理后 29 条卡死等待链清零。

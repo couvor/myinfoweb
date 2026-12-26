@@ -32,6 +32,7 @@ function Glyph({ name }: { name: string }) {
       fill="currentColor"
       aria-hidden
       className="shrink-0"
+      data-language={name}
     >
       <path d={d} />
     </svg>

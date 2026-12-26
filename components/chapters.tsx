@@ -1,11 +1,13 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Experience } from "./experience";
+import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
+import MonitusVisual from "./monitus-visual";
 
 const monitus = {
-  marker: "02·A",
-  field: "PRODUCT / SECURITY",
-  ghost: "01",
-  desc: "面向软件供应链的安全检测工具。检测分两层：静态规则负责确定性检查，每一条结论都可以解释；语义层面的问题交给运行在华为昇腾 NPU 上的微调 Qwen 模型。检测范围包括依赖漏洞、许可证合规、SBOM、恶意代码和项目安全态势，提供 CLI 与 Web API 两种入口，可接入开发、构建或发布环节。",
   langs: ["PYTHON", "JAVASCRIPT / TS", "JAVA", "GO", "RUST"],
   caps: [
     {
@@ -18,7 +20,7 @@ const monitus = {
     },
     {
       t: "SBOM 生成",
-      d: "支持导出 CycloneDX 1.5 与 SPDX 2.3 两种物料清单，包含组件、版本及依赖关系，可直接用于下游合规审查。",
+      d: "把组件名称、版本和依赖关系整理成软件物料清单。团队可以随版本交付 CycloneDX 1.5 或 SPDX 2.3 文件，供接收方核对软件组成。",
     },
     {
       t: "AI 恶意代码检测",
@@ -30,7 +32,7 @@ const monitus = {
     },
     {
       t: "多入口交付",
-      d: "CLI 与 Web API 均可输出报告，支持 JSON、HTML、Markdown、SARIF 格式；退出码随严重级别变化，接入 CI/CD 或代码扫描平台无需额外适配。",
+      d: "开发者在本地用命令行查看结果，构建系统可根据退出码决定是否继续发布。通过 Web API，团队也能把同一套检查接入现有平台。",
     },
   ],
 };
@@ -39,7 +41,7 @@ const xueqiao = {
   marker: "02·B",
   field: "PRODUCT / EDUCATION",
   ghost: "02",
-  desc: "面向家教场景的微信小程序。按课次记录出勤、授课内容、作业与课堂表现，生成点评发送给家长，长期积累为持续的学员档案。不改变老师原有的上课方式，课后补录即可。",
+  desc: "一次函数练习答对了九道，剩下的一道错在哪里？在下方示例中，老师把“忽略斜率的负号”记进课堂记录，给学生安排针对性练习。家长能看到孩子已经掌握的内容和待完成的任务，老师也有了下次课的复习起点。",
   roles: [
     {
       name: "家教老师",
@@ -69,15 +71,15 @@ const xueqiao = {
     },
     {
       t: "课堂记录",
-      d: "按课次记录出勤、授课内容、课堂表现与本次作业，形成连续的授课记录。",
+      d: "记下本节课的出勤、授课内容和课堂表现。把“能独立画图”和“容易看错负号”分开记录，便于下次逐项核对。",
     },
     {
       t: "学习点评",
-      d: "按学科和场景提供点评模板，结合当次课堂记录生成点评，老师可修改后发送。",
+      d: "结合本次练习和课堂记录生成点评。老师可以按学科和场景选用模板，补充具体例子，修改后再发给家长。",
     },
     {
       t: "作业跟进",
-      d: "记录作业内容与完成情况，布置、检查、复习对应到具体课次，未完成的作业可以查到。",
+      d: "把画图、订正和课后练习拆成独立任务。检查时逐项确认，未完成的作业仍能追溯到布置它的那节课。",
     },
     {
       t: "家长反馈",
@@ -90,12 +92,113 @@ const xueqiao = {
   ],
 };
 
-function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
+function ProductDemo({ education = false }: { education?: boolean }) {
+  const caps = education ? xueqiao.caps : monitus.caps;
+  const container = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const locked = useRef(false);
+  const lastStepAt = useRef(0);
+  const accum = useRef(0);
+  const selectPage = (index: number) => {
+    activeRef.current = index;
+    setActive(index);
+  };
+
+  // 滑动步进：滑到演示区先停住对齐，之后每次滑动只推进演示一步，
+  // 页面整体不动；走完最后一步再滑才放行页面滚动（反向同理）。
+  useEffect(() => {
+    const root = container.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const COOLDOWN = 520; // 一次滑动只走一步，惯性滚动被吞掉
+    const THRESHOLD = 24; // 很小的滑动也能触发一步
+    const inZone = () => {
+      const r = root.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.38;
+    };
+    const canStep = (dir: number) =>
+      dir > 0 ? activeRef.current < caps.length - 1 : activeRef.current > 0;
+    const step = (dir: number) => {
+      const now = performance.now();
+      if (now - lastStepAt.current < COOLDOWN) return;
+      lastStepAt.current = now;
+      accum.current = 0;
+      selectPage(activeRef.current + dir);
+    };
+    const engage = () => {
+      locked.current = true;
+      accum.current = 0;
+      lastStepAt.current = performance.now(); // 第一下只停住，不推进
+      const top = window.scrollY + root.getBoundingClientRect().top - 88;
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+    const handle = (delta: number, prevent: () => void) => {
+      if (!inZone()) { locked.current = false; return; }
+      const dir = Math.sign(delta);
+      if (!dir) return;
+      if (!locked.current) {
+        if (!canStep(dir)) return;
+        prevent();
+        engage();
+        return;
+      }
+      if (!canStep(dir)) { locked.current = false; return; } // 演示结束，放行
+      prevent();
+      accum.current += delta;
+      if (Math.abs(accum.current) >= THRESHOLD) step(dir);
+    };
+    const onWheel = (e: WheelEvent) => handle(e.deltaY, () => e.preventDefault());
+    let touchY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY === null) return;
+      const y = e.touches[0].clientY;
+      const delta = touchY - y;
+      handle(delta * 2, () => e.preventDefault());
+      if (locked.current) touchY = y;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (!locked.current) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown") handle(60, () => e.preventDefault());
+      if (e.key === "ArrowUp" || e.key === "PageUp") handle(-60, () => e.preventDefault());
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [caps.length]);
+
+  return (
+    <div className="product-demo" data-education={education} ref={container}>
+      <div className={education ? "demo-view lg:order-last" : "demo-view"}>
+        {education ? (
+          <StudyPhone active={active} select={selectPage} />
+        ) : <TerminalDemo active={active} />}
+        <div className="demo-progress" aria-hidden="true">
+          <span>0{active + 1} / 06</span>
+          <span>{caps[active].t}</span>
+          <div><i style={{ width: ((active + 1) / caps.length) * 100 + "%" }} /></div>
+        </div>
+      </div>
+      <CapabilityRows caps={caps} active={active} />
+    </div>
+  );
+}
+
+function CapabilityRows({ caps, active }: { active: number; caps: { t: string; d: string }[] }) {
   return (
     <ul>
       {caps.map((c, i) => (
         <li
           key={c.t}
+          data-active={active === i}
           className="row-item group border-t border-line py-6 last:border-b"
         >
           <div className="flex items-baseline gap-6">
@@ -106,7 +209,7 @@ function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
               <h4 className="font-serifcn text-[17px] font-semibold tracking-wide text-fg">
                 {c.t}
               </h4>
-              <p className="mt-1.5 max-w-[54ch] text-[13.5px] leading-[1.9] text-mute">
+              <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.9] text-mute">
                 {c.d}
               </p>
             </div>
@@ -157,63 +260,38 @@ export default function Chapters() {
     <section id="products" aria-label="产品线" className="relative">
       <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
         {/* ——— Monitus ——— */}
-        <div className="section-fade pb-32 lg:pb-44">
-          <ChapterHeader
-            marker={monitus.marker}
-            field={monitus.field}
-            ghost={monitus.ghost}
-            title={
-              <h3 className="font-serif text-[clamp(3.4rem,8vw,7rem)] italic leading-[0.95] text-fg">
-                Monitus
-              </h3>
-            }
-            subtitle="软件供应链安全检测工具"
-          />
-
-          <div className="mt-7 flex items-start gap-x-4 font-mono text-[11.5px] tracking-[0.22em] text-dim">
-            <span className="mt-[2px] shrink-0 border-l border-line-strong pl-3">
-              MIT LICENSE
-            </span>
-            <p className="max-w-[58ch] font-sans text-[13px] leading-[1.95] tracking-normal text-mute">
-              Monitus 以 MIT 协议开源：自由使用、修改和商用，保留版权与许可声明即可。
-            </p>
-          </div>
-
-          <TerminalDemo />
-
-          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
-              <p className="text-[14.5px] leading-[2.05] text-mute">
-                {monitus.desc}
-              </p>
-              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
-                {monitus.langs.map((l) => (
-                  <div
-                    key={l}
-                    className="flex items-center gap-2.5 border-b border-line py-1"
-                  >
-                    <LangIcons lang={l} />
-                    <span>{l}</span>
-                  </div>
-                ))}
+        <div id="monitus" className="section-fade product-chapter pb-32 lg:pb-44">
+          <div className="monitus-cover">
+            <div className="monitus-copy">
+              <div className="monitus-label font-mono">
+                <span className="text-accent-soft">02 · A</span><i aria-hidden /><span>产品介绍</span>
               </div>
-              <a
-                href="https://github.com/xamyinfo/monitus"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost mt-10"
-              >
-                GITHUB <span aria-hidden>↗</span>
-              </a>
+              <h3 className="monitus-title font-serif italic">Monitus</h3>
+              <p className="monitus-subtitle font-serifcn">墨鉴 · 开源软件供应链安全检测工具</p>
+              <p className="monitus-description">发布前，厘清项目中的每一层依赖。墨鉴从项目清单和锁文件中读取依赖关系，识别已知漏洞，提示许可证风险，并生成可供开发、构建和交付使用的报告。</p>
+              <div className="monitus-actions">
+                <a href="https://github.com/xamyinfo/monitus" target="_blank" rel="noreferrer" className="btn btn-primary">查看开源项目</a>
+              </div>
+              <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
             </div>
-            <div className="lg:w-[62%]">
-              <CapabilityRows caps={monitus.caps} />
+            <div className="monitus-art">
+              <span aria-hidden="true" className="monitus-number text-outline font-serif italic">01</span>
+              <MonitusVisual />
+            </div>
+            <div className="monitus-languages language-strip">
+              <span className="monitus-language-label">支持语言</span>
+              {monitus.langs.map(l => <div key={l}><LangIcons lang={l}/><span>{l}</span></div>)}
             </div>
           </div>
+          <div className="demo-caption">
+            <h4>一次扫描，六项检查与交付能力</h4>
+            <p>下方为命令行输出示例。<span className="hidden lg:inline">滚动查看各项能力，蓝色高亮标出对应的输出。</span></p>
+          </div>
+          <ProductDemo />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
-        <div className="section-fade pb-32 lg:pb-44">
+        <div id="xueqiao" className="section-fade product-chapter pb-32 lg:pb-44">
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}
@@ -223,51 +301,51 @@ export default function Chapters() {
                 学桥
               </h3>
             }
-            subtitle="家教辅助微信小程序"
+            subtitle="家教辅助微信小程序 · 从课堂记录到家长反馈"
           />
 
-          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
-            <div className="lg:order-1 lg:w-[62%]">
-              <CapabilityRows caps={xueqiao.caps} />
-            </div>
-            <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
+          <div className="product-intro">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
-              <div className="mt-9">
-                <div className="flex items-baseline justify-between border-b border-line-strong pb-3 font-mono text-[11px] tracking-[0.26em] text-dim">
+              <div className="role-list">
+                <div className="mb-4 flex items-baseline justify-between font-mono text-[11px] tracking-[0.26em] text-dim">
                   <span>使用角色 —</span>
                   <span className="text-accent-soft">
                     {String(xueqiao.roles.length).padStart(2, "0")}
                   </span>
                 </div>
-                <ul>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {xueqiao.roles.map((r, i) => (
-                    <li key={r.name} className="group border-b border-line">
-                      <div className="flex items-baseline gap-4 py-4">
-                        <span className="w-5 shrink-0 font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
+                    <li
+                      key={r.name}
+                      className="group rounded-xl bg-surface/35 p-4 transition-colors duration-300 hover:bg-surface/65"
+                    >
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-mono text-[11px] tracking-[0.1em] text-dim transition-colors duration-300 group-hover:text-accent-soft">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline justify-between gap-3">
-                            <span className="font-serifcn text-[16px] font-semibold tracking-wide text-fg">
-                              {r.name}
-                            </span>
-                          </div>
-                          <p className="mt-1 text-[12.5px] leading-[1.8] text-mute">
-                            {r.d}
-                          </p>
-                        </div>
+                        <span className="font-serifcn text-[15.5px] font-semibold tracking-wide text-fg">
+                          {r.name}
+                        </span>
                       </div>
+                      <p className="mt-1.5 text-[12.5px] leading-[1.75] text-mute">
+                        {r.d}
+                      </p>
                     </li>
                   ))}
                 </ul>
               </div>
-              <p className="mt-10 font-mono text-[12px] tracking-[0.2em] text-dim">
+              <p className="font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
-            </div>
           </div>
+          <div className="demo-caption">
+            <h4>跟着小旸上一节数学课</h4>
+            <p>在「点评」切换语气，到「作业」勾选最后一道练习，再打开「反馈」，看看家长会收到怎样的课后小结。</p>
+          </div>
+          <ProductDemo education />
+          <Experience education />
         </div>
       </div>
     </section>

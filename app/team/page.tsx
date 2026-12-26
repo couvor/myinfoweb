@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { team } from "@/data/team";
-import ThemeToggle from "@/components/theme-toggle";
+import Navbar from "@/components/navbar";
 import TeamMember from "@/components/team-member";
 import Footer from "@/components/footer";
 
@@ -14,41 +13,9 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-        <nav
-          aria-label="团队页导航"
-          className="glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
-        >
-          <Link
-            href="/"
-            className="group relative z-10 flex items-baseline gap-3"
-            aria-label="明旸信息 — 返回首页"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-icon.svg?v=2"
-              alt=""
-              width={30}
-              height={25}
-              className="translate-y-[3px] transition-transform duration-700 ease-out group-hover:rotate-[10deg]"
-            />
-            <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
-              明旸信息
-            </span>
-            <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
-              MINGYANGINFO
-            </span>
-          </Link>
-          <div className="relative z-10 flex items-center gap-2">
-            <Link href="/" className="ui-pill-btn">
-              返回 <span aria-hidden>↩</span>
-            </Link>
-            <ThemeToggle />
-          </div>
-        </nav>
-      </header>
+      <Navbar current="/team" />
 
-      <main className="relative">
+      <main className="relative overflow-x-clip">
         {/* 氛围：单个 accent 光斑 + 渐隐精细网格（与成员页同族） */}
         <div
           aria-hidden
@@ -73,6 +40,10 @@ export default function TeamPage() {
           </h1>
           <p className="rise rise-3 mt-5 font-serifcn text-[22px] font-semibold tracking-wide text-accent-soft">
             西安明旸信息技术有限公司 · 创始成员
+          </p>
+
+          <p className="rise rise-3 mt-6 max-w-2xl leading-8 text-mute">
+            从开发者提交代码到老师写下课后点评，我们关注工具在日常工作中怎样被使用。团队成员分工涵盖产品、研发、技术顾问和经营管理，共同推进墨鉴与学桥两条产品线。
           </p>
 
           {/* 成员卡：悬停浮出简介浮窗，点击进入个人主页 */}

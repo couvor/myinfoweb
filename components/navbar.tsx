@@ -14,7 +14,7 @@ const links = [
 // 登录页地址：腾讯云服务器上的认证服务
 const LOGIN_URL = "https://x.mingyanginfo.com";
 
-export default function Navbar() {
+export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/team" }) {
   const [open, setOpen] = useState(false);
   const glassRef = useRef<HTMLElement>(null);
 
@@ -25,6 +25,24 @@ export default function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const sync = () => { const el = glassRef.current; if (!el) return; const on = el.classList.contains("is-scrolled"); el.classList.toggle("is-scrolled", on ? window.scrollY > 10 : window.scrollY > 64); };
+    const reset = () => setOpen(false);
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") reset();
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    desktop.addEventListener("change", reset);
+    window.addEventListener("keydown", escape);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      desktop.removeEventListener("change", reset);
+      window.removeEventListener("keydown", escape);
+    };
+  }, []);
+
   // 液态玻璃：高光跟随指针
   const handleMove = (e: React.MouseEvent) => {
     const el = glassRef.current;
@@ -34,18 +52,19 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4${current === "/" ? " nav-home" : ""}`}>
       <nav
         ref={glassRef}
         onMouseMove={handleMove}
         onMouseLeave={() => glassRef.current?.style.setProperty("--mx", "50%")}
         aria-label="主导航"
-        className="glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
+        className="site-glass glass mx-auto flex h-14 max-w-[1360px] items-center justify-between rounded-2xl px-4 sm:px-6"
       >
         <a
-          href="#top"
+          href={current === "/" ? "#top" : "/"}
+          onClick={() => setOpen(false)}
           className="group relative z-10 flex items-baseline gap-3"
-          aria-label="明旸信息 — 返回顶部"
+          aria-label={current === "/" ? "明旸信息 — 返回顶部" : "明旸信息 — 返回首页"}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -63,13 +82,15 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="relative z-10 hidden items-center gap-9 md:flex">
+        <div className="relative z-10 hidden items-center gap-6 lg:flex">
+          {current !== "/" && <a href="/" className="ui-pill-btn home-return">返回主站</a>}
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
+              aria-current={current === l.href ? "page" : undefined}
               {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="link-slide font-mono text-[12px] tracking-[0.2em] text-mute transition-colors duration-300 hover:text-fg"
+              className="link-slide text-[14px] font-medium tracking-[0.06em] text-mute transition-colors duration-300 hover:text-fg"
             >
               {l.cn}
             </a>
@@ -96,7 +117,8 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="relative z-10 flex items-center gap-2 md:hidden">
+        <div className="relative z-10 flex items-center gap-2 lg:hidden">
+          {current !== "/" && <a href="/" className="ui-pill-btn home-return">返回主站</a>}
           <ThemeToggle />
           <button
             type="button"
@@ -121,25 +143,27 @@ export default function Navbar() {
 
       {/* 移动端全屏菜单 */}
       <div
-        className={`fixed inset-x-3 bottom-3 top-[76px] rounded-2xl border border-line bg-bg transition-opacity duration-500 sm:inset-x-5 md:hidden ${
+        inert={!open}
+        className={`fixed overflow-y-auto inset-x-3 bottom-3 top-[76px] rounded-2xl border border-line bg-bg transition-opacity duration-500 sm:inset-x-5 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
         <nav
           aria-label="移动端导航"
-          className="flex h-full flex-col justify-center px-8"
+          className="flex min-h-full flex-col justify-center px-7 py-6"
         >
           {links.map((l, i) => (
             <a
               key={l.href}
-              href={l.href}
+              href={l.href === "#contact" && current !== "/" ? "/#contact" : l.href}
+              aria-current={current === l.href ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={`group flex items-baseline gap-4 border-b border-line py-6 transition-all duration-700 ease-out ${
+              className={`group flex items-baseline gap-4 border-b border-line py-4 transition-all duration-700 ease-out ${
                 open ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
               }`}
               style={{ transitionDelay: `${80 + i * 70}ms` }}
             >
-              <span className="font-serifcn text-4xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
+              <span className="font-serifcn text-3xl font-semibold text-fg transition-colors group-hover:text-accent-soft">
                 {l.cn}
               </span>
             </a>

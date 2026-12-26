@@ -117,7 +117,7 @@ export default function ContactDetails() {
       </div>
 
       <p className="contact-details-intro">
-        产品合作、技术交流，或者任何具体问题，留言给我们。
+        想把墨鉴接入构建流程，可以告诉我们项目语言和现有工具。想交流学桥的使用体验，欢迎描述一次备课、批改或家长沟通中遇到的具体问题。
       </p>
 
       <div className="contact-details-primary">

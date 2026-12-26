@@ -4,27 +4,30 @@ import Link from "next/link";
 import type { TeamPerson } from "@/data/team";
 
 export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
-  // 浮窗位置：移动端在姓名上方弹出（左右对齐随 2 列网格）；
-  // 电脑端固定向左展开，覆盖左侧简介段落区域
   const mobileAlign = i % 2 === 0 ? "left-0" : "right-0";
+  const desktopAlign = [
+    "md:left-0 md:right-auto",
+    "md:left-1/2 md:right-auto md:-translate-x-1/2",
+    "md:left-auto md:right-0",
+  ][i % 3];
   return (
     <div className="group/p relative">
       <Link
         href={`/${p.slug}`}
         aria-describedby={`person-tip-${i}`}
-        className="cursor-pointer text-left"
+        className="member-link block cursor-pointer text-left"
       >
         <span className="name-hover block font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover/p:text-accent-soft">
           {p.name}
         </span>
-        <span className="mt-1.5 block font-mono text-[11.5px] tracking-[0.14em] text-dim transition-colors duration-300 group-hover/p:text-mute">
+        <span className="mt-1.5 block font-mono text-[13px] tracking-[0.06em] text-dim transition-colors duration-300 group-hover/p:text-mute">
           {p.role}
         </span>
       </Link>
       <span
         role="tooltip"
         id={`person-tip-${i}`}
-        className={`pointer-events-none absolute z-30 w-[440px] max-w-[min(440px,calc(100vw-40px))] rounded-2xl border border-line bg-bg p-7 opacity-0 shadow-[0_28px_90px_rgb(0_0_0/0.34)] transition-all duration-300 ease-out group-hover/p:pointer-events-auto group-hover/p:opacity-100 group-hover/p:translate-y-0 group-focus-within/p:pointer-events-auto group-focus-within/p:opacity-100 group-focus-within/p:translate-y-0 ${mobileAlign} translate-y-2.5 bottom-[calc(100%+16px)] md:bottom-auto md:left-auto md:right-[calc(100%+24px)] md:top-0`}
+        className={`pointer-events-none absolute z-30 w-[440px] max-w-[min(440px,calc(100vw-40px))] rounded-2xl border border-line bg-bg p-7 opacity-0 shadow-[0_28px_90px_rgb(0_0_0/0.34)] transition-all duration-300 ease-out group-hover/p:pointer-events-auto group-hover/p:opacity-100 group-hover/p:translate-y-0 group-focus-within/p:pointer-events-auto group-focus-within/p:opacity-100 group-focus-within/p:translate-y-0 ${mobileAlign} translate-y-2.5 bottom-[calc(100%+16px)] ${desktopAlign}`}
       >
         <span className="flex items-center gap-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}

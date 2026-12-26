@@ -5,6 +5,8 @@ import Link from "next/link";
 import { blogCategories, type BlogPost } from "@/data/blog";
 
 export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
   const [activeCategory, setActiveCategory] = useState("全部");
 
   const editorPick = posts.find((p) => p.editorPick) ?? posts[0];
@@ -12,10 +14,10 @@ export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
     (p) => p.featured && p.slug !== editorPick?.slug
   );
 
-  const filtered =
-    activeCategory === "全部"
-      ? posts
-      : posts.filter((p) => p.category === activeCategory);
+  const filtered = posts.filter(p =>
+    (activeCategory === "全部" || activeCategory === p.category) &&
+    [p.title, p.author, p.summary, ...p.tags, ...p.sections.map(s => s.heading)].join(" ").toLowerCase().includes(term)
+  );
 
   return (
     <div className="mt-12 space-y-16">
@@ -99,6 +101,10 @@ export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
 
       {/* 3. 全部文章与分类筛选 */}
       <section aria-label="全部文章">
+        <div className="journal-search">
+          <input type="search" aria-label="搜索技术文章" placeholder="搜索标题、作者或技术关键词" value={query} onChange={e=>setQuery(e.target.value)}/>
+          <small aria-live="polite">{filtered.length} 篇文章</small>
+        </div>
         <div
           role="tablist"
           aria-label="文章分类"
@@ -125,7 +131,8 @@ export default function TechBlogList({ posts }: { posts: BlogPost[] }) {
           })}
         </div>
 
-        <div className="divide-y divide-line border-b border-line">
+        {!filtered.length && <button className="btn btn-ghost mt-8" onClick={()=>{setQuery("");setActiveCategory("全部")}}>没有匹配文章，查看全部 →</button>}
+        <div className="journal-results divide-y divide-line border-b border-line" key={activeCategory+term}>
           {filtered.map((post, idx) => (
             <Link
               key={post.slug}

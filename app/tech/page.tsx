@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { blogPosts } from "@/data/blog";
-import SubpageNavbar from "@/components/subpage-navbar";
+import Navbar from "@/components/navbar";
 import TechBlogList from "@/components/tech-blog-list";
 import Footer from "@/components/footer";
 
@@ -66,13 +66,9 @@ export default function TechPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <SubpageNavbar
-        backHref="/"
-        backLabel="返回"
-        ariaLabel="明旸技术导航"
-      />
+      <Navbar current="/tech" />
 
-      <main className="relative bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
+      <main className="relative tech-journal overflow-x-clip bg-white transition-colors duration-500 dark:bg-[#0a0a0c]">
         <div
           aria-hidden
           className="ambient parallax right-[-12vw] top-[-14%] h-[56vh] w-[62vw] bg-accent opacity-[0.08]"
@@ -103,6 +99,9 @@ export default function TechPage() {
           </div>
 
           <div className="rise rise-4">
+            <p className="mt-8 max-w-2xl leading-8 text-mute">
+              我们在这里记录工程决策背后的取舍。如何把不同语言的依赖文件整理成一张图？模型服务变慢时，网关该怎样切换？怎样把课堂上的一次错误写成可验证的复习任务？从一个具体问题出发，看看我们怎样拆解它。
+            </p>
             <TechBlogList posts={blogPosts} />
           </div>
         </div>
