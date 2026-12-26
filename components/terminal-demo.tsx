@@ -38,6 +38,45 @@ const outputGroups = [5, 0, 0, 1, 2, 3, 4];
 
 export default function TerminalDemo({ active }: { active: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Keep the static report readable without JS. Replay only on a fresh
+  // entrance to step one, never while the reader is navigating the report.
+  const firstVisit = useRef(true);
+  const shell = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = shell.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (active !== 0) { firstVisit.current = false; return; }
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let observer: IntersectionObserver | undefined;
+    const sync = () => {
+      observer?.disconnect();
+      delete el.dataset.boot;
+      if (reduced.matches) return;
+      // Returning to step one with the terminal already in view is a step
+      // change. Leave the full output in place until the next entrance.
+      const box = el.getBoundingClientRect();
+      if (firstVisit.current || box.top >= window.innerHeight || box.bottom <= 0) el.dataset.boot = "waiting";
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            el.dataset.boot = "waiting";
+          } else if (entry.intersectionRatio >= .4 && el.dataset.boot === "waiting") {
+            firstVisit.current = false;
+            el.dataset.boot = "playing";
+          }
+        }
+      }, { threshold: [0, .4] });
+      observer.observe(el);
+    };
+    sync();
+    reduced.addEventListener("change", sync);
+    return () => {
+      observer?.disconnect();
+      reduced.removeEventListener("change", sync);
+      delete el.dataset.boot;
+    };
+  }, [active]);
+
   // The pinned step owns the report. Align the highlight before the next paint.
   useLayoutEffect(() => {
     const body = ref.current;
@@ -50,7 +89,7 @@ export default function TerminalDemo({ active }: { active: number }) {
   }, [active]);
 
   return (
-    <div className="terminal mt-10" aria-label="Monitus scg scan 命令行输出示意">
+    <div ref={shell} className="terminal mt-10" aria-label="Monitus scg scan 命令行输出示意">
       <div className="terminal-bar">
         <span className="terminal-dot terminal-dot-r" aria-hidden />
         <span className="terminal-dot terminal-dot-y" aria-hidden />
@@ -60,14 +99,14 @@ export default function TerminalDemo({ active }: { active: number }) {
       <div ref={ref} className="terminal-body scene-panel-scroll">
         <p className="terminal-line">
           <span className="t-prompt">$</span>{" "}
-          <span className="t-cmd">{CMD}</span>
+          <span className="t-cmd"><span>{CMD}</span><i aria-hidden="true" /></span>
         </p>
         {LINES.map((segments, i) => (
-          <p key={i} data-highlight={outputGroups[i] === active} className="terminal-line">
+          <p key={i} data-highlight={outputGroups[i] === active} className="terminal-line" style={{ animationDelay: `${1340 + i * 145}ms` }}>
             {segments.map((seg, j) => <span key={j} className={seg.cls}>{seg.text}</span>)}
           </p>
         ))}
-        <p className="terminal-line"><span className="t-prompt">$</span></p>
+        <p className="terminal-line" style={{ animationDelay: "2355ms" }}><span className="t-prompt">$</span></p>
       </div>
     </div>
   );

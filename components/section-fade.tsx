@@ -27,30 +27,30 @@ export default function SectionFade() {
         : el.classList.contains("lab-demo") ? ".release-canvas"
         : ":scope > .product-intro") ?? el,
     ]));
+    // Stop polling entire chapters on every frame once their reveals finish.
+    const visibility = typeof IntersectionObserver === "undefined" ? null :
+      new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.classList.toggle("art-paused", !entry.isIntersecting);
+      });
+    sections.forEach(el => visibility?.observe(el));
     let frame = 0;
     const refresh = () => {
       frame = 0;
       const middle = window.innerHeight / 2;
-      // Use actual viewport pixels (observer percentage margins are width-based).
-      // A panel that has already been passed is revealed on backscroll too.
-      for (const el of pendingFrames) {
-        if (el.getBoundingClientRect().top > middle) continue;
+      // Read layout before writing classes. Keep the original midpoint trigger.
+      const ready = Array.from(pendingFrames).filter(el => el.getBoundingClientRect().top <= middle);
+      const entered = Array.from(pendingSections).filter(([, trigger]) => trigger.getBoundingClientRect().top <= middle);
+      for (const el of ready) {
         el.classList.add("frame-in");
         pendingFrames.delete(el);
       }
-      for (const [section, trigger] of pendingSections) {
-        if (trigger.getBoundingClientRect().top > middle) continue;
+      for (const [section] of entered) {
         section.classList.add("is-in");
         pendingSections.delete(section);
       }
-      // Pause continuous artwork when offscreen, while preserving reveal state.
-      for (const el of sections) {
-        const rect = el.getBoundingClientRect();
-        el.classList.toggle("art-paused", rect.bottom <= 0 || rect.top >= window.innerHeight);
-      }
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(refresh);
+      if (!frame && (pendingFrames.size || pendingSections.size)) frame = requestAnimationFrame(refresh);
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -58,6 +58,7 @@ export default function SectionFade() {
     resize?.observe(document.body);
     refresh();
     return () => {
+      visibility?.disconnect();
       resize?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);

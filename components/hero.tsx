@@ -209,12 +209,12 @@ export default function Hero() {
     const motion = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
     const move = (event: PointerEvent) => {
       if (!motion.matches) return;
-      orbit.style.marginRight = `${(0.5 - event.clientX / window.innerWidth) * 32}px`;
-      orbit.style.marginTop = `${(event.clientY / window.innerHeight - 0.5) * 32}px`;
+      const x = (event.clientX / window.innerWidth - .5) * 32;
+      const y = (event.clientY / window.innerHeight - .5) * 32;
+      orbit.style.translate = `${x}px calc(-50% + ${y}px)`;
     };
     const reset = () => {
-      orbit.style.marginRight = "";
-      orbit.style.marginTop = "";
+      orbit.style.translate = "";
     };
     hero.addEventListener("pointermove", move);
     hero.addEventListener("pointerleave", reset);
