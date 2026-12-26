@@ -2149,8 +2149,6 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
 :root.dark :is(.tech-article,.tech-journal) { background-color: #0a0a0c; }
 :root:not(.dark) :is(.tech-article,.tech-journal) { background-color: #fff; }
 .orbit-lace { transform-origin: 305px 335px; opacity: .24; stroke-width: .85; }
-.hero-index a { white-space: nowrap; padding-block: 10px; }
-.hero-index a:hover { color: var(--accent-soft); }
 .questions,.workshop {
   width: min(100% - 96px, 1224px); margin-inline: auto; scroll-margin-top: 94px;
 }
@@ -2249,15 +2247,12 @@ nav [aria-current="page"], nav [aria-current="page"] > span { color: var(--accen
   .release-path b {font-size:16px;}
   .release-path small,.release-path code {font-size:12px;letter-spacing:0;}
   .release-path > div:not(:last-child)::after {width:2px;height:28px;left:50%;top:100%;background:linear-gradient(#4374bb,#fff,#4374bb);background-size:100% 200%;}
-  .hero-index {gap:12px;font-size:11px;}
-  .hero-index>span {display:none;}
   .exhibition-popup[data-compact=true] {bottom:8px;}
 }
 @media(prefers-reduced-motion:no-preference) {
   .orbit-lace { animation:lace 48s linear infinite; }
   @keyframes lace { to {transform: rotate(180deg);} }
-  .hero-index a,.lab-link span,.questions summary span,.visual-field svg,.lab-tabs button,.reading-map a {transition:transform .55s var(--motion-out),color .35s,background-color .35s;}
-  .hero-index a:hover {transform:translateY(-4px);}
+  .lab-link span,.questions summary span,.visual-field svg,.lab-tabs button,.reading-map a {transition:transform .55s var(--motion-out),color .35s,background-color .35s;}
   .lab-link:hover span {transform:translate(4px,-4px) rotate(8deg);}
   .inline-lab.is-in .folio {animation:folio 5s ease-in-out infinite alternate;}
   @keyframes folio { from {transform:translateY(-5px);} to {transform:translateY(12px);} }
