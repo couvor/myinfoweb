@@ -99,44 +99,71 @@ function ProductDemo({ education = false }: { education?: boolean }) {
   const caps = education ? xueqiao.caps : monitus.caps;
   const container = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const lastRow = useRef(-1);
-  const manual = useRef(false);
+  const activeRef = useRef(0);
+  const engaged = useRef(false);
+  const accum = useRef(0);
   const selectPage = (index: number) => {
-    manual.current = true;
+    activeRef.current = index;
     setActive(index);
   };
 
   useEffect(() => {
     const root = container.current;
     if (!root) return;
-    const rows = Array.from(root.querySelectorAll(".row-item"));
-    const update = () => {
-      // 窄屏上手机和列表上下排列，保留手动选择。
-      if (education && !window.matchMedia("(min-width: 1024px) and (min-height: 740px)").matches) return;
-      const bounds = root.getBoundingClientRect();
-      // 访客手动选页后，离开演示区域再恢复滚动联动。
-      if (bounds.bottom < 0 || bounds.top > window.innerHeight) {
-        manual.current = false;
-        lastRow.current = -1;
-        return;
-      }
-      if (manual.current) return;
-      const mid = window.innerHeight * .5;
-      const i = rows.findIndex(row => row.getBoundingClientRect().bottom > mid);
-      const next = i < 0 ? rows.length - 1 : i;
-      if (lastRow.current !== next) {
-        lastRow.current = next;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const STEP = 160;
+    const inZone = () => {
+      const r = root.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.55 && r.bottom > window.innerHeight * 0.45;
+    };
+    const advance = (delta: number) => {
+      accum.current += delta;
+      while (Math.abs(accum.current) >= STEP) {
+        const dir = accum.current > 0 ? 1 : -1;
+        const next = Math.min(caps.length - 1, Math.max(0, activeRef.current + dir));
+        if (next === activeRef.current) { accum.current = 0; return false; }
+        activeRef.current = next;
         setActive(next);
+        accum.current -= dir * STEP;
       }
+      return true;
     };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    const canStep = (dir: number) =>
+      dir > 0 ? activeRef.current < caps.length - 1 : activeRef.current > 0;
+    const onWheel = (e: WheelEvent) => {
+      if (!inZone()) { engaged.current = false; return; }
+      const dir = Math.sign(e.deltaY);
+      if (!dir || !canStep(dir)) { engaged.current = false; return; }
+      e.preventDefault();
+      if (!engaged.current) {
+        engaged.current = true;
+        accum.current = 0;
+        const top = window.scrollY + root.getBoundingClientRect().top - 96;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+      advance(e.deltaY);
+    };
+    let touchY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY === null || !inZone()) return;
+      const y = e.touches[0].clientY;
+      const delta = touchY - y;
+      const dir = Math.sign(delta);
+      if (!dir || !canStep(dir)) { touchY = y; return; }
+      e.preventDefault();
+      touchY = y;
+      advance(delta * 2.2);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
     };
-  }, [education]);
+  }, [caps.length]);
 
   return (
     <div className="product-demo" data-education={education} ref={container}>
