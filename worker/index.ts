@@ -1,5 +1,5 @@
-// Worker 脚本：处理 /api/contact —— 双重人机校验（进站 Turnstile + 提交时 reCAPTCHA），
-// 都通过后把留言写入 Workers 日志与 D1；其余未命中静态资产的请求透传给 ASSETS。
+// Worker 脚本：处理 /api/contact —— Turnstile 优先，reCAPTCHA 为独立兜底。
+// 验证当前提供的唯一 token 通过后写入 D1，其余请求透传给 ASSETS。
 // 静态资产请求默认不经过本脚本，只有 /api/* 这类未命中路径会进来。
 
 interface Env {
@@ -16,6 +16,7 @@ interface Env {
 interface VerifyResult {
   success: boolean;
   hostname?: string;
+  action?: string;
   "error-codes"?: string[];
 }
 
@@ -49,105 +50,105 @@ async function verifyToken(
       method: "POST",
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: params,
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) return null;
-    return (await res.json()) as VerifyResult;
+    const result = await res.json() as VerifyResult | null;
+    return result && typeof result.success === "boolean" ? result : null;
   } catch {
     return null;
   }
 }
 
-const hostnameAllowed = (host: string) =>
-  ALLOWED_HOSTNAMES.includes(host) || host.endsWith(".workers.dev");
+const hostnameAllowed = (host: string, requestHost: string) =>
+  host === requestHost && (
+    ALLOWED_HOSTNAMES.includes(host) || host.endsWith(".workers.dev")
+  );
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === "/api/contact" && request.method === "POST") {
-      return handleContact(request, env);
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+      return handleContact(request, env, url.hostname);
     }
     return env.ASSETS.fetch(request);
   },
 };
 
-async function handleContact(request: Request, env: Env): Promise<Response> {
+async function handleContact(request: Request, env: Env, requestHost: string): Promise<Response> {
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return json({ ok: false, error: "invalid_body" }, 400);
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return json({ ok: false, error: "invalid_body" }, 400);
   }
 
-  const name = str(body.name).slice(0, 80);
-  const email = str(body.email).slice(0, 200);
-  const message = str(body.message).slice(0, 5000);
+  const name = str(body.name);
+  const email = str(body.email);
+  const message = str(body.message);
   const turnstileToken = str(body.turnstileToken);
   const recaptchaToken = str(body.recaptchaToken);
   if (!email || !message) return json({ ok: false, error: "missing_fields" }, 400);
-  if (!turnstileToken || !recaptchaToken) return json({ ok: false, error: "captcha_missing" }, 403);
+  if (name.length > 80 || email.length > 200 || message.length > 5000) {
+    return json({ ok: false, error: "invalid_body" }, 400);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ ok: false, error: "invalid_email" }, 400);
+  }
+  if (!turnstileToken && !recaptchaToken) return json({ ok: false, error: "captcha_missing" }, 403);
+  if (turnstileToken && recaptchaToken) return json({ ok: false, error: "invalid_body" }, 400);
+  if (turnstileToken.length > 2048 || recaptchaToken.length > 8192) {
+    return json({ ok: false, error: "invalid_body" }, 400);
+  }
 
   const ip = request.headers.get("cf-connecting-ip");
   const userAgent = request.headers.get("user-agent");
+  const provider = turnstileToken ? "turnstile" : "recaptcha";
+  const secret = provider === "turnstile" ? env.TURNSTILE_SECRET_KEY : env.RECAPTCHA_SECRET_KEY;
+  if (!secret) {
+    console.error(JSON.stringify({ event: "contact_verifier_unconfigured", provider }));
+    return json({ ok: false, error: "server_config" }, 503);
+  }
 
-  // 第一道：进站时签发的 Turnstile token
-  const ts = await verifyToken(
-    TURNSTILE_VERIFY_URL,
-    env.TURNSTILE_SECRET_KEY ?? "",
-    turnstileToken,
+  // 前端只会渲染其中一种验证组件。验证当前 provider，而不是要求同时提供两种 token。
+  const result = await verifyToken(
+    provider === "turnstile" ? TURNSTILE_VERIFY_URL : RECAPTCHA_VERIFY_URL,
+    secret,
+    turnstileToken || recaptchaToken,
     ip,
   );
-  if (!ts) return json({ ok: false, error: "verify_unavailable" }, 502);
-  if (!ts.success) {
-    console.log(JSON.stringify({ event: "turnstile_rejected", codes: ts["error-codes"] ?? [] }));
-    const code = ts["error-codes"]?.[0];
-    return json(
-      { ok: false, error: code === "invalid-input-secret" ? "server_config" : "turnstile_failed" },
-      403,
-    );
+  if (!result) return json({ ok: false, error: "verify_unavailable" }, 502);
+  if (!result.success) {
+    const codes = Array.isArray(result["error-codes"]) ? result["error-codes"] : [];
+    console.warn(JSON.stringify({ event: "contact_verification_rejected", provider, codes }));
+    if (codes.includes("invalid-input-secret") || codes.includes("missing-input-secret")) {
+      return json({ ok: false, error: "server_config" }, 503);
+    }
+    if (codes.includes("internal-error")) return json({ ok: false, error: "verify_unavailable" }, 502);
+    return json({ ok: false, error: provider + "_failed" }, 403);
   }
-  if (!hostnameAllowed(ts.hostname ?? "")) {
-    return json({ ok: false, error: "turnstile_failed" }, 403);
-  }
-
-  // 第二道：提交时勾选的 reCAPTCHA v2 token（单次有效，verify 即消耗）
-  const rc = await verifyToken(
-    RECAPTCHA_VERIFY_URL,
-    env.RECAPTCHA_SECRET_KEY ?? "",
-    recaptchaToken,
-    ip,
-  );
-  if (!rc) return json({ ok: false, error: "verify_unavailable" }, 502);
-  if (!rc.success) {
-    console.log(JSON.stringify({ event: "recaptcha_rejected", codes: rc["error-codes"] ?? [] }));
-    const code = rc["error-codes"]?.[0];
-    return json(
-      { ok: false, error: code === "invalid-input-secret" ? "server_config" : "recaptcha_failed" },
-      403,
-    );
-  }
-  if (!hostnameAllowed(rc.hostname ?? "")) {
-    return json({ ok: false, error: "recaptcha_failed" }, 403);
+  if (!hostnameAllowed(result.hostname ?? "", requestHost) ||
+      (provider === "turnstile" && result.action !== "contact")) {
+    return json({ ok: false, error: provider + "_failed" }, 403);
   }
 
-  // 双写：Workers Logs（即时排查）+ D1 永久存储
-  console.log(
-    JSON.stringify({
-      event: "contact_submission",
-      at: new Date().toISOString(),
-      name: name || null,
-      email,
-      message,
-      ip: ip ?? null,
-      userAgent: userAgent ?? null,
-    }),
-  );
+  // 只有验证成功才允许写入 D1；日志中不记录留言明文和个人信息。
   try {
-    await env.MESSAGES_DB.prepare(
+    const stored = await env.MESSAGES_DB.prepare(
       "INSERT INTO messages (name, email, message, ip, user_agent) VALUES (?, ?, ?, ?, ?)",
     ).bind(name || null, email, message, ip, userAgent).run();
+    if (stored && typeof stored === "object" && "success" in stored && stored.success === false) {
+      throw new Error("D1 insert unsuccessful");
+    }
   } catch (e) {
     console.log(JSON.stringify({ event: "storage_failed", error: String(e).slice(0, 500) }));
     return json({ ok: false, error: "storage_failed" }, 503);
   }
+  console.log(JSON.stringify({ event: "contact_submission", provider }));
   return json({ ok: true });
 }

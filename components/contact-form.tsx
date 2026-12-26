@@ -11,18 +11,14 @@ const RECAPTCHA_SITE_KEY = "6Ldnk-EtAAAAANsujJQFeyQNSE4GfJb94eMpKF-q";
 const RECAPTCHA_SRC = "https://www.recaptcha.net/recaptcha/api.js?render=explicit&hl=zh-CN";
 
 type TurnstileApi = {
-  ready: (cb: () => void) => void;
   render: (el: HTMLElement, opts: Record<string, unknown>) => string | undefined;
-  getResponse: (id?: string) => string;
   reset: (id?: string) => void;
   remove: (id?: string) => void;
-  execute: (id?: string) => void;
 };
 
 type RecaptchaApi = {
   ready: (cb: () => void) => void;
   render: (el: HTMLElement, opts: Record<string, unknown>) => number;
-  getResponse: (id?: number) => string;
   reset: (id?: number) => void;
 };
 
@@ -33,16 +29,17 @@ declare global {
   }
 }
 
-type Status = "idle" | "verifying" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
 
 const MAX_MESSAGE_HEIGHT = 360;
 
 // siteverify 错误码 → 用户可读文案
 const errorText: Record<string, string> = {
   captcha_missing: "请先完成人机验证。",
-  turnstile_failed: "进站人机验证未通过，请刷新页面重试。",
+  turnstile_failed: "人机验证已失效，请重新验证后发送。",
   recaptcha_failed: "Google 人机验证未通过，请重新勾选后发送。",
   missing_fields: "请填写邮箱与留言内容。",
+  invalid_email: "请输入有效的邮箱地址。",
   invalid_body: "提交内容格式有误，请重试。",
   server_config: "服务端验证配置未生效，请通过邮件联系我们。",
   verify_unavailable: "验证服务暂时不可用，请稍后再试。",
@@ -52,243 +49,218 @@ const errorText: Record<string, string> = {
 export default function ContactForm() {
   const tsHolder = useRef<HTMLDivElement | null>(null);
   const tsWidgetId = useRef<string | undefined>(undefined);
-  const tsInteractive = useRef(false);
-  const tsTokenRef = useRef("");
-  const fallbackRef = useRef(false);
-  const tsResolve = useRef<((token: string) => void) | null>(null);
-  const tsReject = useRef<((e: Error) => void) | null>(null);
-
   const rcHolder = useRef<HTMLDivElement | null>(null);
   const rcWidgetId = useRef<number | undefined>(undefined);
-  const rcTokenRef = useRef("");
+  const fallbackRef = useRef(false);
+  const tokenRef = useRef("");
+  const sendingRef = useRef(false);
 
-  const [tsReady, setTsReady] = useState(false);
-  const [rcReady, setRcReady] = useState(false);
-  const [tsToken, setTsToken] = useState("");
-  const [rcToken, setRcToken] = useState("");
+  const [token, setToken] = useState("");
   const [showRecaptcha, setShowRecaptcha] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState("");
   const [messageLength, setMessageLength] = useState(0);
+  const busy = status === "sending";
 
-  const busy = status === "verifying" || status === "sending";
+  const clearToken = useCallback(() => {
+    tokenRef.current = "";
+    setToken("");
+  }, []);
 
-  // —— Turnstile：进站即验证，token 常备常新 ——
-  const settleTsToken = (token?: string) => {
-    const resolve = tsResolve.current;
-    const reject = tsReject.current;
-    tsResolve.current = null;
-    tsReject.current = null;
-    if (token && resolve) resolve(token);
-    else if (!token && reject) reject(new Error("challenge"));
-  };
-
-  // 切换到 reCAPTCHA：同一时间只显示一个验证框，Turnstile 必须移除而不是与谷歌框并排
   const fallbackToRecaptcha = useCallback(() => {
-    if (fallbackRef.current || tsTokenRef.current) return;
+    if (fallbackRef.current) return;
     fallbackRef.current = true;
-    tsTokenRef.current = "";
-    setTsToken("");
-    if (tsWidgetId.current) {
-      try { window.turnstile?.remove(tsWidgetId.current); } catch { /* 已移除 */ }
-      tsWidgetId.current = undefined;
+    clearToken();
+    const id = tsWidgetId.current;
+    tsWidgetId.current = undefined;
+    if (id !== undefined) {
+      try { window.turnstile?.remove(id); } catch { /* widget 已失效 */ }
     }
     setShowRecaptcha(true);
-    setNote("Cloudflare 验证不可用，已切换到 Google 验证。");
-  }, []);
+    setNote("Cloudflare 验证不可用，请完成下方 Google 验证后发送。");
+  }, [clearToken]);
 
   const renderTurnstile = useCallback(() => {
-    if (!tsHolder.current || !window.turnstile || tsWidgetId.current) return;
-    const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-    tsWidgetId.current = window.turnstile.render(tsHolder.current, {
-      sitekey: TURNSTILE_SITE_KEY,
-      action: "contact",
-      theme,
-      appearance: "always",
-      "refresh-expired": "auto",
-      callback: (token: string) => {
-        tsTokenRef.current = token;
-        setTsToken(token);
-        settleTsToken(token);
-      },
-      "error-callback": () => {
-        settleTsToken();
-        fallbackToRecaptcha();
-      },
-      "timeout-callback": () => {
-        settleTsToken();
-        fallbackToRecaptcha();
-      },
-      "expired-callback": () => {
-        tsTokenRef.current = "";
-        setTsToken("");
-      },
-      "before-interactive-callback": () => {
-        tsInteractive.current = true;
-      },
-      "after-interactive-callback": () => {
-        tsInteractive.current = false;
-        setNote("");
-      },
-    });
-  }, [fallbackToRecaptcha]);
+    const holder = tsHolder.current;
+    if (fallbackRef.current || !holder || !window.turnstile?.render ||
+        tsWidgetId.current !== undefined) return;
+    const active = () => !fallbackRef.current && tsHolder.current === holder;
+    try {
+      const id = window.turnstile.render(holder, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: "contact",
+        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+        appearance: "always",
+        "refresh-expired": "auto",
+        callback: (value: string) => {
+          if (!active()) return;
+          tokenRef.current = value;
+          setToken(value);
+        },
+        "error-callback": () => {
+          if (active()) fallbackToRecaptcha();
+        },
+        "timeout-callback": () => {
+          if (active()) fallbackToRecaptcha();
+        },
+        "expired-callback": () => {
+          if (active()) clearToken();
+        },
+      });
+      if (active() && id !== undefined) tsWidgetId.current = id;
+      else if (id !== undefined) window.turnstile.remove(id);
+    } catch {
+      if (active()) fallbackToRecaptcha();
+    }
+  }, [clearToken, fallbackToRecaptcha]);
 
-  const attachTsHolder = useCallback(
-    (el: HTMLDivElement | null) => {
-      tsHolder.current = el;
-      if (!el) {
-        tsWidgetId.current = undefined;
-        return;
+  const attachTsHolder = useCallback((el: HTMLDivElement | null) => {
+    tsHolder.current = el;
+    if (el) {
+      renderTurnstile();
+    } else {
+      // 成功状态会卸载表单，清掉旧 widget，防止“再写一条”复用旧 token。
+      const id = tsWidgetId.current;
+      tsWidgetId.current = undefined;
+      if (id !== undefined) {
+        try { window.turnstile?.remove(id); } catch { /* 已移除 */ }
       }
-      if (window.turnstile) renderTurnstile();
-    },
-    [renderTurnstile],
-  );
+    }
+  }, [renderTurnstile]);
 
   useEffect(() => {
-    // Turnstile 脚本被拦/加载挂住时 error-callback 永远不会触发，10 秒无脚本就切谷歌
-    const t = setTimeout(() => {
-      if (!window.turnstile) fallbackToRecaptcha();
+    const timeout = window.setTimeout(() => {
+      if (tsHolder.current && tsWidgetId.current === undefined) fallbackToRecaptcha();
     }, 10000);
-    return () => clearTimeout(t);
+    return () => window.clearTimeout(timeout);
   }, [fallbackToRecaptcha]);
 
-  useEffect(() => {
-    // 不能用 turnstile.ready()：next/script 注入的 api.js 带 async 属性，ready() 会直接抛
-    // TurnstileError 炸掉整个应用；onReady 已保证脚本执行完毕，显式渲染直接调用即可
-    if (tsReady) renderTurnstile();
-  }, [tsReady, renderTurnstile]);
-
-  // —— reCAPTCHA v2 勾选框 ——
   const renderRecaptcha = useCallback(() => {
-    if (!rcHolder.current || !window.grecaptcha || rcWidgetId.current !== undefined) return;
-    const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
-    rcWidgetId.current = window.grecaptcha.render(rcHolder.current, {
-      sitekey: RECAPTCHA_SITE_KEY,
-      theme,
-      callback: (t: string) => { rcTokenRef.current = t; setRcToken(t); setNote(""); },
-      "expired-callback": () => {
-        rcTokenRef.current = "";
-        setRcToken("");
-        setNote("Google 验证已过期，请重新勾选。");
-      },
-      "error-callback": () => {
-        rcTokenRef.current = "";
-        setRcToken("");
-        setNote("Google 人机验证出错，请重试。");
-      },
-    });
-  }, []);
+    const holder = rcHolder.current;
+    if (!fallbackRef.current || !holder || !window.grecaptcha?.render ||
+        rcWidgetId.current !== undefined) return;
+    const active = () => fallbackRef.current && rcHolder.current === holder;
+    try {
+      rcWidgetId.current = window.grecaptcha.render(holder, {
+        sitekey: RECAPTCHA_SITE_KEY,
+        theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
+        callback: (value: string) => {
+          if (!active()) return;
+          tokenRef.current = value;
+          setToken(value);
+          setNote(previous => previous.startsWith("Cloudflare") ? "" : previous);
+        },
+        "expired-callback": () => {
+          if (!active()) return;
+          clearToken();
+          if (!sendingRef.current) setNote("Google 验证已过期，请重新勾选。");
+        },
+        "error-callback": () => {
+          if (!active()) return;
+          clearToken();
+          if (!sendingRef.current) setNote("Google 人机验证出错，请刷新页面或直接发邮件联系我们。");
+        },
+      });
+    } catch {
+      if (active()) setNote("Google 验证加载失败，请刷新页面或直接发邮件联系我们。");
+    }
+  }, [clearToken]);
 
-  const attachRcHolder = useCallback(
-    (el: HTMLDivElement | null) => {
-      rcHolder.current = el;
-      if (!el) {
-        rcWidgetId.current = undefined;
-        return;
-      }
-      if (window.grecaptcha) renderRecaptcha();
-    },
-    [renderRecaptcha],
-  );
+  const readyRecaptcha = useCallback(() => {
+    try { window.grecaptcha?.ready(renderRecaptcha); }
+    catch { setNote("Google 验证加载失败，请刷新页面或直接发邮件联系我们。"); }
+  }, [renderRecaptcha]);
+
+  const attachRcHolder = useCallback((el: HTMLDivElement | null) => {
+    rcHolder.current = el;
+    if (el) readyRecaptcha();
+    else rcWidgetId.current = undefined;
+  }, [readyRecaptcha]);
 
   useEffect(() => {
-    if (rcReady && showRecaptcha) window.grecaptcha?.ready(renderRecaptcha);
-  }, [rcReady, showRecaptcha, renderRecaptcha]);
+    if (!showRecaptcha) return;
+    const timeout = window.setTimeout(() => {
+      if (rcHolder.current && rcWidgetId.current === undefined) {
+        setNote("Google 验证加载超时，请刷新页面或直接发邮件联系我们。");
+      }
+    }, 10000);
+    return () => window.clearTimeout(timeout);
+  }, [showRecaptcha]);
 
-  const resetTurnstile = () => {
-    tsTokenRef.current = "";
-    setTsToken("");
-    if (tsWidgetId.current) window.turnstile?.reset(tsWidgetId.current);
-  };
-  const resetRecaptcha = () => {
-    rcTokenRef.current = "";
-    setRcToken("");
-    window.grecaptcha?.reset(rcWidgetId.current);
+  const resetVerification = (useRecaptcha: boolean) => {
+    clearToken();
+    try {
+      if (useRecaptcha && rcWidgetId.current !== undefined) {
+        window.grecaptcha?.reset(rcWidgetId.current);
+      } else if (!useRecaptcha && tsWidgetId.current !== undefined) {
+        window.turnstile?.reset(tsWidgetId.current);
+      }
+    } catch {
+      setNote("验证已失效，请刷新页面或直接发邮件联系我们。");
+    }
   };
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (busy) return;
+    if (sendingRef.current) return;
 
-    // 提交时以组件实时响应为准，避免状态闭包里拿到旧 token
-    const recaptchaToken =
-      rcTokenRef.current ||
-      rcToken ||
-      (rcWidgetId.current !== undefined
-        ? window.grecaptcha?.getResponse(rcWidgetId.current)
-        : "");
-    if (!recaptchaToken && !tsTokenRef.current && !tsToken) {
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setNote(!email || !message ? errorText.missing_fields : errorText.invalid_email);
+      return;
+    }
+
+    // token 一次性有效，始终以当前组件的最新回调为准，不读取旧状态或另一种验证码。
+    const value = tokenRef.current;
+    const useRecaptcha = fallbackRef.current;
+    if (!value) {
       setStatus("error");
       setNote(errorText.captcha_missing);
       return;
     }
-
-    const form = e.currentTarget;
-
-    // Turnstile token 应在进站时就绪；过期自动续签。缺失时（被消耗/出错）重跑一遍并等待结果
-    let turnstileToken = fallbackRef.current
-      ? ""
-      : tsTokenRef.current ||
-        tsToken ||
-        (tsWidgetId.current
-          ? window.turnstile?.getResponse(tsWidgetId.current) ?? ""
-          : "");
-    if (!turnstileToken && !recaptchaToken) {
-      setStatus("verifying");
-      setNote("");
-      if (!tsInteractive.current) resetTurnstile();
-      try {
-        turnstileToken = await new Promise<string>((resolve, reject) => {
-          tsResolve.current = resolve;
-          tsReject.current = reject;
-        });
-      } catch {
-        tsInteractive.current = false;
-        setStatus("error");
-        setNote(errorText.turnstile_failed);
-        resetTurnstile();
-        return;
-      }
-    }
-
+    sendingRef.current = true;
     setStatus("sending");
     setNote("");
-    const data = new FormData(form);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
+        signal: AbortSignal.timeout(25000),
         body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          turnstileToken,
-          recaptchaToken,
+          name: String(data.get("name") ?? "").trim(),
+          email,
+          message,
+          turnstileToken: useRecaptcha ? "" : value,
+          recaptchaToken: useRecaptcha ? value : "",
         }),
       });
-      const result = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.ok && result.ok) {
+      const result = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (res.ok && result?.ok) {
+        clearToken();
         setStatus("sent");
         setMessageLength(0);
         form.reset();
-        // Turnstile token 已被服务器消耗，回来再写时需要重新签发
-        tsTokenRef.current = "";
-        setTsToken("");
-        if (tsWidgetId.current) window.turnstile?.reset(tsWidgetId.current);
-        resetRecaptcha();
-      } else {
-        setStatus("error");
-        setNote(errorText[result.error ?? ""] ?? "发送失败，请稍后再试。");
-        // 两个 token 在 siteverify 时都会被消耗，失败后全部重置
-        resetTurnstile();
-        resetRecaptcha();
+        return;
       }
+
+      setStatus("error");
+      if (!useRecaptcha && (result?.error === "server_config" || result?.error === "verify_unavailable")) {
+        fallbackToRecaptcha();
+        return;
+      }
+      setNote(result ? errorText[result.error ?? ""] ?? "发送失败，请稍后再试。" :
+        "留言接口暂时不可用，请稍后再试，或直接发邮件联系我们。");
+      resetVerification(useRecaptcha);
     } catch {
       setStatus("error");
-      setNote("网络异常，请稍后再试。");
-      resetTurnstile();
-      resetRecaptcha();
+      setNote("发送结果未确认，请稍后重试，或直接发邮件联系我们。");
+      resetVerification(useRecaptcha);
+    } finally {
+      sendingRef.current = false;
     }
   };
 
@@ -336,15 +308,18 @@ export default function ContactForm() {
         src={TURNSTILE_SRC}
         strategy="afterInteractive"
         crossOrigin="anonymous"
-        onReady={() => setTsReady(true)}
+        onReady={renderTurnstile}
         onError={() => fallbackToRecaptcha()}
       />
-      <Script
-        src={RECAPTCHA_SRC}
-        strategy="lazyOnload"
-        crossOrigin="anonymous"
-        onReady={() => setRcReady(true)}
-      />
+      {showRecaptcha && (
+        <Script
+          src={RECAPTCHA_SRC}
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+          onReady={readyRecaptcha}
+          onError={() => setNote("Google 验证加载失败，请刷新页面或直接发邮件联系我们。")}
+        />
+      )}
 
       {sent ? (
         <div
@@ -377,7 +352,7 @@ export default function ContactForm() {
                 onPointerDown={handleRippleDown}
                 onAnimationEnd={handleRippleEnd}
                 onClick={() => {
-                  setRcToken("");
+                  clearToken();
                   setMessageLength(0);
                   setStatus("idle");
                   setNote("");
@@ -473,18 +448,14 @@ export default function ContactForm() {
             <button
               type="submit"
               className={`btn btn-primary ${busy ? "is-loading" : ""}`}
-              disabled={busy || (!rcToken && !tsToken)}
+              disabled={busy || !token}
               aria-busy={busy}
-              title={rcToken || tsToken ? "" : "请先完成人机验证"}
+              title={token ? "" : "请先完成人机验证"}
               onPointerDown={handleRippleDown}
               onAnimationEnd={handleRippleEnd}
             >
               <span className="btn-label">
-                {status === "verifying"
-                  ? "人机验证中"
-                  : status === "sending"
-                    ? "发送中"
-                    : "发送留言"}
+                {status === "sending" ? "发送中" : "发送留言"}
               </span>
               <span aria-hidden className="btn-slot">
                 {busy ? <span className="btn-spin" /> : <span className="btn-arrow">→</span>}
