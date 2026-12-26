@@ -1733,17 +1733,9 @@ textarea.contact-input {
   height: auto;
   max-width: 100%;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.92;
-  transition:
-    opacity 0.35s ease,
-    filter 0.35s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-:root.dark .partner-logo { opacity: 0.95; }
 .partner:hover .partner-logo {
-  opacity: 1;
-  filter: saturate(1.08);
   transform: translateY(-3px) scale(1.025);
 }
 .partner-logo-dark { display: none; }
@@ -1758,9 +1750,6 @@ textarea.contact-input {
 .is-in .partners-logos.is-ready .partner {
   animation: partner-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(var(--order, 0) * 75ms);
-}
-@media (hover: none) {
-  .partner-logo { filter: none; }
 }
 
 .logo-tencent { height: 68px; }
