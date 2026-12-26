@@ -1,3 +1,4 @@
+import OilPaint from "./oil-paint";
 import ContactDetails from "./contact-details";
 import ContactForm from "./contact-form";
 
@@ -5,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" aria-label="联系我们" className="contact-section section-fade relative">
       <div className="contact-scene" aria-hidden="true">
-        <span className="contact-scene-grid" />
+        <OilPaint motif="dusk"/>
         <span className="contact-scene-glow" />
         <span className="contact-scene-glow-soft" />
       </div>

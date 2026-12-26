@@ -1,3 +1,4 @@
+import "./oil.css";
 import Navbar from "@/components/navbar";
 import { Questions } from "@/components/experience";
 import Hero from "@/components/hero";
@@ -15,7 +16,7 @@ export default function Home() {
     <>
       <SectionFade />
       <Navbar />
-      <main>
+      <main className="oil-page">
         <Hero />
         <Narrative />
         <Chapters />

@@ -1,5 +1,6 @@
 "use client";
 
+import OilPaint from "./oil-paint";
 import { useEffect, useState, type ReactNode } from "react";
 
 const BRAND = "明旸信息";
@@ -218,6 +219,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-svh flex-col overflow-clip">
+      <OilPaint motif="tide"/>
       {/* 环境光 + 精细网格 */}
       <div
         aria-hidden
@@ -241,6 +243,7 @@ export default function Hero() {
 
         <div className="hero-stage relative">
           <HeroTitle />
+          <OilPaint motif="orbit"/>
           <svg className="brand-orbit" aria-hidden="true" viewBox="80 120 460 430" fill="none" stroke="currentColor">
             <g className="orbit-lace">
               {Array.from({length: 15}, (_,i)=><ellipse key={i} cx="305" cy="335" rx="177" ry="87" transform={`rotate(${12*i} 305 335)`} />)}
@@ -268,7 +271,7 @@ export default function Hero() {
           </p>
           <div className="hero-actions flex shrink-0 flex-wrap items-center gap-3">
             <a href="#about" className="btn btn-primary">
-              了解明旸 <span aria-hidden>→</span>
+              了解明旸
             </a>
             <a href="#contact" className="btn btn-ghost">
               联系我们

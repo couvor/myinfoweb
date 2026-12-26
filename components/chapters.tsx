@@ -1,5 +1,6 @@
 "use client";
 
+import OilPaint from "./oil-paint";
 import { useEffect, useRef, useState } from "react";
 import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
@@ -275,6 +276,7 @@ export default function Chapters() {
               <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
             </div>
             <div className="monitus-art">
+              <OilPaint motif="tide"/>
               <span aria-hidden="true" className="monitus-number text-outline font-serif italic">01</span>
               <MonitusVisual />
             </div>
@@ -292,6 +294,7 @@ export default function Chapters() {
 
         {/* ——— 学桥（镜像布局）——— */}
         <div id="xueqiao" className="section-fade product-chapter pb-32 lg:pb-44">
+          <OilPaint motif="meadow"/>
           <ChapterHeader
             marker={xueqiao.marker}
             field={xueqiao.field}

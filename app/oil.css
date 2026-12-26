@@ -1,0 +1,60 @@
+/* Oil on woven linen. All pigment is drawn on transparent canvases. */
+.oil-page {overflow:clip;isolation:isolate}
+.oil-page::after {
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:12;
+  background:repeating-linear-gradient(84deg,transparent 0 2px,#7053300c 2px 3px),
+             repeating-linear-gradient(3deg,#fff9e71a 0 1px,transparent 1px 3px);
+  mix-blend-mode:multiply;
+}
+.oil {position:absolute;display:block;pointer-events:none;user-select:none}
+.oil-page .hero-stage {isolation:isolate}
+.oil-orbit {width:53%;aspect-ratio:1;right:-12%;top:50%;translate:0 -50%;z-index:-1}
+.oil-page .brand-orbit {color:#16417e;opacity:.76}
+.oil-page #top > .oil-tide {width:116%;height:clamp(126px,24vh,280px);bottom:-9%;left:-8%;opacity:.78;rotate:-3deg}
+.oil-page .hero-title {position:relative;z-index:1}
+.oil-page .hero-actions {position:relative;z-index:2}
+.oil-page .hero-actions .btn-ghost {background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.oil-page .hero-actions .btn-ghost:hover {border-color:var(--accent-soft)}
+.oil-page .hero-accent {color:var(--accent-soft)}
+.oil-label {position:relative}
+.oil-ink {width:125px;height:18px;bottom:-20px;left:-9px;rotate:-2deg}
+.oil-page .monitus-art .oil-tide {width:120%;height:80%;left:-10%;top:12%;rotate:-22deg;opacity:.54}
+.oil-page #xueqiao {position:relative;isolation:isolate}
+.oil-meadow {width:70%;height:255px;top:-26px;right:-11%;z-index:-1;rotate:-6deg}
+.oil-page #tech .oil-tide {width:54%;height:250px;top:132px;right:-5%;rotate:8deg;opacity:.76}
+.oil-dusk {width:86%;height:36%;top:5%;right:-22%;rotate:-9deg}
+.dark .oil-page .oil {filter:brightness(.82) saturate(1.16)}
+.dark .oil-page .brand-orbit {color:#f7e7c8}
+.dark .oil-page::after {mix-blend-mode:soft-light}
+@media (max-width: 900px) {
+  .oil-page #tech .oil-tide {width:52%;height:90px;top:64px;right:-18%}
+  .oil-meadow {height:128px;width:65%;top:-14px}
+  .oil-dusk {height:142px;top:2%;width:72%;right:-24%}
+}
+@media (max-width:767px) {
+  .oil-orbit {width:min(60vw,290px);right:-18vw;top:-92px}
+  .oil-page #top .brand-orbit {top:-92px;right:-2vw}
+  .oil-page .hero-title {font-size:min(9.75vw,4.6rem)}
+  .oil-page #top > .oil-tide {height:170px;bottom:-54px}
+  .oil-page .hero-copy {font-size:15px}
+}
+@media(max-width:767px) and (max-height:720px) {
+  .oil-orbit {width:180px;top:-74px;right:-77px}
+  .oil-page #top .brand-orbit {display:none}
+  .oil-page #top > .oil-tide {height:115px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .oil-orbit {animation:oil-turn 36s ease-in-out infinite alternate}
+  #top>.oil-tide {animation:oil-current 16s ease-in-out infinite alternate}
+  .is-in .oil:not(.oil-orbit) {animation:lay-pigment 1.65s var(--motion-out) both}
+  @keyframes oil-turn {from{rotate:-6deg}to{rotate:10deg}}
+  @keyframes oil-current {from{transform:translateX(-3%) rotate(-1deg)}to{transform:translateX(3%) rotate(2deg)}}
+  @keyframes lay-pigment {from{clip-path:polygon(0 0,0 0,-14% 100%,0 100%)}to{clip-path:polygon(0 0,115% 0,100% 100%,0 100%)}}
+}
+.oil-page .oil-orbit {mask-image:radial-gradient(ellipse,#000 71%,transparent 100%)}
+.oil-page .monitus-art .oil-tide {width:106%;height:62%;left:-3%;top:20%;rotate:-18deg}
+.oil-page .oil-dusk {width:74%;right:-19%;top:4%}
+@media(max-width:900px) {
+  .oil-page .oil-dusk {width:57%;right:-21%;top:1%}
+  .oil-page .oil-meadow {height:92px;width:60%;top:-10px;right:-13%}
+}

@@ -1,3 +1,4 @@
+import OilPaint from "./oil-paint";
 import { blogPosts } from "@/data/blog";
 import ScanJourney from "./scan-journey";
 
@@ -14,6 +15,7 @@ export default function Tech() {
           <span className="h-px w-12 bg-line-strong" />
         </div>
 
+        <OilPaint motif="tide"/>
         <h2 className="font-serifcn text-[clamp(2.4rem,5.4vw,4.8rem)] font-black leading-[1.15]">
           规则 <span className="font-serif italic font-normal text-accent-soft">×</span> AI
           双引擎

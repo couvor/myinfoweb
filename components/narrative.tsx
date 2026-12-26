@@ -1,3 +1,4 @@
+import OilPaint from "./oil-paint";
 import Partners from "./partners";
 
 export default function Narrative() {
@@ -6,8 +7,9 @@ export default function Narrative() {
       <div className="mx-auto max-w-[1440px] px-6 py-20 lg:px-12 lg:py-28">
         <div className="about-grid">
           <div className="about-copy">
-            <div className="mb-12 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
+            <div className="oil-label mb-12 flex items-center gap-4 font-mono text-[12px] tracking-[0.32em] text-dim">
               <span className="text-accent-soft">01</span>关于明旸
+              <OilPaint motif="ink"/>
               <span className="h-px w-12 bg-line-strong" />
             </div>
 
