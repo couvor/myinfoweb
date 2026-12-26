@@ -11,7 +11,7 @@ export default function SectionFade() {
         entry.target.classList.toggle("is-in", entry.isIntersecting);
         entry.target.classList.add("motion-ready");
       }
-    }, { rootMargin: "48px 0px" });
+    }, { rootMargin: "0px 0px 18% 0px" });
     const frames = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.classList.toggle("frame-in", entry.isIntersecting);
     }, { rootMargin: "0px 0px -6% 0px" });

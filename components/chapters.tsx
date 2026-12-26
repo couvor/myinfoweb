@@ -5,6 +5,7 @@ import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
+import { useVisiblePlayback } from "./use-visible-playback";
 import MonitusVisual from "./monitus-visual";
 
 const monitus = {
@@ -96,31 +97,19 @@ function ProductDemo({ education = false }: { education?: boolean }) {
   const caps = education ? xueqiao.caps : monitus.caps;
   const container = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const [inView, setInView] = useState(false);
+  const { running, setPlaying } = useVisiblePlayback(container);
   const selectPage = (index: number) => {
+    setPlaying(false);
     setActive(index);
   };
 
   useEffect(() => {
-    const root = container.current;
-    if (!root || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 }
-    );
-    io.observe(root);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
+    if (!running) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % caps.length);
-    }, 2800);
+    }, 2400);
     return () => clearInterval(timer);
-  }, [inView, caps.length]);
+  }, [running, caps.length]);
 
   return (
     <div className="product-demo" data-education={education} ref={container}>

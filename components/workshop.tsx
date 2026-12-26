@@ -71,7 +71,7 @@ function LessonLab(){
         if (current.role === 1) return {...current, role: 2};
         return {topic: (current.topic + 1) % examples.length, role: 0, done: false, draft: null};
       });
-    }, 3600);
+    }, 2600);
     return () => window.clearTimeout(timer);
   }, [running, lessonState]);
 
