@@ -5,7 +5,6 @@ import { Experience } from "./experience";
 import StudyPhone from "./study-phone";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
-import { useVisiblePlayback } from "./use-visible-playback";
 import MonitusVisual from "./monitus-visual";
 
 const monitus = {
@@ -97,19 +96,84 @@ function ProductDemo({ education = false }: { education?: boolean }) {
   const caps = education ? xueqiao.caps : monitus.caps;
   const container = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const { running, setPlaying } = useVisiblePlayback(container);
+  const activeRef = useRef(0);
+  const locked = useRef(false);
+  const lastStepAt = useRef(0);
+  const accum = useRef(0);
   const selectPage = (index: number) => {
-    setPlaying(false);
+    activeRef.current = index;
     setActive(index);
   };
 
+  // 滑动步进：滑到演示区先停住对齐，之后每次滑动只推进演示一步，
+  // 页面整体不动；走完最后一步再滑才放行页面滚动（反向同理）。
   useEffect(() => {
-    if (!running) return;
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % caps.length);
-    }, 2400);
-    return () => clearInterval(timer);
-  }, [running, caps.length]);
+    const root = container.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const COOLDOWN = 520; // 一次滑动只走一步，惯性滚动被吞掉
+    const THRESHOLD = 24; // 很小的滑动也能触发一步
+    const inZone = () => {
+      const r = root.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.62 && r.bottom > window.innerHeight * 0.38;
+    };
+    const canStep = (dir: number) =>
+      dir > 0 ? activeRef.current < caps.length - 1 : activeRef.current > 0;
+    const step = (dir: number) => {
+      const now = performance.now();
+      if (now - lastStepAt.current < COOLDOWN) return;
+      lastStepAt.current = now;
+      accum.current = 0;
+      selectPage(activeRef.current + dir);
+    };
+    const engage = () => {
+      locked.current = true;
+      accum.current = 0;
+      lastStepAt.current = performance.now(); // 第一下只停住，不推进
+      const top = window.scrollY + root.getBoundingClientRect().top - 88;
+      window.scrollTo({ top, behavior: "smooth" });
+    };
+    const handle = (delta: number, prevent: () => void) => {
+      if (!inZone()) { locked.current = false; return; }
+      const dir = Math.sign(delta);
+      if (!dir) return;
+      if (!locked.current) {
+        if (!canStep(dir)) return;
+        prevent();
+        engage();
+        return;
+      }
+      if (!canStep(dir)) { locked.current = false; return; } // 演示结束，放行
+      prevent();
+      accum.current += delta;
+      if (Math.abs(accum.current) >= THRESHOLD) step(dir);
+    };
+    const onWheel = (e: WheelEvent) => handle(e.deltaY, () => e.preventDefault());
+    let touchY: number | null = null;
+    const onTouchStart = (e: TouchEvent) => { touchY = e.touches[0].clientY; };
+    const onTouchMove = (e: TouchEvent) => {
+      if (touchY === null) return;
+      const y = e.touches[0].clientY;
+      const delta = touchY - y;
+      handle(delta * 2, () => e.preventDefault());
+      if (locked.current) touchY = y;
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (!locked.current) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown") handle(60, () => e.preventDefault());
+      if (e.key === "ArrowUp" || e.key === "PageUp") handle(-60, () => e.preventDefault());
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [caps.length]);
 
   return (
     <div className="product-demo" data-education={education} ref={container}>
