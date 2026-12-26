@@ -20,7 +20,7 @@ export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
         <span className="name-hover block font-serifcn text-[22px] font-semibold leading-tight text-fg/90 transition-colors duration-300 group-hover/p:text-accent-soft">
           {p.name}
         </span>
-        <span className="mt-1.5 block font-mono text-[13px] tracking-[0.06em] text-dim transition-colors duration-300 group-hover/p:text-mute">
+        <span className="mt-1.5 block font-mono text-[17px] tracking-[0.06em] text-dim transition-colors duration-300 group-hover/p:text-mute">
           {p.role}
         </span>
       </Link>
@@ -50,18 +50,18 @@ export default function TeamMember({ p, i }: { p: TeamPerson; i: number }) {
             <span className="block font-serifcn text-[24px] font-semibold leading-tight text-fg">
               {p.name}
             </span>
-            <span className="mt-2 block font-sans text-[12.5px] tracking-wide text-accent-soft">
+            <span className="mt-2 block font-sans text-[16.5px] tracking-wide text-accent-soft">
               {p.role}
             </span>
-            <span className="mt-1.5 block text-[13.5px] leading-snug text-mute">
+            <span className="mt-1.5 block text-[17.5px] leading-snug text-mute">
               {p.school}
             </span>
           </span>
         </span>
-        <span className="mt-5 block border-t border-line pt-4 text-[13.5px] leading-[1.9] text-mute">
+        <span className="mt-5 block border-t border-line pt-4 text-[17.5px] leading-[1.9] text-mute">
           {p.bio}
         </span>
-        <span className="mt-4 flex items-center gap-1.5 font-mono text-[11px] tracking-[0.24em] text-dim transition-colors duration-300 group-hover/p:text-accent-soft">
+        <span className="mt-4 flex items-center gap-1.5 font-mono text-[15px] tracking-[0.24em] text-dim transition-colors duration-300 group-hover/p:text-accent-soft">
           VIEW PROFILE <span aria-hidden>→</span>
         </span>
       </span>

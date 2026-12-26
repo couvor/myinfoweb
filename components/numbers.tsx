@@ -26,7 +26,7 @@ export default function Numbers() {
                 </span>
               </span>
             </div>
-            <div className="mt-5 text-[13.5px] tracking-wide text-mute">
+            <div className="mt-5 text-[17.5px] tracking-wide text-mute">
               {s.cn}
             </div>
           </div>

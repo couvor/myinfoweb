@@ -36,7 +36,7 @@
   .oil-page #top .brand-orbit {top:-92px;right:-2vw}
   .oil-page .hero-title {font-size:min(9.75vw,4.6rem)}
   .oil-page #top > .oil-tide {height:170px;bottom:-54px}
-  .oil-page .hero-copy {font-size:15px}
+  .oil-page .hero-copy {font-size:19px}
 }
 @media(max-width:767px) and (max-height:720px) {
   .oil-orbit {width:180px;top:-74px;right:-77px}
@@ -77,7 +77,7 @@
 
 /* Reuse the same brush atlas for ink, exposed linen and painted edges. */
 :root {
-  --fg:#192e44;
+  --fg:#203b60;
   --mute:#52606a;
   --dim:#58646e;
   --accent:#20589b;
@@ -106,7 +106,7 @@
   @media (forced-colors:none) {
     main :is(h1:not(.hero-title),h2,.monitus-title,#xueqiao h3,.about-copy>p,.stat-reel>span,.scan-head h3,.demo-caption h4,.name-hover) {
       background-color:currentColor;
-      background-image:var(--oil-ink,none);
+      background-image:var(--oil-type,none);
       background-blend-mode:soft-light;
       background-size:216px;
       background-clip:text;
@@ -219,21 +219,6 @@ main:not(.oil-page) .rounded-2xl:has(>img.aspect-square) {
 }
 body .scan-head button {background:var(--oil-wash,none) var(--panel-paper)}
 
-/* A thin trail of paint follows reading progress without covering the text. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .site-header.nav-home::after {
-      content:""; display:block; pointer-events:none;
-      max-width:1340px; height:4px; margin:-2px auto 0;
-      background:linear-gradient(90deg,#76bce6,#5d9eda 48%,#99cdbf 76%,#efc879);
-      mask:var(--oil-edge,none) center/100% 100%;
-      transform-origin:left;
-      animation:reading-stroke linear both;
-      animation-timeline:scroll(root block);
-    }
-    @keyframes reading-stroke {from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  }
-}
 #contact .oil-tide {width:72%;height:34%;top:4%;right:-19%;rotate:-9deg;opacity:.87}
 #contact .contact-scene-glow-soft {background:#96daff;opacity:.15}
 @media(max-width:900px) {
@@ -244,4 +229,37 @@ body .scan-head button {background:var(--oil-wash,none) var(--panel-paper)}
 .inline-lab.art-paused :is(.folio,.ink-path,.ray-path),
 #tech.art-paused .engine-card::before {
   animation-play-state:paused;
+}
+
+/* Finishing pass: clear typography, comfortable controls, no reading bar. */
+.site-header.nav-home::after {content:none}
+body :is(input,textarea,button,select) {font-family:inherit}
+body :is(code,pre,kbd,samp), .terminal, .terminal * {font-family:var(--font-mono)}
+body .study-phone {width:min(390px,98%)}
+body .study-screen {overflow-wrap:anywhere}
+body .study-tones {flex-wrap:wrap}
+body .study-tones button {min-width:5em}
+body .study-top, body .study-bar {gap:6px}
+body .study-phone button {line-height:1.45;padding-block:7px}
+body .scan-head {flex-wrap:wrap;gap:12px}
+body .scan-head button {white-space:normal}
+body .monitus-languages > div {white-space:normal;overflow-wrap:anywhere}
+@media (max-width:767px) {
+  .site-glass .link-slide,.article-glass .ui-pill-btn {letter-spacing:0}
+  .article-glass .article-brand span:nth-of-type(2) {display:none}
+  .article-glass .ui-pill-btn {padding-inline:7px}
+}
+@media (max-width:479px) {
+  .article-glass {gap:4px;padding-inline:8px}
+  .article-glass .ui-pill-btn {min-width:0;white-space:nowrap}
+  .article-glass > div {gap:4px}
+  .study-phone .study-log div {flex-wrap:wrap}
+  .study-phone .study-bar {padding-inline:10px}
+  .oil-page .hero-copy span {white-space:normal}
+}
+@media (max-width:379px) {
+  .article-glass .article-brand span,.site-glass:has(.home-return) > a span {display:none}
+}
+@media (forced-colors:active) {
+  .oil-page::after {display:none}
 }

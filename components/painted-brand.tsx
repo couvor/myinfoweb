@@ -8,15 +8,15 @@ function randomSource(seed: number) {
 }
 
 const inks = {
-  navy: ["#112135","#293c52","#354a60","#13253f","#485f76","#132139","#1e354b","#6489a0"],
-  ivory: ["#d6ddec","#fff2ce","#adc3d8","#f6f1e3","#fffefa","#c4d3e5","#ffeed0","#fff9ec"],
-  blue: ["#103d98","#144abb","#347bc9","#164ebd","#5c96cf","#0d3989","#2474dc","#efbd69"],
-  sky: ["#669ce5","#609ffa","#add7ff","#c9e6ff","#9fcaf1","#6295de","#89bbfb","#ffd384"],
+  navy: ["#203b60","#254367","#2a4a73","#203e65","#35557e","#243f65","#2b4b72","#44678e"],
+  ivory: ["#dceaff","#d6e5f8","#c9dcef","#e0edff","#eaf3ff","#d0e3f7","#ddeaff","#f2f7ff"],
+  blue: ["#3478db","#397edb","#4688e0","#2d70ce","#568fe3","#2c6fcf","#407fda","#76aff5"],
+  sky: ["#91c5fb","#8abef5","#a4d0ff","#badeff","#a1ccf7","#80b8f4","#95c7fb","#c9e6ff"],
 };
 
 // Build a fresh oil surface within a glyph or logo silhouette. Brush lengths
 // and angles stay stable across typing, erasure and repeated characters.
-function glaze(ctx: CanvasRenderingContext2D, tips: HTMLCanvasElement[], seed: number, count: number) {
+function glaze(ctx: CanvasRenderingContext2D, tips: HTMLCanvasElement[], seed: number, count: number, subtle = false) {
   const random = randomSource(seed);
   const {width, height} = ctx.canvas;
   ctx.save();
@@ -27,7 +27,7 @@ function glaze(ctx: CanvasRenderingContext2D, tips: HTMLCanvasElement[], seed: n
     const angle=-.45+.55*Math.sin(x/width*5+y/height*4)+random()*.25;
     const a=Math.cos(angle), b=Math.sin(angle);
     ctx.setTransform(a,b,-b,a,x,y);
-    ctx.globalAlpha=.35+random()*.6;
+    ctx.globalAlpha=subtle ? .14+random()*.22 : .35+random()*.6;
     const tone=random()<.022 ? 7 : Math.floor(random()*7);
     ctx.drawImage(tips[tone],-size*2.5,-size/2,size*5,size);
   }
@@ -48,7 +48,7 @@ function glyph(char:string, tips:HTMLCanvasElement[], color:string) {
   ctx.transform(1,0,-.055,1,0,0);
   ctx.fillText(char,0,0);
   ctx.resetTransform();
-  glaze(ctx,tips,seed,720);
+  glaze(ctx,tips,seed,360,true);
 
   // Vary the edges and catch light on raised paint without closing counters.
   const pixels=ctx.getImageData(0,0,224,224);
@@ -59,7 +59,7 @@ function glyph(char:string, tips:HTMLCanvasElement[], color:string) {
     for(let x=3;x<221;x++) {
       const i=(y*224+x)*4;
       const j=i+4*Math.round(bend+random()-.5);
-      const relief=(src[j+896]-src[j-896])*.075+(src[j+899]-src[j-893])*.19;
+      const relief=(src[j+896]-src[j-896])*.045+(src[j+899]-src[j-893])*.10;
       for(let k=0;k<3;k++) pixels.data[i+k]=src[j+k]+relief;
       pixels.data[i+3]=src[j+3];
     }

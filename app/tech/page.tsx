@@ -94,7 +94,7 @@ export default function TechPage() {
               <span className="font-serif text-[22px] italic leading-none tabular-nums text-fg">
                 {String(blogPosts.length).padStart(2, "0")}
               </span>
-              <span className="font-mono text-[11px] tracking-[0.18em] text-dim">
+              <span className="font-mono text-[15px] tracking-[0.18em] text-dim">
                 篇技术分享
               </span>
             </div>

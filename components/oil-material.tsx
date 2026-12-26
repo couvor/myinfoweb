@@ -35,7 +35,20 @@ function makeSurface() {
   const ink = canvas.toDataURL();
   ctx.globalAlpha = .11;
   ctx.fillRect(0,0,size,size);
-  return { relief, ink, wash: canvas.toDataURL(), edge: tips[2].toDataURL() };
+  const wash = canvas.toDataURL();
+  // Neutral, low-contrast impasto for typography; no colored speckles.
+  ctx.clearRect(0,0,size,size);
+  ctx.globalCompositeOperation = "source-over";
+  const typeTips = brushes(["#777777", "#999999", "#bbbbbb", "#dddddd"], random);
+  for (let i=0;i<190;i++) {
+    const x = random()*size, y = random()*size;
+    const length = 70+random()*100, width = 3+random()*8;
+    ctx.globalAlpha = .09+random()*.13;
+    ctx.setTransform(1, -.09, .09, 1, x, y);
+    ctx.drawImage(typeTips[i%4],-length/2,-width/2,length,width);
+  }
+  ctx.resetTransform();
+  return { relief, ink, wash, type: canvas.toDataURL(), edge: tips[2].toDataURL() };
 }
 
 export default function OilMaterial() {

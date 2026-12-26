@@ -245,7 +245,7 @@ export default function Hero() {
       </div>
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 pb-16 pt-32 lg:px-12">
-        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[11.5px] tracking-[0.22em] text-dim">
+        <div className="rise mb-12 flex items-center justify-between border-b border-line pb-5 font-mono text-[15.5px] tracking-[0.22em] text-dim">
         </div>
 
         <div className="hero-stage relative">
@@ -255,7 +255,7 @@ export default function Hero() {
         </div>
 
         <div className="rise rise-3 mt-14 flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-          <p className="hero-copy max-w-[34rem] text-base leading-[1.85] text-mute">
+          <p className="hero-copy max-w-[34rem] text-[20px] leading-[1.85] text-mute">
             明旸信息专注
             <span className="text-fg">软件供应链安全</span>与
             <span className="text-fg">教育辅助</span>
