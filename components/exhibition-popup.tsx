@@ -1,7 +1,7 @@
 "use client";
 
 // 首页右下角入口：西安邮电大学 第七届创享媒体大赛 入围作品展览
-// 首屏露出、可关闭；关闭后记在 localStorage，下次访问不再打扰
+// 长期露出、可关闭；关闭后记在 localStorage，下次访问不再打扰
 import { useEffect, useState } from "react";
 
 const EXHIBITION_URL = "https://cx.mingyanginfo.com";
@@ -21,29 +21,6 @@ export default function ExhibitionPopup() {
     setReady(true);
   }, []);
 
-  const [compact, setCompact] = useState(true);
-  const [hidden, setHidden] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    const hero = document.getElementById("top");
-    const actions = document.querySelector("#top .hero-actions");
-    const sync = () => {
-      const height = window.innerHeight;
-      const remaining = hero?.getBoundingClientRect().bottom ?? 0;
-      setHidden(remaining < height * .7 || height < 520);
-      setCompact(window.scrollY > 24 || window.innerWidth < 1024 ||
-        (actions?.getBoundingClientRect().bottom ?? height) > height - 230);
-    };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
-  }, [open]);
-
   const close = () => {
     setOpen(false);
     try {
@@ -54,7 +31,7 @@ export default function ExhibitionPopup() {
   if (!ready || !open) return null;
 
   return (
-    <div hidden={hidden} data-compact={compact} className="exhibition-popup fixed bottom-4 right-4 z-40 w-[264px] max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-bg sm:bottom-6 sm:right-6">
+    <div className="exhibition-popup fixed bottom-4 right-4 z-40 w-[264px] max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-bg sm:bottom-6 sm:right-6">
       <button
         type="button"
         onClick={close}

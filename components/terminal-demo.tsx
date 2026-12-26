@@ -61,10 +61,7 @@ type Phase = "idle" | "typing" | "printing" | "done";
 const useIsoLayoutEffect =
   typeof document !== "undefined" ? useLayoutEffect : useEffect;
 
-// 每项能力对应的示例输出（漏洞检测包含两行，多入口交付对应命令行）。
-const outputGroups = [5, 0, 0, 1, 2, 3, 4];
-
-export default function TerminalDemo({ active }: { active?: number }) {
+export default function TerminalDemo() {
   const ref = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [typed, setTyped] = useState(CMD.length);
@@ -148,7 +145,6 @@ export default function TerminalDemo({ active }: { active?: number }) {
         {LINES.map((node, i) => (
           <p
             key={i}
-            data-highlight={outputGroups[i] === active}
             className={`terminal-line${shownLine(i) ? "" : " t-hide"}`}
           >
             {node}

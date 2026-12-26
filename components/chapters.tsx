@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import TerminalDemo from "@/components/terminal-demo";
 import LangIcons from "@/components/tech-icons";
 
@@ -93,82 +90,12 @@ const xueqiao = {
   ],
 };
 
-// 仅作功能示意，不使用实际学员数据。
-const studyLabels = [
-  ["基础信息", "学习目标", "课程计划"],
-  ["出勤", "授课内容", "课堂表现"],
-  ["学科", "点评模板", "课堂记录"],
-  ["布置作业", "检查作业", "复习"],
-  ["学习内容", "学生表现", "后续安排"],
-  ["课时", "作业完成度", "薄弱知识点"],
-];
-
-function ProductDemo({ education = false }: { education?: boolean }) {
-  const caps = education ? xueqiao.caps : monitus.caps;
-  const container = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const root = container.current;
-    if (!root) return;
-    const rows = Array.from(root.querySelectorAll(".row-item"));
-    const update = () => {
-      const bounds = root.getBoundingClientRect();
-      if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-      const mid = window.innerHeight * .5;
-      const i = rows.findIndex(row => row.getBoundingClientRect().bottom > mid);
-      setActive(i < 0 ? rows.length - 1 : i);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  return (
-    <div className="product-demo" ref={container}>
-      <div className={education ? "demo-view lg:order-last" : "demo-view"}>
-        {education ? (
-          <div className="phone-stage bg-grid" aria-hidden="true">
-            <div className="study-phone">
-              <div className="flex items-center justify-between text-sm">学桥 <span>··· ｜ ◎</span></div>
-              <div key={active} className="study-screen">
-                <p className="mb-3 font-mono text-xs text-accent-soft">0{active + 1} / 06</p>
-                <strong className="font-serifcn text-2xl">{caps[active].t}</strong>
-                <div className="study-chart">
-                  {[4, 7, 5, 8, 6, 9, 7].map((v, i) => (
-                    <i key={i} style={{ height: (30 + (v * 7 + active * 13) % 70) + "%" }} />
-                  ))}
-                </div>
-                {studyLabels[active].map(item => (
-                  <p className="border-t border-line py-2 text-sm text-mute" key={item}>{item}</p>
-                ))}
-              </div>
-            </div>
-            <span className="text-xs tracking-widest text-dim">界面示意</span>
-          </div>
-        ) : <TerminalDemo active={active} />}
-        <div className="demo-progress" aria-hidden="true">
-          <span>0{active + 1} / 06</span>
-          <span>{caps[active].t}</span>
-          <div><i style={{ width: ((active + 1) / caps.length) * 100 + "%" }} /></div>
-        </div>
-      </div>
-      <CapabilityRows caps={caps} active={active} />
-    </div>
-  );
-}
-
-function CapabilityRows({ caps, active }: { active: number; caps: { t: string; d: string }[] }) {
+function CapabilityRows({ caps }: { caps: { t: string; d: string }[] }) {
   return (
     <ul>
       {caps.map((c, i) => (
         <li
           key={c.t}
-          data-active={active === i}
           className="row-item group border-t border-line py-6 last:border-b"
         >
           <div className="flex items-baseline gap-6">
@@ -179,7 +106,7 @@ function CapabilityRows({ caps, active }: { active: number; caps: { t: string; d
               <h4 className="font-serifcn text-[17px] font-semibold tracking-wide text-fg">
                 {c.t}
               </h4>
-              <p className="mt-1.5 max-w-[54ch] text-[15px] leading-[1.9] text-mute">
+              <p className="mt-1.5 max-w-[54ch] text-[13.5px] leading-[1.9] text-mute">
                 {c.d}
               </p>
             </div>
@@ -252,11 +179,14 @@ export default function Chapters() {
             </p>
           </div>
 
-          <div className="product-intro">
+          <TerminalDemo />
+
+          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
+            <div className="lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {monitus.desc}
               </p>
-              <div className="language-strip font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
+              <div className="mt-8 font-mono text-[11.5px] leading-[2.4] tracking-[0.22em] text-dim">
                 {monitus.langs.map((l) => (
                   <div
                     key={l}
@@ -271,12 +201,15 @@ export default function Chapters() {
                 href="https://github.com/xamyinfo/monitus"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-ghost"
+                className="btn btn-ghost mt-10"
               >
                 GITHUB <span aria-hidden>↗</span>
               </a>
+            </div>
+            <div className="lg:w-[62%]">
+              <CapabilityRows caps={monitus.caps} />
+            </div>
           </div>
-          <ProductDemo />
         </div>
 
         {/* ——— 学桥（镜像布局）——— */}
@@ -293,11 +226,15 @@ export default function Chapters() {
             subtitle="家教辅助微信小程序"
           />
 
-          <div className="product-intro">
+          <div className="mt-16 flex flex-col gap-14 lg:mt-20 lg:flex-row lg:justify-between">
+            <div className="lg:order-1 lg:w-[62%]">
+              <CapabilityRows caps={xueqiao.caps} />
+            </div>
+            <div className="lg:order-2 lg:sticky lg:top-28 lg:self-start lg:w-[30%]">
               <p className="text-[14.5px] leading-[2.05] text-mute">
                 {xueqiao.desc}
               </p>
-              <div className="role-list">
+              <div className="mt-9">
                 <div className="flex items-baseline justify-between border-b border-line-strong pb-3 font-mono text-[11px] tracking-[0.26em] text-dim">
                   <span>使用角色 —</span>
                   <span className="text-accent-soft">
@@ -326,11 +263,11 @@ export default function Chapters() {
                   ))}
                 </ul>
               </div>
-              <p className="font-mono text-[12px] tracking-[0.2em] text-dim">
+              <p className="mt-10 font-mono text-[12px] tracking-[0.2em] text-dim">
                 微信内搜索「<span className="text-accent-soft">学桥</span>」
               </p>
+            </div>
           </div>
-          <ProductDemo education />
         </div>
       </div>
     </section>
