@@ -271,7 +271,6 @@ export default function Chapters() {
               <p className="monitus-description">发布前，厘清项目中的每一层依赖。墨鉴从项目清单和锁文件中读取依赖关系，识别已知漏洞，提示许可证风险，并生成可供开发、构建和交付使用的报告。</p>
               <div className="monitus-actions">
                 <a href="https://github.com/xamyinfo/monitus" target="_blank" rel="noreferrer" className="btn btn-primary">查看开源项目</a>
-                <a href="#release-lab" className="monitus-demo-link link-slide">体验演示</a>
               </div>
               <div className="monitus-license"><span className="font-mono">MIT LICENSE</span><p>保留版权与许可声明，可自由使用、修改和商用。</p></div>
             </div>
