@@ -2014,13 +2014,20 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
 
 /* 主站与文章页的常驻返回入口 */
 .site-glass, .article-glass { white-space: nowrap; gap: 8px; }
+/* 导航栏中英组合 logo：亮底用深色版，暗色主题切深底用白色版；悬停轻微放大 */
+.nav-logo { display: block; width: auto; height: 28px; transform-origin: left center; transition: transform .5s var(--motion-out); }
+.nav-logo-dark { display: none; }
+:root.dark .nav-logo-light { display: none; }
+:root.dark .nav-logo-dark { display: block; }
+.group:hover > .nav-logo { transform: scale(1.03); }
+@media (min-width: 640px) { .nav-logo { height: 32px; } }
 .home-return { color: var(--accent-soft); border-color: color-mix(in srgb,var(--accent) 28%,transparent); }
 .tech-article article { overflow-wrap: anywhere; }
 .tech-article pre { overflow-wrap: normal; max-width: 100%; }
 .tech-article article section { scroll-margin-top: 94px; }
 @media (max-width: 639px) {
   .site-glass, .article-glass { padding-inline: 10px; }
-  .site-glass > a, .article-brand { gap: 7px; }
+  .article-glass .nav-logo { height: 24px; }
   .site-glass .home-return, .article-glass .ui-pill-btn { padding-inline: 8px; }
   .article-glass .ui-pill-btn > span { display: none; }
   .tech-article article { padding: 102px 20px 72px; }
@@ -2030,10 +2037,8 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   .tech-article article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media (max-width: 379px) {
-  .article-brand span, .site-glass:has(.home-return) > a span { display: none; }
-}
-@media (max-width: 1100px) {
-  .site-glass > a span:nth-of-type(2) { display: none; }
+  /* 超窄屏：带「返回主站」的文章页导航再收一点 logo，保证按钮不换行 */
+  .article-glass:has(.home-return) .nav-logo { height: 20px; }
 }
 
 /* 体验室 · 产品、案例与阅读 */
