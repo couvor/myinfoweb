@@ -2030,10 +2030,10 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   .tech-article article pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 @media (max-width: 379px) {
-  .article-brand span, .site-glass:has(.home-return) > a span { display: none; }
-}
-@media (max-width: 1100px) {
-  .site-glass > a span:nth-of-type(2) { display: none; }
+  .article-glass .nav-logo, .site-glass:has(.home-return) .nav-logo {
+    width: 30px;
+    background-image: url("/logo-icon.svg?v=2");
+  }
 }
 
 /* 体验室 · 产品、案例与阅读 */
@@ -2415,4 +2415,27 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
 }
 @media (prefers-reduced-motion: reduce) {
   .responsibility-page { animation: none !important; }
+}
+
+.nav-logo {
+  display: block;
+  width: 140px;
+  height: 28px;
+  background: url("/logo-nav-28.svg") center / contain no-repeat;
+}
+
+:root.dark .nav-logo {
+  background-image: url("/logo-nav-28-white.svg");
+}
+
+@media (min-width: 48rem) {
+  .nav-logo {
+    width: 158px;
+    height: 32px;
+    background-image: url("/logo-nav-32.svg");
+  }
+
+  :root.dark .nav-logo {
+    background-image: url("/logo-nav-32-white.svg");
+  }
 }

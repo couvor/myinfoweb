@@ -49,23 +49,10 @@ export default async function ProfilePage({
         >
           <Link
             href="/"
-            className="group relative z-10 flex items-baseline gap-3"
+            className="relative z-10 flex shrink-0 items-center"
             aria-label="明旸信息 — 返回首页"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo-icon.svg?v=2"
-              alt=""
-              width={30}
-              height={25}
-              className="translate-y-[3px] transition-transform duration-700 ease-out group-hover:rotate-[10deg]"
-            />
-            <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
-              明旸信息
-            </span>
-            <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim sm:inline">
-              MINGYANGINFO
-            </span>
+            <span aria-hidden="true" className="nav-logo" />
           </Link>
           <div className="relative z-10 flex items-center gap-2">
             <Link
