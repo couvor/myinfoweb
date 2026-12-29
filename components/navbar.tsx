@@ -64,26 +64,23 @@ export default function Navbar({ current = "/" }: { current?: "/" | "/tech" | "/
         <a
           href={current === "/" ? "#top" : "/"}
           onClick={() => setOpen(false)}
-          className="group relative z-10 flex shrink-0 items-center"
+          className="group relative z-10 flex shrink-0 items-baseline gap-3"
           aria-label={current === "/" ? "明旸信息 — 返回顶部" : "明旸信息 — 返回首页"}
         >
-          {/* 中英组合横版 logo：亮底/深底两套，按主题切换（见 globals.css .nav-logo） */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-lockup-light.svg"
+            src="/logo-icon.svg?v=2"
             alt=""
-            width={684}
-            height={176}
-            className="nav-logo nav-logo-light"
+            width={30}
+            height={25}
+            className="translate-y-[3px] transition-transform duration-700 ease-out group-hover:rotate-[10deg]"
           />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo-lockup-dark.svg"
-            alt=""
-            width={684}
-            height={176}
-            className="nav-logo nav-logo-dark"
-          />
+          <span className="font-serifcn text-[17px] font-semibold tracking-[0.1em] text-fg">
+            明旸信息
+          </span>
+          <span className="hidden font-mono text-[11px] tracking-[0.34em] text-dim xl:inline">
+            MINGYANGINFO
+          </span>
         </a>
 
         <div className="relative z-10 hidden items-center gap-4 lg:flex xl:gap-6">

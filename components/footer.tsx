@@ -17,24 +17,21 @@ export default function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 py-14 lg:px-12">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
-            <Link href="/" className="group inline-flex items-center" aria-label="明旸信息 — 返回首页">
-              {/* 中英组合横版 logo：亮底/深底两套，按主题切换（见 globals.css .nav-logo） */}
+            <Link href="/" className="group flex items-baseline gap-3" aria-label="明旸信息 — 返回首页">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/logo-lockup-light.svg"
+                src="/logo-icon.svg?v=2"
                 alt=""
-                width={684}
-                height={176}
-                className="nav-logo nav-logo-light"
+                width={30}
+                height={25}
+                className="translate-y-[3px] transition-transform duration-700 group-hover:rotate-[10deg]"
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/logo-lockup-dark.svg"
-                alt=""
-                width={684}
-                height={176}
-                className="nav-logo nav-logo-dark"
-              />
+              <span className="font-serifcn text-[21px] font-semibold tracking-[0.1em] text-fg">
+                明旸信息
+              </span>
+              <span className="font-mono text-[15px] tracking-[0.34em] text-dim">
+                MINGYANGINFO
+              </span>
             </Link>
             <p className="mt-5 text-[16.5px] leading-[1.9] text-dim">
               西安明旸信息技术有限公司
