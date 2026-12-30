@@ -18,9 +18,9 @@ import { coffeeLimits, coffeeTiers } from "@/data/coffee";
 // （alipay.trade.wap.pay），浏览器跳到支付宝收银台，完成后由 return_url 带回
 // ?coffee_return=1&out_trade_no=...，本组件再向支付服务确认订单状态（以支付宝异步通知为准）。
 //
-// 人机验证：点击「去支付」后弹出 Cloudflare Turnstile 验证弹层（复用联系表单同一个 widget，
-// action 区分用途），验证通过自动继续下单；token 随下单请求提交，由支付服务端校验；
-// 演示模式下不弹出验证组件。
+// 人机验证：点击「去支付」后在表单内展开 Cloudflare Turnstile 验证（复用联系表单同一个
+// widget，action 区分用途），验证通过自动继续下单；token 随下单请求提交，由支付服务端校验；
+// 演示模式下不展示验证组件。
 // 构建时未配置 NEXT_PUBLIC_COFFEE_API 则进入演示模式：不跳转支付宝、不真实扣款，
 // 方便预览与本地开发；后端上线后在构建环境里配置该变量即切换为真实支付。
 const API_BASE = (process.env.NEXT_PUBLIC_COFFEE_API ?? "").replace(/\/+$/, "");
@@ -715,6 +715,29 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                     </label>
                   </div>
 
+                  {verifying && (
+                    <div className="rounded-lg border border-dashed border-line-strong bg-surface/40 px-4 py-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-mono text-[11px] tracking-[0.24em] text-dim">
+                          人机验证 · VERIFY
+                        </span>
+                        <button type="button" className="coffee-link" onClick={cancelVerify}>
+                          取消
+                        </button>
+                      </div>
+                      <div
+                        ref={turnstileBoxRef}
+                        className="coffee-turnstile mx-auto mt-2"
+                        aria-label="人机验证"
+                      />
+                      {captchaError && (
+                        <p role="alert" className="coffee-error mt-2 text-center">
+                          {captchaError}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
                   {error && (
                     <p role="alert" className="coffee-error">
                       {error}
@@ -724,7 +747,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                   <div className="space-y-3">
                     <button
                       type="submit"
-                      disabled={submitting || amount === null}
+                      disabled={submitting || verifying || amount === null}
                       className="btn btn-primary w-full justify-center"
                     >
                       {submitting ? (
@@ -734,6 +757,8 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                           </span>
                           正在前往支付宝
                         </>
+                      ) : verifying ? (
+                        "请完成上方人机验证"
                       ) : (
                         <>
                           去支付 ¥{amount === null ? "--" : formatYuan(amount)}
@@ -910,34 +935,6 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                 </div>
               )}
             </div>
-
-            {verifying && (
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label="人机验证"
-                className="coffee-verify absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-t-2xl bg-bg px-6 text-center sm:rounded-2xl"
-              >
-                <div className="font-mono text-[11.5px] tracking-[0.28em] text-dim">
-                  VERIFICATION
-                </div>
-                <h3 className="font-serifcn text-[1.35rem] font-bold leading-snug text-fg">
-                  请完成人机验证
-                </h3>
-                <p className="max-w-[300px] font-sans text-[14px] leading-relaxed text-mute">
-                  验证通过后会自动前往支付宝收银台。
-                </p>
-                <div ref={turnstileBoxRef} className="coffee-turnstile" aria-label="人机验证" />
-                {captchaError && (
-                  <p role="alert" className="coffee-error">
-                    {captchaError}
-                  </p>
-                )}
-                <button type="button" className="coffee-link" onClick={cancelVerify}>
-                  取消
-                </button>
-              </div>
-            )}
           </div>
         </div>
       )}
