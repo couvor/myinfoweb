@@ -2571,22 +2571,14 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   color: #e5484d;
 }
 
-/* 二维码卡：白底黑码恒定，暗色模式下也不反色 */
-.coffee-qr {
-  width: 190px;
-  height: 190px;
-  padding: 12px;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgb(23 23 27 / 0.06);
-  transition:
-    opacity 0.3s ease,
-    filter 0.3s ease;
-}
-
-.coffee-qr.is-dim {
-  opacity: 0.4;
-  filter: blur(3px);
+/* Cloudflare Turnstile 人机验证容器：固定最小高度，避免验证组件加载时弹层跳动 */
+.coffee-turnstile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 65px;
+  width: 100%;
+  max-width: 300px;
 }
 
 .coffee-wait {
