@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog";
 import SubpageNavbar from "@/components/subpage-navbar";
+import CoffeeSupport from "@/components/coffee-support";
 import Footer from "@/components/footer";
 
 export function generateStaticParams() {
@@ -251,6 +252,8 @@ export default async function TechArticlePage({
               </Link>
             )}
           </nav>
+
+          <CoffeeSupport variant="article" />
         </article>
       </main>
 

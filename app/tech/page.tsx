@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { blogPosts } from "@/data/blog";
 import Navbar from "@/components/navbar";
 import TechBlogList from "@/components/tech-blog-list";
+import CoffeeSupport from "@/components/coffee-support";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
@@ -105,6 +106,7 @@ export default function TechPage() {
               我们在这里记录工程决策背后的取舍。如何把不同语言的依赖文件整理成一张图？模型服务变慢时，网关该怎样切换？怎样把课堂上的一次错误写成可验证的复习任务？从一个具体问题出发，看看我们怎样拆解它。
             </p>
             <TechBlogList posts={blogPosts} />
+            <CoffeeSupport variant="banner" />
           </div>
         </div>
       </main>

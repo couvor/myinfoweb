@@ -2416,3 +2416,263 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
 @media (prefers-reduced-motion: reduce) {
   .responsibility-page { animation: none !important; }
 }
+
+/* ————————————————— 请喝咖啡（/tech 入口与支付弹窗） ————————————————— */
+
+.coffee-backdrop {
+  background: color-mix(in srgb, var(--bg) 64%, transparent);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  animation: coffee-fade 0.3s ease both;
+}
+
+.coffee-dialog {
+  animation: coffee-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes coffee-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes coffee-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+
+/* 档位选择卡：发丝边框 + 选中时品牌蓝描边与淡底 */
+.coffee-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.9rem 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .coffee-tier:hover {
+    border-color: color-mix(in srgb, var(--accent) 46%, var(--line-strong));
+    background: color-mix(in srgb, var(--fg) 3%, transparent);
+  }
+}
+
+.coffee-tier:focus-visible {
+  outline-color: var(--accent);
+}
+
+.coffee-tier.is-active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: inset 0 1px 0 var(--bevel);
+}
+
+/* 表单输入：按设计规范方角 2px、透明底、发丝线框，聚焦时品牌蓝描边 + 柔光环 */
+.coffee-field,
+.coffee-input {
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  outline: none;
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.coffee-input {
+  display: block;
+  width: 100%;
+  height: 46px;
+  padding: 0 0.75rem;
+}
+
+.coffee-input::placeholder {
+  color: var(--dim);
+}
+
+.coffee-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 46px;
+  padding: 0 0.75rem;
+}
+
+.coffee-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.coffee-field input::placeholder {
+  color: var(--dim);
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+}
+
+.coffee-yen {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.coffee-field:focus-within,
+.coffee-input:focus {
+  border-color: var(--accent-soft);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  box-shadow: 0 0 0 3px rgb(29 103 234 / 0.15);
+}
+
+.coffee-textarea {
+  height: auto;
+  min-height: 76px;
+  padding: 0.65rem 0.75rem;
+  resize: none;
+}
+
+.coffee-check {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.coffee-error {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: #e5484d;
+}
+
+/* 二维码卡：白底黑码恒定，暗色模式下也不反色 */
+.coffee-qr {
+  width: 190px;
+  height: 190px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgb(23 23 27 / 0.06);
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+.coffee-qr.is-dim {
+  opacity: 0.4;
+  filter: blur(3px);
+}
+
+.coffee-wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  text-align: center;
+}
+
+.coffee-wait.is-expired {
+  color: var(--dim);
+}
+
+.coffee-dot {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.coffee-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--accent);
+  border-radius: inherit;
+  animation: coffee-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes coffee-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.coffee-link {
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: color 0.22s ease;
+}
+
+.coffee-link:hover {
+  color: var(--fg);
+}
+
+.coffee-link:focus-visible {
+  outline-color: var(--accent);
+}
+
+.coffee-done-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffee-backdrop,
+  .coffee-dialog,
+  .coffee-dot::after {
+    animation: none;
+  }
+}
