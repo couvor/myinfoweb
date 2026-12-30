@@ -15,6 +15,9 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+        env:
+          # 打赏组件直连的支付服务；缺省时前端会进入本地模拟的演示模式
+          NEXT_PUBLIC_COFFEE_API: https://pay.mingyanginfo.com
       - name: Generate wrangler config
         env:
           D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
