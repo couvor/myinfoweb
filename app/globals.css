@@ -2571,16 +2571,14 @@ header.fixed :is(.ui-pill-btn, .ui-icon-btn, .ui-menu-btn) {
   color: #e5484d;
 }
 
-/* Cloudflare Turnstile 人机验证容器：固定最小高度，避免验证组件加载时弹窗跳动 */
-.coffee-turnstile-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
+/* Cloudflare Turnstile 人机验证容器：固定最小高度，避免验证组件加载时弹层跳动 */
 .coffee-turnstile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 65px;
   width: 100%;
+  max-width: 300px;
 }
 
 .coffee-wait {

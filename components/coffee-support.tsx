@@ -18,8 +18,9 @@ import { coffeeLimits, coffeeTiers } from "@/data/coffee";
 // （alipay.trade.wap.pay），浏览器跳到支付宝收银台，完成后由 return_url 带回
 // ?coffee_return=1&out_trade_no=...，本组件再向支付服务确认订单状态（以支付宝异步通知为准）。
 //
-// 人机验证：下单前须通过 Cloudflare Turnstile（复用联系表单同一个 widget，action 区分用途），
-// token 随下单请求提交，由支付服务端校验；演示模式下不展示验证组件。
+// 人机验证：点击「去支付」后弹出 Cloudflare Turnstile 验证弹层（复用联系表单同一个 widget，
+// action 区分用途），验证通过自动继续下单；token 随下单请求提交，由支付服务端校验；
+// 演示模式下不弹出验证组件。
 // 构建时未配置 NEXT_PUBLIC_COFFEE_API 则进入演示模式：不跳转支付宝、不真实扣款，
 // 方便预览与本地开发；后端上线后在构建环境里配置该变量即切换为真实支付。
 const API_BASE = (process.env.NEXT_PUBLIC_COFFEE_API ?? "").replace(/\/+$/, "");
@@ -178,11 +179,14 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
 
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaError, setCaptchaError] = useState("");
+  // 点击「去支付」后才弹出人机验证；验证通过自动继续下单
+  const [verifying, setVerifying] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const turnstileBoxRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetRef = useRef<string | null>(null);
+  const createOrderRef = useRef<(token: string) => void>(() => {});
 
   const amount = useMemo(() => {
     if (custom.trim() !== "") {
@@ -201,19 +205,12 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     setConfirmTimedOut(false);
     setError("");
     setCaptchaError("");
+    setVerifying(false);
   };
 
+  // Turnstile token 一次性有效：清掉旧 token，弹层下次打开时重新渲染 widget
   const resetCaptcha = () => {
     setCaptchaToken("");
-    const id = turnstileWidgetRef.current;
-    const api = getTurnstile();
-    if (id && api) {
-      try {
-        api.reset(id);
-      } catch {
-        /* 忽略重置异常 */
-      }
-    }
   };
 
   const openModal = () => {
@@ -287,12 +284,13 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     };
   }, [open, close]);
 
-  // 弹窗停在「选一杯」且启用了人机验证时渲染 Turnstile（显式渲染，关闭弹窗或进入下一步时清理）
+  // 点击「去支付」后弹出人机验证弹层时才渲染 Turnstile；验证通过即刻自动继续下单
   useEffect(() => {
-    if (!open || step !== "choose" || !CAPTCHA_REQUIRED) return;
+    if (!open || step !== "choose" || !verifying || !CAPTCHA_REQUIRED) return;
     const box = turnstileBoxRef.current;
     if (!box) return;
     let cancelled = false;
+    setCaptchaError("");
     loadTurnstile()
       .then((api) => {
         if (cancelled || turnstileWidgetRef.current) return;
@@ -307,12 +305,15 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
               if (cancelled) return;
               setCaptchaToken(token);
               setCaptchaError("");
+              setVerifying(false);
+              // 验证通过后直接下单，无需用户再点一次
+              createOrderRef.current(token);
             },
             "expired-callback": () => setCaptchaToken(""),
             "timeout-callback": () => setCaptchaToken(""),
             "error-callback": () => {
               setCaptchaToken("");
-              setCaptchaError("人机验证加载失败，请刷新页面后重试。");
+              setCaptchaError("人机验证加载失败，请关闭后重试。");
             },
           });
           if (cancelled) {
@@ -320,10 +321,10 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
           } else if (id) {
             turnstileWidgetRef.current = id;
           } else {
-            setCaptchaError("人机验证加载失败，请刷新页面后重试。");
+            setCaptchaError("人机验证加载失败，请关闭后重试。");
           }
         } catch {
-          setCaptchaError("人机验证加载失败，请刷新页面后重试。");
+          setCaptchaError("人机验证加载失败，请关闭后重试。");
         }
       })
       .catch(() => {
@@ -342,9 +343,8 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
         }
       }
       turnstileWidgetRef.current = null;
-      setCaptchaToken("");
     };
-  }, [open, step]);
+  }, [open, step, verifying]);
 
   // 回跳后轮询订单状态，支付宝异步通知落库后由这里拿到 paid
   const pendingNo = order?.out_trade_no ?? "";
@@ -398,13 +398,9 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     };
   }, [step, pendingNo, retryTick]);
 
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  // 真正创建订单并跳转支付宝收银台；captchaToken 由「去支付」或人机验证回调传入
+  const createOrder = async (token: string) => {
     if (submitting || amount === null) return;
-    if (CAPTCHA_REQUIRED && !captchaToken) {
-      setError("请先完成人机验证，再前往支付。");
-      return;
-    }
     setError("");
     setSubmitting(true);
     try {
@@ -429,7 +425,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
             isPublic,
             channel,
             returnPath: window.location.pathname,
-            turnstileToken: CAPTCHA_REQUIRED ? captchaToken : "",
+            turnstileToken: token,
           }),
         });
         const body = (await res.json().catch(() => null)) as
@@ -468,6 +464,27 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     } finally {
       setSubmitting(false);
     }
+  };
+
+  createOrderRef.current = (token: string) => {
+    void createOrder(token);
+  };
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting || amount === null) return;
+    setError("");
+    // 需要人机验证且尚无有效 token：先弹出验证组件，通过后自动继续下单
+    if (CAPTCHA_REQUIRED && !captchaToken) {
+      setVerifying(true);
+      return;
+    }
+    void createOrder(CAPTCHA_REQUIRED ? captchaToken : "");
+  };
+
+  const cancelVerify = () => {
+    setVerifying(false);
+    setCaptchaError("");
   };
 
   const simulatePaid = () => {
@@ -698,17 +715,6 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                     </label>
                   </div>
 
-                  {CAPTCHA_REQUIRED && (
-                    <div className="coffee-turnstile-wrap">
-                      <div ref={turnstileBoxRef} className="coffee-turnstile" />
-                      {captchaError && (
-                        <p role="alert" className="coffee-error">
-                          {captchaError}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
                   {error && (
                     <p role="alert" className="coffee-error">
                       {error}
@@ -904,6 +910,34 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                 </div>
               )}
             </div>
+
+            {verifying && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="人机验证"
+                className="coffee-verify absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-t-2xl bg-bg px-6 text-center sm:rounded-2xl"
+              >
+                <div className="font-mono text-[11.5px] tracking-[0.28em] text-dim">
+                  VERIFICATION
+                </div>
+                <h3 className="font-serifcn text-[1.35rem] font-bold leading-snug text-fg">
+                  请完成人机验证
+                </h3>
+                <p className="max-w-[300px] font-sans text-[14px] leading-relaxed text-mute">
+                  验证通过后会自动前往支付宝收银台。
+                </p>
+                <div ref={turnstileBoxRef} className="coffee-turnstile" aria-label="人机验证" />
+                {captchaError && (
+                  <p role="alert" className="coffee-error">
+                    {captchaError}
+                  </p>
+                )}
+                <button type="button" className="coffee-link" onClick={cancelVerify}>
+                  取消
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
