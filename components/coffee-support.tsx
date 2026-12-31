@@ -623,7 +623,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
               这些文章帮你省下了时间？
             </p>
             <p className="mt-2 max-w-xl font-sans text-[16px] leading-[1.8] text-mute">
-              明旸技术没有广告，也没有付费墙。如果某篇文章恰好解决了你的问题，可以请写它的工程师喝一杯咖啡。
+              如果某篇文章帮助了你，不如请工程师喝一杯咖啡吧
             </p>
           </div>
           <button
