@@ -7,9 +7,10 @@ export interface CoffeeTier {
 }
 
 export const coffeeTiers: CoffeeTier[] = [
-  { id: "americano", name: "美式", latin: "Americano", price: 6 },
-  { id: "latte", name: "拿铁", latin: "Latte", price: 18 },
-  { id: "pourover", name: "手冲", latin: "Pour Over", price: 38 },
+  { id: "nescafe", name: "雀巢速溶", latin: "Nescafé", price: 1 },
+  { id: "luckycup", name: "幸运咖", latin: "Lucky Cup", price: 5 },
+  { id: "luckin", name: "瑞幸", latin: "Luckin", price: 10 },
+  { id: "manner", name: "Manner", latin: "Manner", price: 15 },
 ];
 
 // 金额单位为元，区间按分为精度校验（1–200 元）
