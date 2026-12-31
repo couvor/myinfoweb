@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { coffeeLimits, coffeeTiers } from "@/data/coffee";
 
 // 「请工程师喝杯咖啡」入口与支付弹窗。
@@ -18,9 +19,9 @@ import { coffeeLimits, coffeeTiers } from "@/data/coffee";
 // （alipay.trade.wap.pay），浏览器跳到支付宝收银台，完成后由 return_url 带回
 // ?coffee_return=1&out_trade_no=...，本组件再向支付服务确认订单状态（以支付宝异步通知为准）。
 //
-// 人机验证：点击「去支付」后弹出 Cloudflare Turnstile 验证弹层（复用联系表单同一个 widget，
-// action 区分用途），验证通过自动继续下单；token 随下单请求提交，由支付服务端校验；
-// 演示模式下不弹出验证组件。
+// 人机验证：点击「去支付」后在表单内展开 Cloudflare Turnstile 验证（复用联系表单同一个
+// widget，action 区分用途），验证通过自动继续下单；token 随下单请求提交，由支付服务端校验；
+// 演示模式下不展示验证组件。
 // 构建时未配置 NEXT_PUBLIC_COFFEE_API 则进入演示模式：不跳转支付宝、不真实扣款，
 // 方便预览与本地开发；后端上线后在构建环境里配置该变量即切换为真实支付。
 const API_BASE = (process.env.NEXT_PUBLIC_COFFEE_API ?? "").replace(/\/+$/, "");
@@ -54,38 +55,89 @@ function getTurnstile(): CoffeeTurnstileApi | undefined {
 }
 
 const TURNSTILE_SCRIPT_ID = "coffee-turnstile-script";
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+const TURNSTILE_TIMEOUT_MS = 10000;
 let turnstilePromise: Promise<CoffeeTurnstileApi> | null = null;
 
-// 按需加载 Turnstile 脚本（显式渲染模式，弹窗打开时才加载，不拖慢首屏）
+// 按需加载 Turnstile 脚本（显式渲染模式，弹窗打开并点击支付后才加载，不拖慢首屏）
 function loadTurnstile(): Promise<CoffeeTurnstileApi> {
   const ready = getTurnstile();
   if (ready) return Promise.resolve(ready);
   if (typeof window === "undefined") return Promise.reject(new Error("turnstile_no_window"));
   if (!turnstilePromise) {
     turnstilePromise = new Promise<CoffeeTurnstileApi>((resolve, reject) => {
-      const onLoad = () => {
+      let settled = false;
+      let timer: number | undefined;
+      let poll: number | undefined;
+
+      const cleanup = () => {
+        if (timer !== undefined) window.clearTimeout(timer);
+        if (poll !== undefined) window.clearInterval(poll);
+      };
+
+      const fail = (err: Error, brokenScript?: HTMLScriptElement | null) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        turnstilePromise = null;
+        if (brokenScript && brokenScript.id === TURNSTILE_SCRIPT_ID) {
+          brokenScript.remove();
+        }
+        reject(err);
+      };
+
+      const succeed = (api: CoffeeTurnstileApi) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve(api);
+      };
+
+      const checkReady = () => {
         const api = getTurnstile();
-        if (api) resolve(api);
-        else reject(new Error("turnstile_missing"));
+        if (api) {
+          succeed(api);
+          return true;
+        }
+        return false;
+      };
+
+      // 复用页面中已有的 Turnstile 脚本（如联系表单注入的），避免重复加载冲突
+      const existing =
+        (document.getElementById(TURNSTILE_SCRIPT_ID) as HTMLScriptElement | null) ??
+        (document.querySelector(
+          'script[src*="challenges.cloudflare.com/turnstile/v0/api.js"]'
+        ) as HTMLScriptElement | null);
+
+      const script = existing ?? document.createElement("script");
+      const onLoad = () => {
+        if (!checkReady()) fail(new Error("turnstile_missing"), script);
       };
       const onError = () => {
-        turnstilePromise = null;
-        reject(new Error("turnstile_load_failed"));
+        fail(new Error("turnstile_load_failed"), script);
       };
-      const existing = document.getElementById(TURNSTILE_SCRIPT_ID) as HTMLScriptElement | null;
-      if (existing) {
-        existing.addEventListener("load", onLoad, { once: true });
-        existing.addEventListener("error", onError, { once: true });
-        return;
-      }
-      const script = document.createElement("script");
-      script.id = TURNSTILE_SCRIPT_ID;
-      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      script.async = true;
-      script.defer = true;
+
+      timer = window.setTimeout(() => {
+        if (!checkReady()) fail(new Error("turnstile_timeout"), existing ? null : script);
+      }, TURNSTILE_TIMEOUT_MS);
+
+      // 若复用脚本早已触发过 load 但全局对象延迟挂载，短轮询兜底，避免永久挂起
+      poll = window.setInterval(() => {
+        checkReady();
+      }, 150);
+
       script.addEventListener("load", onLoad, { once: true });
       script.addEventListener("error", onError, { once: true });
-      document.head.appendChild(script);
+
+      if (!existing) {
+        script.id = TURNSTILE_SCRIPT_ID;
+        script.src = TURNSTILE_SRC;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      } else {
+        checkReady();
+      }
     });
   }
   return turnstilePromise;
@@ -160,11 +212,12 @@ function CupIcon() {
 }
 
 export default function CoffeeSupport({ variant }: { variant: "banner" | "article" }) {
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("choose");
 
   const [tierId, setTierId] = useState(coffeeTiers[1].id);
-  const [custom, setCustom] = useState("");
+  const [custom, setCustom] = useState(String(coffeeTiers[1].price));
   const [nickname, setNickname] = useState("");
   const [message, setMessage] = useState("");
   const [isPublic, setIsPublic] = useState(true);
@@ -179,13 +232,16 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
 
   const [captchaToken, setCaptchaToken] = useState("");
   const [captchaError, setCaptchaError] = useState("");
-  // 点击「去支付」后才弹出人机验证；验证通过自动继续下单
+  // 点击「去支付」后才在表单内展开人机验证；验证通过自动继续下单
   const [verifying, setVerifying] = useState(false);
+  const [captchaRetryTick, setCaptchaRetryTick] = useState(0);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const verifySectionRef = useRef<HTMLDivElement>(null);
   const turnstileBoxRef = useRef<HTMLDivElement>(null);
   const turnstileWidgetRef = useRef<string | null>(null);
+  const submittingRef = useRef(false);
   const createOrderRef = useRef<(token: string) => void>(() => {});
 
   const amount = useMemo(() => {
@@ -216,16 +272,26 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
   const openModal = () => {
     setStep("choose");
     resetOrderState();
+    resetCaptcha();
+    submittingRef.current = false;
     setSubmitting(false);
     setOpen(true);
   };
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    setVerifying(false);
+    setCaptchaError("");
+    setOpen(false);
+  }, []);
 
   const backToChoose = () => {
     setStep("choose");
     resetOrderState();
   };
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // 支付宝支付完成后回跳：地址栏带 ?coffee_return=1&out_trade_no=...，读出来后清理参数并确认订单结果
   useEffect(() => {
@@ -284,18 +350,21 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     };
   }, [open, close]);
 
-  // 点击「去支付」后弹出人机验证弹层时才渲染 Turnstile；验证通过即刻自动继续下单
+  // 点击「去支付」后在表单内展开人机验证时才渲染 Turnstile；验证通过即刻自动继续下单
   useEffect(() => {
     if (!open || step !== "choose" || !verifying || !CAPTCHA_REQUIRED) return;
     const box = turnstileBoxRef.current;
     if (!box) return;
     let cancelled = false;
     setCaptchaError("");
+    // 展开后自动滚动到可见区域，避免在小屏弹窗内被折叠在底部
+    verifySectionRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     loadTurnstile()
       .then((api) => {
         if (cancelled || turnstileWidgetRef.current) return;
         if (turnstileBoxRef.current !== box) return;
         try {
+          box.innerHTML = "";
           const id = api.render(box, {
             sitekey: TURNSTILE_SITE_KEY,
             action: TURNSTILE_ACTION,
@@ -305,15 +374,27 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
               if (cancelled) return;
               setCaptchaToken(token);
               setCaptchaError("");
-              setVerifying(false);
-              // 验证通过后直接下单，无需用户再点一次
-              createOrderRef.current(token);
+              // 延迟到微任务再卸载验证容器，避免在 Turnstile 内部回调栈里直接 remove widget
+              queueMicrotask(() => {
+                if (cancelled) return;
+                setVerifying(false);
+                createOrderRef.current(token);
+              });
             },
-            "expired-callback": () => setCaptchaToken(""),
-            "timeout-callback": () => setCaptchaToken(""),
-            "error-callback": () => {
+            "expired-callback": () => {
+              if (cancelled) return;
               setCaptchaToken("");
-              setCaptchaError("人机验证加载失败，请关闭后重试。");
+              setCaptchaError("人机验证已过期，请点击重试。");
+            },
+            "timeout-callback": () => {
+              if (cancelled) return;
+              setCaptchaToken("");
+              setCaptchaError("人机验证超时，请点击重试。");
+            },
+            "error-callback": () => {
+              if (cancelled) return;
+              setCaptchaToken("");
+              setCaptchaError("人机验证加载失败，请点击重试。");
             },
           });
           if (cancelled) {
@@ -321,10 +402,10 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
           } else if (id) {
             turnstileWidgetRef.current = id;
           } else {
-            setCaptchaError("人机验证加载失败，请关闭后重试。");
+            setCaptchaError("人机验证加载失败，请点击重试。");
           }
         } catch {
-          setCaptchaError("人机验证加载失败，请关闭后重试。");
+          setCaptchaError("人机验证加载失败，请点击重试。");
         }
       })
       .catch(() => {
@@ -334,6 +415,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
     return () => {
       cancelled = true;
       const id = turnstileWidgetRef.current;
+      turnstileWidgetRef.current = null;
       const api = getTurnstile();
       if (id && api) {
         try {
@@ -342,9 +424,8 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
           /* 忽略清理异常 */
         }
       }
-      turnstileWidgetRef.current = null;
     };
-  }, [open, step, verifying]);
+  }, [open, step, verifying, captchaRetryTick]);
 
   // 回跳后轮询订单状态，支付宝异步通知落库后由这里拿到 paid
   const pendingNo = order?.out_trade_no ?? "";
@@ -400,7 +481,12 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
 
   // 真正创建订单并跳转支付宝收银台；captchaToken 由「去支付」或人机验证回调传入
   const createOrder = async (token: string) => {
-    if (submitting || amount === null) return;
+    if (submittingRef.current) return;
+    if (amount === null) {
+      setError(`金额需在 ¥${coffeeLimits.min}–¥${coffeeLimits.max} 之间。`);
+      return;
+    }
+    submittingRef.current = true;
     setError("");
     setSubmitting(true);
     try {
@@ -432,7 +518,15 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
           | (Partial<Order> & { error?: string })
           | null;
         const payUrl = typeof body?.pay_url === "string" ? body.pay_url : "";
-        if (!res.ok || !body?.out_trade_no || !payUrl) {
+        let validPayUrl = false;
+        if (payUrl) {
+          try {
+            validPayUrl = new URL(payUrl).protocol === "https:";
+          } catch {
+            validPayUrl = false;
+          }
+        }
+        if (!res.ok || !body?.out_trade_no || !validPayUrl) {
           throw new Error(errorText[body?.error ?? ""] ?? "下单失败，请稍后再试。");
         }
         data = {
@@ -462,6 +556,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
       // Turnstile token 一次性有效，失败后需重新获取
       if (CAPTCHA_REQUIRED) resetCaptcha();
     } finally {
+      submittingRef.current = false;
       setSubmitting(false);
     }
   };
@@ -472,10 +567,16 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting || amount === null) return;
+    if (submittingRef.current || amount === null) {
+      if (amount === null) {
+        setError(`金额需在 ¥${coffeeLimits.min}–¥${coffeeLimits.max} 之间。`);
+      }
+      return;
+    }
     setError("");
-    // 需要人机验证且尚无有效 token：先弹出验证组件，通过后自动继续下单
+    // 需要人机验证且尚无有效 token：先在表单内展开验证组件，通过后自动继续下单
     if (CAPTCHA_REQUIRED && !captchaToken) {
+      setCaptchaError("");
       setVerifying(true);
       return;
     }
@@ -485,6 +586,12 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
   const cancelVerify = () => {
     setVerifying(false);
     setCaptchaError("");
+  };
+
+  const retryVerify = () => {
+    setCaptchaToken("");
+    setCaptchaError("");
+    setCaptchaRetryTick((value) => value + 1);
   };
 
   const simulatePaid = () => {
@@ -557,8 +664,10 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
         </section>
       )}
 
-      {open && (
-        <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center sm:p-6">
+      {mounted &&
+        open &&
+        createPortal(
+          <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center sm:p-6">
           <div className="coffee-backdrop absolute inset-0" onClick={close} aria-hidden />
           <div
             ref={dialogRef}
@@ -566,7 +675,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
             role="dialog"
             aria-modal="true"
             aria-labelledby="coffee-title"
-            className="coffee-dialog relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-bg shadow-[0_28px_90px_rgb(23_23_27/0.18)] outline-none dark:shadow-[0_28px_90px_rgb(0_0_0/0.5)] sm:w-[min(100%,452px)] sm:rounded-2xl"
+            className="coffee-dialog relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-line bg-bg shadow-[0_28px_90px_rgb(23_23_27/0.18)] outline-none dark:shadow-[0_28px_90px_rgb(0_0_0/0.5)] sm:w-[min(100%,520px)] sm:rounded-2xl"
           >
             <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5 sm:px-7">
               <div>
@@ -611,10 +720,14 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                     <div
                       role="radiogroup"
                       aria-label="咖啡档位"
-                      className="mt-2.5 grid grid-cols-3 gap-2.5"
+                      className="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
                     >
                       {coffeeTiers.map((tier) => {
-                        const active = custom.trim() === "" && tierId === tier.id;
+                        const customNum = custom.trim() === "" ? null : Number(custom);
+                        const active =
+                          customNum === null
+                            ? tierId === tier.id
+                            : Number.isFinite(customNum) && Math.round(customNum * 100) === tier.price * 100;
                         return (
                           <button
                             key={tier.id}
@@ -623,7 +736,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                             aria-checked={active}
                             onClick={() => {
                               setTierId(tier.id);
-                              setCustom("");
+                              setCustom(String(tier.price));
                               setError("");
                             }}
                             className={`coffee-tier ${active ? "is-active" : ""}`}
@@ -674,23 +787,19 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                   <div className="space-y-4 border-t border-line pt-5">
                     <label className="block">
                       <span className="font-mono text-[11.5px] tracking-[0.24em] text-dim">
-                        称呼 · 选填
+                        称呼
                       </span>
                       <input
                         className="coffee-input mt-2"
                         value={nickname}
                         onChange={(event) => setNickname(event.target.value)}
                         maxLength={coffeeLimits.nickname}
-                        placeholder="匿名读者"
                       />
                     </label>
 
                     <label className="block">
-                      <span className="flex items-baseline justify-between font-mono text-[11.5px] tracking-[0.24em] text-dim">
-                        <span>留言 · 选填</span>
-                        <span className="tabular-nums">
-                          {message.length}/{coffeeLimits.message}
-                        </span>
+                      <span className="font-mono text-[11.5px] tracking-[0.24em] text-dim">
+                        留言
                       </span>
                       <textarea
                         className="coffee-input coffee-textarea mt-2"
@@ -698,7 +807,6 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                         onChange={(event) => setMessage(event.target.value)}
                         maxLength={coffeeLimits.message}
                         rows={2}
-                        placeholder="想对作者说的话"
                       />
                     </label>
 
@@ -715,6 +823,39 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                     </label>
                   </div>
 
+                  {verifying && (
+                    <div
+                      ref={verifySectionRef}
+                      className="rounded-lg border border-dashed border-line-strong bg-surface/40 px-4 py-3"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="font-mono text-[11px] tracking-[0.24em] text-dim">
+                          人机验证 · VERIFY
+                        </span>
+                        <div className="flex items-center gap-3">
+                          {captchaError && (
+                            <button type="button" className="coffee-link" onClick={retryVerify}>
+                              重试
+                            </button>
+                          )}
+                          <button type="button" className="coffee-link" onClick={cancelVerify}>
+                            取消
+                          </button>
+                        </div>
+                      </div>
+                      <div
+                        ref={turnstileBoxRef}
+                        className="coffee-turnstile mx-auto mt-2"
+                        aria-label="人机验证"
+                      />
+                      {captchaError && (
+                        <p role="alert" className="coffee-error mt-2 text-center">
+                          {captchaError}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
                   {error && (
                     <p role="alert" className="coffee-error">
                       {error}
@@ -724,7 +865,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                   <div className="space-y-3">
                     <button
                       type="submit"
-                      disabled={submitting || amount === null}
+                      disabled={submitting || verifying || amount === null}
                       className="btn btn-primary w-full justify-center"
                     >
                       {submitting ? (
@@ -734,6 +875,8 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                           </span>
                           正在前往支付宝
                         </>
+                      ) : verifying ? (
+                        "请完成上方人机验证"
                       ) : (
                         <>
                           去支付 ¥{amount === null ? "--" : formatYuan(amount)}
@@ -742,7 +885,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                       )}
                     </button>
                     <p className="text-center font-mono text-[11px] tracking-[0.14em] text-dim">
-                      由支付宝提供支付服务{DEMO ? " · 当前为演示模式" : " · 款项用于服务器与咖啡基金"}
+                      由支付宝提供支付服务{DEMO ? " · 当前为演示模式" : ""}
                     </p>
                   </div>
                 </form>
@@ -910,37 +1053,10 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                 </div>
               )}
             </div>
-
-            {verifying && (
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label="人机验证"
-                className="coffee-verify absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 rounded-t-2xl bg-bg px-6 text-center sm:rounded-2xl"
-              >
-                <div className="font-mono text-[11.5px] tracking-[0.28em] text-dim">
-                  VERIFICATION
-                </div>
-                <h3 className="font-serifcn text-[1.35rem] font-bold leading-snug text-fg">
-                  请完成人机验证
-                </h3>
-                <p className="max-w-[300px] font-sans text-[14px] leading-relaxed text-mute">
-                  验证通过后会自动前往支付宝收银台。
-                </p>
-                <div ref={turnstileBoxRef} className="coffee-turnstile" aria-label="人机验证" />
-                {captchaError && (
-                  <p role="alert" className="coffee-error">
-                    {captchaError}
-                  </p>
-                )}
-                <button type="button" className="coffee-link" onClick={cancelVerify}>
-                  取消
-                </button>
-              </div>
-            )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body,
+        )}
     </>
   );
 }
