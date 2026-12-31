@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     "人工智能",
     "软件开发",
   ],
+  verification: {
+    other: { "baidu-site-verification": "codeva-eviw6xNSDY" },
+  },
   openGraph: {
     type: "website",
     locale: "zh_CN",
