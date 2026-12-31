@@ -787,23 +787,19 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                   <div className="space-y-4 border-t border-line pt-5">
                     <label className="block">
                       <span className="font-mono text-[11.5px] tracking-[0.24em] text-dim">
-                        称呼 · 选填
+                        称呼
                       </span>
                       <input
                         className="coffee-input mt-2"
                         value={nickname}
                         onChange={(event) => setNickname(event.target.value)}
                         maxLength={coffeeLimits.nickname}
-                        placeholder="匿名读者"
                       />
                     </label>
 
                     <label className="block">
-                      <span className="flex items-baseline justify-between font-mono text-[11.5px] tracking-[0.24em] text-dim">
-                        <span>留言 · 选填</span>
-                        <span className="tabular-nums">
-                          {message.length}/{coffeeLimits.message}
-                        </span>
+                      <span className="font-mono text-[11.5px] tracking-[0.24em] text-dim">
+                        留言
                       </span>
                       <textarea
                         className="coffee-input coffee-textarea mt-2"
@@ -811,7 +807,6 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                         onChange={(event) => setMessage(event.target.value)}
                         maxLength={coffeeLimits.message}
                         rows={2}
-                        placeholder="想对作者说的话"
                       />
                     </label>
 
@@ -890,7 +885,7 @@ export default function CoffeeSupport({ variant }: { variant: "banner" | "articl
                       )}
                     </button>
                     <p className="text-center font-mono text-[11px] tracking-[0.14em] text-dim">
-                      由支付宝提供支付服务{DEMO ? " · 当前为演示模式" : " · 款项用于服务器与咖啡基金"}
+                      由支付宝提供支付服务{DEMO ? " · 当前为演示模式" : ""}
                     </p>
                   </div>
                 </form>
